@@ -5,7 +5,7 @@ function Emphasis({ text, phrases }: { text: string; phrases: string[] }) {
   return emphasisParts(text, phrases).map((part, i) => part.highlighted ? <mark key={i}><strong>{part.text}</strong></mark> : part.text);
 }
 function Horizon() {
-  return <svg className="horizon" viewBox="0 0 400 240" fill="none" aria-hidden="true">
+  return <svg className="horizon" viewBox="0 0 400 240" preserveAspectRatio="xMaxYMax meet" fill="none" aria-hidden="true">
     <circle cx="249" cy="99" r="72" fill="var(--accent)" />
     <g stroke="currentColor" strokeWidth="1.2">
       {Array.from({length:30},(_,i)=><path key={i} fill="var(--sky)"
@@ -16,11 +16,11 @@ function Horizon() {
   </svg>;
 }
 
-export function CoreInsight({ insight }: { insight: Insight }) {
+export function CoreInsight({ insight, cutoff }: { insight: Insight; cutoff?: string }) {
   return <section id="insights" aria-labelledby="core-insight-title" className="digest-editor-note scroll-mt-28">
     <div className="lead-story">
       <div className="lead-copy">
-        <h2 id="core-insight-title">本期核心洞见 <span> / {insight.date.replaceAll("-", ".")}</span></h2>
+        <h2 id="core-insight-title">本期核心洞见 <span>{cutoff ? <time dateTime={cutoff}>截至 {cutoff.slice(5,10).replace("-","/")} 19:00 · 北京时间</time> : insight.date.replaceAll("-", ".")}</span></h2>
         <p className="core-takeaway"><Emphasis text={insight.takeaway} phrases={insight.highlights} /></p>
       </div>
       <Horizon/>
@@ -29,14 +29,14 @@ export function CoreInsight({ insight }: { insight: Insight }) {
       {insight.points.map((point, index) => <li key={point.title} data-reader-card tabIndex={-1}>
         <h3 className="digest-subheading"><span className="point-number">0{index + 1}</span>{point.title}</h3>
         <p className="digest-body"><Emphasis text={point.fact} phrases={point.highlights} /></p>
-        <p className="digest-body"><strong className="digest-label">影响　</strong><Emphasis text={point.meaning} phrases={point.highlights} /></p>
-        <p className="digest-body"><strong className="digest-label">观察　</strong><Emphasis text={point.watch} phrases={point.highlights} /></p>
+        <p className="digest-body"><strong className="digest-label">判断　</strong><Emphasis text={point.meaning} phrases={point.highlights} /></p>
+        <p className="digest-body"><strong className="digest-label">追问　</strong><Emphasis text={point.watch} phrases={point.highlights} /></p>
         <div className="flex flex-wrap gap-x-4 gap-y-1 mt-1">{point.sourceIds.map((id) => {
           const source = insight.sources.find((s) => s.id === id)!;
           return <a key={id} className="digest-source-link" href={source.url} target="_blank" rel="noopener noreferrer" title={source.title}>{source.source} · {source.publishedAt?.slice(0,10)} ↗</a>;
         })}</div>
       </li>)}
     </ol>
-    <p className="digest-caption core-boundary"><strong>判断边界　</strong>{insight.boundary}</p>
+    <p className="digest-caption core-boundary"><strong>证据边界　</strong>{insight.boundary}</p>
   </section>;
 }

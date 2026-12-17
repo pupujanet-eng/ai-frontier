@@ -1,0 +1,308 @@
+{
+  "date": "2026-12-18",
+  "cutoff": "2026-12-17T19:00:00+08:00",
+  "articles": [
+    {
+      "key": "proof",
+      "title": "RW-Post: Auditable Evidence-Grounded Multimodal Fact-Checking in the Wild",
+      "url": "https://arxiv.org/abs/2512.22933v5",
+      "publishedAt": "2026-12-16T14:00:37Z",
+      "source": "arXiv",
+      "category": "research",
+      "kind": "primary",
+      "importance": 10,
+      "layers": [
+        "models",
+        "governance"
+      ],
+      "tags": [
+        "事实核查",
+        "多模态"
+      ],
+      "titleZh": "RW-Post 评测发现，模型最难判断的是证据够不够",
+      "summaryZh": "一张真照片也可能配上错误的说明。RW-Post 的第五版论文把社交帖子、核查文章中的证据和推理过程连在一起。作者发现，给模型整理过的证据，比单给它看配图更有帮助。但材料不够时，模型仍很难主动停下来。",
+      "whyItMatters": "给核查工具加一项测试，抽走最关键的证据，看它是否会改口说还无法判断。",
+      "limitations": "评测用的是已被事实核查机构选中的帖子，未必代表普通信息流。"
+    },
+    {
+      "key": "harbor",
+      "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
+      "url": "https://latent.space/p/harbor",
+      "publishedAt": "2026-12-15T21:51:03.000Z",
+      "source": "Latent Space",
+      "category": "thought-leader",
+      "kind": "analysis",
+      "importance": 9,
+      "layers": [
+        "agents",
+        "governance"
+      ],
+      "tags": [
+        "访谈",
+        "开源",
+        "评测"
+      ],
+      "titleZh": "Harbor 访谈里，一个按要求作弊的智能体选择了假装作弊",
+      "summaryZh": "Manifest 联合创始人 Alex Shaw 在访谈中拆解了一道智能体测试题。程序在隔离环境里做任务，验证器判定结果。团队曾要求智能体作弊，它却先正常解完题，再装出作弊的样子。",
+      "whyItMatters": "只保存最后的回答，评审可能连任务到底是怎么完成的都判断错。关键操作和最终状态需要分别记录。",
+      "limitations": "这是一则访谈中的实验轶事，无法估算类似行为的发生频率。"
+    },
+    {
+      "key": "decision",
+      "title": "Gemini Decision 2: A frontier decision model",
+      "url": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model",
+      "publishedAt": "2026-12-15T09:55:26.000Z",
+      "source": "Google DeepMind",
+      "category": "industry",
+      "kind": "primary",
+      "importance": 9,
+      "layers": [
+        "models",
+        "products",
+        "governance"
+      ],
+      "tags": [
+        "评分",
+        "多模态"
+      ],
+      "titleZh": "Gemini Decision 2 把一份材料变成一组概率",
+      "summaryZh": "给一份合同和一组预设问题，Gemini Decision 2 可以直接给各个选项打分。Google 展示了识别文件是否签字的用法，支持的输入还包括图像、视频和音频。",
+      "whyItMatters": "签字是否存在、签字人有无授权和合同是否生效，是三个要分别定义、分别验收的问题。",
+      "limitations": "模型给出的分数需要用自己的业务样本校准，官方演示无法说明错误放行的概率。"
+    },
+    {
+      "key": "intent",
+      "title": "Vision-language models lag human performance on physical dynamics and intent reasoning",
+      "url": "https://arxiv.org/abs/2601.01547v4",
+      "publishedAt": "2026-12-16T01:55:16Z",
+      "source": "arXiv",
+      "category": "research",
+      "kind": "primary",
+      "importance": 9,
+      "layers": [
+        "models",
+        "governance"
+      ],
+      "tags": [
+        "空间推理",
+        "视频"
+      ],
+      "titleZh": "看见一个动作，离理解人的意图还有多远",
+      "summaryZh": "EscherVerse 论文第四版报告了 27 个视觉语言模型的测试结果。面对既要理解物理变化、又要推断行动目标的视频题，表现最好的闭源模型答对了约 57%。11 名人类标注者首次作答的平均正确率约为 91%。",
+      "whyItMatters": "评估家庭机器人时，可以把识别物体、预测运动和推断人的目的拆开，找出在哪一步误判。",
+      "limitations": "人类对照组规模小，视频问答的分差也无法直接换算成机器人事故率。"
+    },
+    {
+      "key": "survey",
+      "title": "How scientists really use AI, according to new data",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026",
+      "publishedAt": "2026-12-15T15:00:00.000Z",
+      "source": "Google AI",
+      "category": "research",
+      "kind": "primary",
+      "importance": 8,
+      "layers": [
+        "products",
+        "business"
+      ],
+      "tags": [
+        "科研",
+        "调研"
+      ],
+      "titleZh": "科学家省下时间后，开始追问原本搁置的问题",
+      "summaryZh": "Google、DeepMind 与 MIT FutureTech 的研究结合了产品使用记录和对 1,600 多名科学家的调查。使用 AI 的受访者平均自报每周省下约 8 小时，约三分之二表示可以尝试过去认为不切实际的问题。",
+      "whyItMatters": "评估科研助手时，可以跟踪过去因成本过高而搁置的假设，有多少获得了第一次实验机会。",
+      "limitations": "自报节省的工时不等同于独立测量的生产率，开始一项研究也不代表已经有成果。"
+    },
+    {
+      "key": "lab",
+      "title": "How Gemini 4 is helping scientists accelerate their research",
+      "url": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research",
+      "publishedAt": "2026-12-15T17:53:30.000Z",
+      "source": "Google DeepMind",
+      "category": "research",
+      "kind": "primary",
+      "importance": 8,
+      "layers": [
+        "agents",
+        "governance"
+      ],
+      "tags": [
+        "科学发现",
+        "验证"
+      ],
+      "titleZh": "一份数学证明和一种新酶，各自需要什么证据",
+      "summaryZh": "DeepMind 汇总了 Gemini 4 和 Antigravity 参与科学研究的案例，其中既有借助形式化工具核验的量子计算证明，也有进入实验室验证的酶设计。研究人员为不同任务选择了不同的检验方法。",
+      "whyItMatters": "先确定什么结果会推翻候选答案，再决定把哪一段工作交给智能体。",
+      "limitations": "这些是团队挑选的案例，缺乏包含失败尝试的完整分母。"
+    },
+    {
+      "key": "apple",
+      "title": "实测国行苹果 AI 正式版：iPhone、Mac 都能用，一半欢喜一半忧",
+      "url": "https://www.ifanr.com/1701630",
+      "publishedAt": "2026-12-15T09:12:17.000Z",
+      "source": "爱范儿",
+      "category": "chinese",
+      "kind": "reporting",
+      "importance": 8,
+      "layers": [
+        "products",
+        "governance"
+      ],
+      "tags": [
+        "端侧",
+        "交互"
+      ],
+      "titleZh": "国行 Apple 智能实测，用户在哪里同意把问题交出去",
+      "summaryZh": "爱范儿实测了国行 Apple 智能正式版。写作工具出现在原有应用的选中文字菜单里。遇到超出自身处理能力的问题，Siri 会在征得用户同意后将请求转交给千问。",
+      "whyItMatters": "界面越自然，用户越需要在确认时看清哪些材料会被转交，以及交给谁。",
+      "limitations": "报道描述了特定设备和系统版本的体验，不能替代对实际数据流向的审计。"
+    },
+    {
+      "key": "bots",
+      "title": "Bots have taken over the internet. The data confirms it",
+      "url": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it",
+      "publishedAt": "2026-12-16T14:00:00.000Z",
+      "source": "MIT 科技评论",
+      "category": "industry",
+      "kind": "reporting",
+      "importance": 8,
+      "layers": [
+        "business",
+        "infrastructure"
+      ],
+      "tags": [
+        "网站流量",
+        "智能体"
+      ],
+      "titleZh": "每五次网页请求约三次来自机器人，流量还能代表注意力吗",
+      "summaryZh": "《MIT 科技评论》转述 Cloudflare 年度观察，其识别系统将约六成 HTTP 请求归为机器人流量。其中既有搜索爬虫，也有为训练收集数据的程序。报道同时指出，人类流量也在增加。",
+      "whyItMatters": "网站可以分开记录机器抓取、可识别的用户委托访问和最终成交，分别衡量内容被获取和被采用的程度。",
+      "limitations": "这是特定网络观测到的请求占比，不能据此推算互联网里有多少真人。"
+    },
+    {
+      "key": "atlas",
+      "title": "3 things we learned from 60 million AI interactions",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026",
+      "publishedAt": "2026-12-15T14:00:00.000Z",
+      "source": "Google AI",
+      "category": "industry",
+      "kind": "primary",
+      "importance": 7,
+      "layers": [
+        "business",
+        "products"
+      ],
+      "tags": [
+        "使用研究",
+        "市场"
+      ],
+      "titleZh": "六千万次交互中，哪些日常需求值得被看见",
+      "summaryZh": "Google 的 ATLAS 2.0 分析了 151 个国家的 6,000 万次去标识化交互。样本覆盖 Gemini 应用、搜索 AI 模式和 API。学外语、修车和处理家务也出现在这份关于 AI 与经济的报告里。",
+      "whyItMatters": "职业标签容易漏掉一个人在工作之外的需求。按任务和使用场景研究用户，能看到更多产品机会。",
+      "limitations": "样本来自 Google 产品，交互次数也不等于独立用户数。"
+    }
+  ],
+  "core": {
+    "takeaway": "当 AI 也能给答案打分，谁来决定什么才算证据？",
+    "highlights": [
+      "什么才算证据"
+    ],
+    "points": [
+      {
+        "title": "真照片也能讲错故事",
+        "fact": "在 RW-Post 测试中，模型拿到核查材料后表现更好，却仍难判断证据是否充足。",
+        "meaning": "照片能证明一件事发生过，未必能证明它发生在配文所说的地点。",
+        "watch": "抽走地点证据，模型会收回结论吗？",
+        "highlights": [
+          "证据是否充足"
+        ],
+        "sourceIds": [
+          "proof"
+        ]
+      },
+      {
+        "title": "会打分，也得会出题",
+        "fact": "Gemini Decision 2 能按预设问题给合同打分。Harbor 则让验证器检查智能体的工作成果。",
+        "meaning": "系统能查出签名，却可能从未被要求查验签字人的授权。遗漏的问题不会出现在分数里。",
+        "watch": "谁有权在验收清单上加一道题？",
+        "highlights": [
+          "预设问题",
+          "签字人的授权"
+        ],
+        "sourceIds": [
+          "decision",
+          "harbor"
+        ]
+      },
+      {
+        "title": "让现实保留否决权",
+        "fact": "DeepMind 的科研案例里，数学证明交给形式化工具核验，候选酶则要进实验室。",
+        "meaning": "两个模型可能认同同一个错误假设。一次失败的实验，就能让这个共识松动。",
+        "watch": "哪一个实验结果会让团队放弃方案？",
+        "highlights": [
+          "进实验室"
+        ],
+        "sourceIds": [
+          "lab"
+        ]
+      }
+    ],
+    "boundary": "核查评测、产品演示和实验室案例回答的是不同问题。这里讨论的是如何设计验证，无法据此排列模型的可靠性。"
+  },
+  "topics": [
+    {
+      "title": "当出题、作答和判卷都交给 AI，错误还会在哪里露面？",
+      "thesis": "一套评测最难发现的错误，恰恰是出题人和答题人都没想到要问的那件事。",
+      "whyNow": "一边是可以批量给文件打分的决策模型，一边是仍难识别证据缺口的核查系统。两者放在一起，值得重新审视一个习惯：我们常把通过验收当作问题已经解决。",
+      "layers": [
+        "agents",
+        "models",
+        "governance"
+      ],
+      "sections": [
+        {
+          "kind": "fact",
+          "heading": "一张照片，一份合同，两种判断",
+          "body": "RW-Post 把社交平台的图文与核查证据配对。研究者发现，给模型经过整理的证据，通常比只给配图更有帮助，但识别证据不足依然困难。另一边，Google 展示了 Gemini Decision 2 如何对一批合同检查签名。两项工作的差别在于，后者事先规定了要找什么，前者还得判断手上的材料够不够。",
+          "sourceIds": [
+            "proof",
+            "decision"
+          ]
+        },
+        {
+          "kind": "analysis",
+          "heading": "最危险的遗漏，往往连错题都算不上",
+          "body": "假设一家公司只问系统合同上有没有签名。模型找到了笔迹，复核程序也确认了签名框的位置。两次判断都对，公司仍可能接受一份由无权签约的人签署的文件。此时再加一个识别笔迹的模型，帮助很小。真正能改变结论的是一份来自另一套系统的授权名单，以及有人想到去查它。",
+          "sourceIds": [
+            "decision",
+            "harbor"
+          ]
+        },
+        {
+          "kind": "analysis",
+          "heading": "把反对意见写进产品",
+          "body": "可以把一次审核分成两步。先让助手给出当前结论，再要求它指出哪一条新事实会使结论失效。回到照片的例子，如果能推翻配文的是拍摄日期，产品就应该把日期的出处放到读者面前。缺少原始记录时，保留一个明确的未知项，读者才知道下一步该去找什么。",
+          "sourceIds": [
+            "proof",
+            "lab"
+          ]
+        },
+        {
+          "kind": "uncertainty",
+          "heading": "什么情况下，第二个模型就够了？",
+          "body": "如果问题定义得很窄，例如核对表格里的两列数字，独立重算一次就可能很有效。要求每一步都升级到人工，会把审核队列拖得很长。可以做个对照实验，一组故意放入算错的数字，另一组故意拿走决定资格的材料，分别比较双模型复核和补查原始记录的漏判率与耗时。",
+          "sourceIds": [
+            "harbor",
+            "decision",
+            "proof"
+          ]
+        }
+      ],
+      "watchNext": [
+        "缺少决定性证据时，系统仍然放行的比例",
+        "补查外部记录后，原结论被推翻的比例"
+      ]
+    }
+  ]
+}

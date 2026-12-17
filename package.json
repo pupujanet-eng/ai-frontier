@@ -7,6 +7,7 @@
     "build": "npm run editions && next build",
     "start": "next start",
     "lint": "eslint",
+    "issue-date": "tsx scripts/issue-date.ts",
     "editions": "tsx scripts/codex-edition.ts",
     "sources": "tsx scripts/codex-sources.ts",
     "generate:legacy": "tsx scripts/generate-digest.ts",

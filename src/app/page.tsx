@@ -48,7 +48,7 @@ export default async function Home() {
   const { current: topics, background: backgroundTopics } = await getTopics(digest);
   const correction = await fs.readFile(path.join(process.cwd(), "data/editorials", `${digest.date}.json`), "utf8")
     .then((raw) => JSON.parse(raw) as CoreInsight).catch(() => undefined);
-  const coreInsight = selectCoreInsight(digest.date, digest.coreInsight, correction);
+  const coreInsight = selectCoreInsight(digest.date, digest.coreInsight, correction, digest.cutoff);
   const dates:string[]=await fs.readFile(path.join(process.cwd(),"public/editions/index.json"),"utf8").then((raw)=>JSON.parse(raw)).catch(()=>[]);
   const previousDate=dates.find((date)=>date<digest.date);
   const previous=previousDate ? await fs.readFile(path.join(process.cwd(),"public/editions",`${previousDate}.json`),"utf8").then((raw)=>displayDigest(JSON.parse(raw))).catch(()=>undefined) : undefined;

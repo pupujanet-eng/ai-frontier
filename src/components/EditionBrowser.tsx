@@ -16,7 +16,7 @@ export function EditionBrowser({initial,dates}:{initial:DailyDigest;dates:string
     {digest.editionNote && <span className="edition-note">{digest.editionNote}</span>}
     {(digest.date!==initial.date || (today&&digest.date<today)) && <span className="edition-state">{digest.date!==initial.date?"历史刊":"今日待更新"}</span>}
     <select aria-label="选择日报" value={digest.date} disabled={busy} onChange={e=>void select(e.target.value)}>
-      {dates.map(d=><option key={d} value={d}>{d}{d===initial.date?" · 最新":""}</option>)}
+      {dates.map(d=><option key={d} value={d}>{d}{d===initial.date?(today && d>today?" · 明日刊":" · 最新"):""}</option>)}
     </select>
     {busy&&<span role="status">读取中…</span>}
     {status&&<span role="alert" className="reader-warning">{status}</span>}

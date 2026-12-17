@@ -30,7 +30,7 @@ export function displayDigest(value:unknown,expectedDate?:string):DailyDigest {
     if(!validLayers(t.layers))throw new Error("专题知识层格式不正确");
   }
   if(d.coverage&&(!Array.isArray(d.coverage.sources)||!Array.isArray(d.coverage.warnings)||d.coverage.warnings.some((w)=>typeof w!=="string")||d.coverage.sources.some((s)=>!s||typeof s.source!=="string"||typeof s.url!=="string")))throw new Error("来源覆盖信息不正确");
-  if(d.coreInsight&&!selectCoreInsight(d.date,d.coreInsight))throw new Error("核心洞见未通过展示校验");
+  if(d.coreInsight&&!selectCoreInsight(d.date,d.coreInsight,undefined,d.cutoff))throw new Error("核心洞见未通过展示校验");
   if(d.comparison&&(!/^\d{4}-\d{2}-\d{2}$/.test(d.comparison.date)||d.comparison.date>=d.date||!d.comparison.items||Object.values(d.comparison.items).some((v)=>!["new","updated","repeat"].includes(v))))throw new Error("日报比较信息不正确");
   return d;
 }

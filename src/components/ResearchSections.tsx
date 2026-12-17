@@ -19,8 +19,8 @@ export function TopicCard({ topic, editionDate }: { topic: TrendTopic; editionDa
       <span>{topic.updatedAt} · {topic.sources.length} 篇材料 · {new Set(topic.sources.map((s) => new URL(s.url).hostname.replace(/^www\./, ""))).size} 个来源域名</span>
     </div>
     <h3 className="digest-card-title">{topic.title}</h3>
-    <DigestText className="mt-3" label="编辑判断：">{topic.thesis}</DigestText>
-    <DigestText className="mt-2" label="为什么现在看：">{topic.whyNow}</DigestText>
+    <DigestText className="mt-3" label="论点：">{topic.thesis}</DigestText>
+    <DigestText className="mt-2" label="背景：">{topic.whyNow}</DigestText>
     <details className="digest-disclosure mt-3 group">
       <summary className="digest-disclosure-toggle">展开深读 · 机制、分歧与证据</summary>
       <div className="digest-expanded-content space-y-5">
@@ -39,7 +39,7 @@ export function TopicCard({ topic, editionDate }: { topic: TrendTopic; editionDa
 export function TrendSection({ date, topics, background = [], generation }: { date:string; topics: TrendTopic[]; background?: TrendTopic[]; generation?: DailyDigest["topicGeneration"] }) {
   const failed = generation?.status === "failed" || generation?.status === "partial";
   return <section id="trends" className="scroll-mt-28 mb-8">
-    <SectionHeader icon="✦" title="趋势专题" count={topics.length} note="本期更新 · 把事件连起来看" />
+    <SectionHeader icon="✦" title="趋势专题" count={topics.length} note="多源分析" />
     {topics.length ? <div className="space-y-4">{topics.map((topic) => <TopicCard key={topic.id} topic={topic} editionDate={date}/>)}</div> : <p className="digest-empty">{failed || !generation ? "本期新专题尚未完成生成与校验。下方背景深读保留原核对日期，不作为今日更新。" : "本期尚未选出证据充分的跨来源专题。可先阅读资讯与背景深读。"}</p>}
     {failed && topics.length > 0 && <p className="digest-caption mt-3">本期已刊出 {topics.length} 篇专题，其余选题仍待完成校验。</p>}
     {background.length > 0 && <details className="trend-library digest-disclosure mt-4">
@@ -86,7 +86,7 @@ export function Coverage({ coverage }: { coverage: DailyDigest["coverage"] }) {
   if (!coverage) return null;
   const ok = coverage.sources.filter((s) => s.status === "ok").length;
   return <details className="digest-coverage digest-disclosure mb-6"><summary className="digest-disclosure-toggle">来源档案 · {ok} 个来源 · {coverage.published} 条入选</summary>
-    <p className="digest-caption mt-3 break-words">新闻回看 {coverage.lookbackDays} 天，条目保留原文日期。采集于 {coverage.fetchedAt}</p>
+    <p className="digest-caption mt-3 break-words">新闻回看 {coverage.lookbackDays} 天，条目保留原文日期。{coverage.fetchedAt.includes("T19:00:00+08:00") ? "资料截至 "+coverage.fetchedAt.slice(0,10)+" 19:00（北京时间）" : "采集于 "+coverage.fetchedAt}</p>
     {coverage.warnings.map((w) => <p className="digest-caption mt-2" key={w}>{w}</p>)}
     <ul className="grid sm:grid-cols-2 gap-x-4 mt-2">{coverage.sources.map((source) => <li key={source.url} className="digest-caption">{source.status === "ok" ? "✓" : source.status === "empty" ? "○" : "!"} {source.source} · {source.status === "error" ? "暂不可用" : `${source.items} 篇`}{source.undated > 0 && ` · ${source.undated} 篇缺日期`}</li>)}</ul>
   </details>;

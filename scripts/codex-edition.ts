@@ -1,3 +1,4 @@
+import { evidenceEnd } from "../src/lib/issue-time";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { tmpdir } from "node:os";
@@ -11,14 +12,15 @@ import { prepareEditions } from "./prepare-editions";
 type Story = Pick<DigestItem, "source" | "title" | "url" | "category" | "titleZh" | "summaryZh" | "tags" | "importance" | "layers" | "whyItMatters" | "limitations"> &
   {key:string; publishedAt:string; kind:SourceKind; relevance?:DigestItem["relevance"]; insight?:string};
 export type Copy = {
-  date:string; articles:Story[];
+  date:string; cutoff?:string; articles:Story[];
   core: Pick<CoreInsight, "takeaway" | "highlights" | "points" | "boundary">;
   topics: Pick<TrendTopic, "title" | "thesis" | "whyNow" | "layers" | "sections" | "watchNext">[];
 };
 
 export function compileCopy(copy: Copy, date: string, now = new Date()): DailyDigest {
-  if (copy.date !== date || date > beijingDay(now)) throw Error("Wrong or future edition date: " + date);
-  const end = Date.parse(date + "T23:59:59+08:00");
+  const end = evidenceEnd(date,copy.cutoff);
+  if (copy.date !== date || (copy.cutoff ? end > now.getTime() : date > beijingDay(now))) throw Error("Wrong or future edition date: " + date);
+  if (date > "2026-12-17" && !copy.cutoff) throw Error("Missing evening cutoff");
   const keys = new Map<string,string>();
   const groups = new Map<string,FeedHealth>();
   const inputs = copy.articles.map(a => {
@@ -45,17 +47,17 @@ export function compileCopy(copy: Copy, date: string, now = new Date()): DailyDi
   });
   const stories = classifiedItems(copy.articles.map((a,i) => ({relevance:"general",...a,
     id:inputs[i].id,include:true,evidenceQuality:"substantial"})), inputs, date).sort((a,b)=>b.importance-a.importance);
-  const coreInsight = validateCoreInsight({...copy.core,points:copy.core.points.map(p=>({...p,sourceIds:resolve(p.sourceIds)}))},inputs,date);
+  const coreInsight = validateCoreInsight({...copy.core,points:copy.core.points.map(p=>({...p,sourceIds:resolve(p.sourceIds)}))},inputs,date,"generated",copy.cutoff);
   if (!copy.topics.length || copy.topics.length>5) throw Error("Expected 1–5 topics");
   const topics = validatedTopics(copy.topics.map(t=>({...t,sections:t.sections.map(s=>({...s,sourceIds:resolve(s.sourceIds)}))})),inputs,date);
   const by = (category:DigestItem["category"])=>stories.filter(i=>i.category===category);
   const digest = displayDigest({
-    schemaVersion:2,date,dateZh:new Intl.DateTimeFormat("zh-CN",{dateStyle:"full",timeZone:"Asia/Shanghai"}).format(end),
+    schemaVersion:2,date,cutoff:copy.cutoff,dateZh:new Intl.DateTimeFormat("zh-CN",{dateStyle:"full",timeZone:"Asia/Shanghai"}).format(new Date(date+"T00:00:00+08:00")),
     hotRanking:stories.slice(0,10),pmHighlights:stories.filter(i=>i.relevance!=="general"),
     githubNew:by("github-new"),githubHot:by("github-hot"),research:by("research"),industry:by("industry"),
     thoughtLeaders:by("thought-leader"),chinese:by("chinese"),editorNote:"",highlights:[],github:[],
     coreInsight,topics,topicGeneration:{status:"complete",attempted:topics.length,published:topics.length,failures:[]},
-    coverage:{fetchedAt:date,lookbackDays:7,sources:[...groups.values()],selected:stories.length,published:stories.length,warnings:[]}
+    coverage:{fetchedAt:copy.cutoff ?? date,lookbackDays:7,sources:[...groups.values()],selected:stories.length,published:stories.length,warnings:[]}
   },date);
   assertCompleteEdition(digest,date);
   return digest;
@@ -66,7 +68,7 @@ export function checkNewEvidence(current: DailyDigest, past: DailyDigest[]) {
   const covered = new Set(previous.flatMap(d => d.topics?.flatMap(t=>t.sources.map(s=>canonicalUrl(s.url))) ?? []));
   for (const topic of current.topics ?? []) {
     const factIds = new Set(topic.sections[0].sourceIds);
-    const cutoff = Date.parse(current.date+"T23:59:59+08:00");
+    const cutoff = evidenceEnd(current.date,current.cutoff);
     const fresh = topic.sources.some(s=>factIds.has(s.id) && !covered.has(canonicalUrl(s.url))
       && cutoff-Date.parse(s.publishedAt ?? "") <= 72*3600000);
     if (!fresh) throw Error("Topic needs new evidence in its fact section: "+topic.title);
@@ -81,7 +83,7 @@ export async function preparePublication() {
       for (const name of (await fs.readdir(folder)).filter(n=>n.endsWith(".json")).sort().slice(-90)) {
         if (!/^\d{4}-\d{2}-\d{2}\.json$/.test(name)) throw Error("Invalid edition filename: "+name);
         const date = name.slice(0,10);
-        if (editions.has(date) || date > beijingDay()) throw Error("Duplicate or future date: "+date);
+        if (editions.has(date) || (folder!=="data/codex" && date > beijingDay())) throw Error("Duplicate or future date: "+date);
         const raw = JSON.parse(await fs.readFile(path.join(folder,name),"utf8"));
         const digest = folder==="data/codex" ? compileCopy(raw,date) : displayDigest(raw,date);
         assertCompleteEdition(digest,date);

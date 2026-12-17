@@ -41,9 +41,9 @@ const SECTIONS = [
   { id: "knowledge", label: "知识图谱", icon: "⌘", key: "9" },
   { id: "personal", label: "我的阅读", icon: "☆", key: "0" },
   { id: "hot-ranking", label: "全球热榜",  icon: "▲",  key: "1" },
-  { id: "pm-focus",    label: "PM关联",    icon: "→",  key: "2" },
+  { id: "pm-focus",    label: "产品观察",    icon: "→",  key: "2" },
   { id: "github",      label: "开源热项",  icon: "◎",  key: "3" },
-  { id: "thought",     label: "大佬说",    icon: "◆",  key: "4" },
+  { id: "thought",     label: "人物观点",    icon: "◆",  key: "4" },
   { id: "industry",    label: "行业动态",  icon: "○",  key: "5" },
   { id: "research",    label: "前沿研究",  icon: "◇",  key: "6" },
   { id: "chinese",     label: "国内速递",  icon: "◉",  key: "7" },
@@ -254,7 +254,7 @@ function PMFocusSection({ items }: { items: DigestItem[] }) {
 
   return (
     <section id="pm-focus" className="scroll-mt-28 mb-8">
-      <SectionHeader icon="→" title="PM 关联" note="来自今日热榜" />
+      <SectionHeader icon="→" title="产品观察" note="本期相关资讯" />
 
       <div className="digest-grid">
         {(["a2a", "agent-ads", "geo"] as const).map((key) => {
@@ -491,11 +491,11 @@ function DigestContent({ digest, editionControls }: { digest: DailyDigest; editi
       <div className="paper-width">
         <main className="min-w-0">
           <div className="issue-line">
-            <h1>AI FRONTIER <span>/</span> {allItems.length} 条资讯 · {topics.length} 个专题</h1>
+            <h1><span>AI FRONTIER　/　</span>{allItems.length} 条资讯 · {topics.length} 个专题</h1>
             {editionControls}
           </div>
           {/* Editor Note */}
-          {!q && digest.coreInsight && <CoreInsight insight={digest.coreInsight} />}
+          {!q && digest.coreInsight && <CoreInsight insight={digest.coreInsight} cutoff={digest.cutoff} />}
           {!q && !digest.coreInsight && digest.editorNote && (
             <div className="digest-editor-note mb-8 digest-card-padding">
               <div className="flex items-center gap-2 mb-3">
@@ -546,14 +546,14 @@ function DigestContent({ digest, editionControls }: { digest: DailyDigest; editi
                 </section>
               )}
 
-              {/* ── PM 关联 ── */}
+              {/* ── 产品观察 ── */}
               <PMFocusSection items={pmHighlights} />
 
               {/* ── GitHub 开源 ── */}
               <GitHubSection newItems={githubNew} hotItems={githubHot} />
 
-              {/* ── 大佬说 ── */}
-              <SectionBlock id="thought"  title="大佬说"   icon="◆" items={digest.thoughtLeaders ?? []} />
+              {/* ── 人物观点 ── */}
+              <SectionBlock id="thought"  title="人物观点"   icon="◆" items={digest.thoughtLeaders ?? []} />
 
               {/* ── 行业动态 ── */}
               <SectionBlock id="industry" title="行业动态" icon="○" items={digest.industry ?? []} />

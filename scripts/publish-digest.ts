@@ -1,3 +1,4 @@
+import { evidenceEnd } from "../src/lib/issue-time";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import type { DailyDigest } from "../src/types";
@@ -10,7 +11,7 @@ import { validatedTopics } from "./content-utils";
 export function assertCompleteEdition(digest: DailyDigest, expectedDate = digest.date): void {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(digest.date) || digest.date !== expectedDate) throw new Error("Edition date does not match the requested day");
   if (!digest.coreInsight || digest.coreInsight.date !== digest.date) throw new Error("Missing this edition's core insight");
-  validateCoreInsight(digest.coreInsight, digest.coreInsight.sources, digest.date, digest.coreInsight.origin);
+  validateCoreInsight(digest.coreInsight, digest.coreInsight.sources, digest.date, digest.coreInsight.origin, digest.cutoff);
   if (!digest.topics?.length) throw new Error("Missing this edition's trend topics");
   const ids = new Set<string>();
   for (const topic of digest.topics) {
@@ -21,7 +22,7 @@ export function assertCompleteEdition(digest: DailyDigest, expectedDate = digest
     if (topic.sections.length !== 4 || !["fact", "analysis", "analysis", "uncertainty"].every((kind, i) => topic.sections[i].kind === kind)
       || topic.sections.some((s) => !completeSentence(s.body, 100)) || topic.watchNext.length < 2 || topic.watchNext.some((s) => s.trim().length < 8)) throw new Error("Topic needs four complete sections and two watch metrics");
     validatedTopics([topic], topic.sources.map((s) => ({...s,content:"",category:"industry"})), digest.date);
-    const cutoff = Date.parse(`${digest.date}T23:59:59+08:00`);
+    const cutoff = evidenceEnd(digest.date,digest.cutoff);
     if (!topic.sources.some((s) => s.publishedAt && cutoff - Date.parse(s.publishedAt) >= 0 && cutoff - Date.parse(s.publishedAt) <= 3 * 86400000)) throw new Error("Topic needs evidence from the past 72 hours");
     const factIds = topic.sections[0].sourceIds;
     if (new Set(topic.sources.filter((s) => factIds.includes(s.id)).map((s) => new URL(s.url).hostname.replace(/^www\./, ""))).size < 2) throw new Error("Topic fact section needs two publishers");

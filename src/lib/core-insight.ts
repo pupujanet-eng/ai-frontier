@@ -1,3 +1,4 @@
+import { evidenceEnd } from "./issue-time";
 import type { CoreInsight, TopicSource } from "../types";
 
 function record(value: unknown): Record<string, unknown> {
@@ -38,7 +39,7 @@ export function groundedHighlights(text: string, proposed: unknown): string[] {
   return highlights(selected, text);
 }
 // This contract depends on article evidence, never on whether long topics succeed.
-export function validateCoreInsight(value: unknown, sources: TopicSource[], date: string, origin: CoreInsight["origin"] = "generated"): CoreInsight {
+export function validateCoreInsight(value: unknown, sources: TopicSource[], date: string, origin: CoreInsight["origin"] = "generated", deadline?: string): CoreInsight {
   const v = record(value);
   const takeaway = prose(v.takeaway, "takeaway", 20, 140);
   const boundary = prose(v.boundary, "boundary", 12, 180);
@@ -46,7 +47,7 @@ export function validateCoreInsight(value: unknown, sources: TopicSource[], date
   if (!Array.isArray(v.points) || v.points.length < 2 || v.points.length > 3) throw new Error("Core insight needs 2–3 priorities");
   const points = v.points.map((raw) => validateCorePoint(raw, sources));
   const used = [...new Set(points.flatMap((p) => p.sourceIds))].map((id) => byId.get(id)!);
-  const cutoff = Date.parse(`${date}T23:59:59+08:00`);
+  const cutoff = evidenceEnd(date, deadline);
   if (!Number.isFinite(cutoff) || used.some((s) => {
     const published = Date.parse(s.publishedAt ?? "");
     return !["https:", "http:"].includes(new URL(s.url).protocol) || !Number.isFinite(published) || published > cutoff || cutoff - published > 7 * 86400000;
@@ -55,10 +56,10 @@ export function validateCoreInsight(value: unknown, sources: TopicSource[], date
   return { date, origin, takeaway, highlights: highlights(v.highlights, takeaway), points, boundary, sources: used.map(({ id, title, url, source, kind, publishedAt }) => ({ id, title, url, source, kind, publishedAt })) };
 }
 
-export function selectCoreInsight(date: string, generated?: CoreInsight, correction?: CoreInsight): CoreInsight | undefined {
+export function selectCoreInsight(date: string, generated?: CoreInsight, correction?: CoreInsight, deadline?:string): CoreInsight | undefined {
   for (const candidate of [correction, generated]) {
     if (!candidate || candidate.date !== date) continue;
-    try { return validateCoreInsight(candidate, candidate.sources, date, candidate.origin); } catch { /* Invalid editions cannot replace verified content. */ }
+    try { return validateCoreInsight(candidate, candidate.sources, date, candidate.origin, deadline); } catch { /* Invalid editions cannot replace verified content. */ }
   }
 }
 
