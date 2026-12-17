@@ -85,8 +85,8 @@ export function KnowledgeGraph({ items, topics }: { items: DigestItem[]; topics:
 export function Coverage({ coverage }: { coverage: DailyDigest["coverage"] }) {
   if (!coverage) return null;
   const ok = coverage.sources.filter((s) => s.status === "ok").length;
-  return <details className="digest-coverage digest-disclosure mb-6"><summary className="digest-disclosure-toggle">来源覆盖 · {ok}/{coverage.sources.length} 个源有近期材料 · {coverage.published} 条入选</summary>
-    <p className="digest-caption mt-3 break-words">新闻回看 {coverage.lookbackDays} 天，访谈回看 30 天；热榜只选近 7 天材料。条目展示原文日期。无日期条目不冒充今日新闻。采集：{coverage.fetchedAt}</p>
+  return <details className="digest-coverage digest-disclosure mb-6"><summary className="digest-disclosure-toggle">来源档案 · {ok} 个来源 · {coverage.published} 条入选</summary>
+    <p className="digest-caption mt-3 break-words">新闻回看 {coverage.lookbackDays} 天，条目保留原文日期。采集于 {coverage.fetchedAt}</p>
     {coverage.warnings.map((w) => <p className="digest-caption mt-2" key={w}>{w}</p>)}
     <ul className="grid sm:grid-cols-2 gap-x-4 mt-2">{coverage.sources.map((source) => <li key={source.url} className="digest-caption">{source.status === "ok" ? "✓" : source.status === "empty" ? "○" : "!"} {source.source} · {source.status === "error" ? "暂不可用" : `${source.items} 篇`}{source.undated > 0 && ` · ${source.undated} 篇缺日期`}</li>)}</ul>
   </details>;

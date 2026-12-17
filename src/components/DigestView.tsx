@@ -36,9 +36,10 @@ const LABEL_TYPE_NAMES: Record<string, string> = {
 };
 
 const SECTIONS = [
-  { id: "personal", label: "我的阅读", icon: "☆", key: "0" },
+  { id: "insights", label: "本期洞见", icon: "", key: "i" },
   { id: "trends", label: "趋势专题", icon: "✦", key: "8" },
   { id: "knowledge", label: "知识图谱", icon: "⌘", key: "9" },
+  { id: "personal", label: "我的阅读", icon: "☆", key: "0" },
   { id: "hot-ranking", label: "全球热榜",  icon: "▲",  key: "1" },
   { id: "pm-focus",    label: "PM关联",    icon: "→",  key: "2" },
   { id: "github",      label: "开源热项",  icon: "◎",  key: "3" },
@@ -59,7 +60,7 @@ function ImportanceBar({ score }: { score: number }) {
       <div className="w-14 h-1 rounded-full bg-[var(--border-light)] overflow-hidden">
         <div className={`h-full rounded-full bg-[var(--text-secondary)]`} style={{ width: `${pct}%` }} />
       </div>
-      <span className="text-[11px] font-mono text-[var(--text-muted)]">{score}</span>
+      <span className="text-[length:var(--font-meta)] font-mono text-[var(--text-muted)]">{score}</span>
     </div>
   );
 }
@@ -106,7 +107,7 @@ function ItemCard({
         {/* badges row */}
         <div className="flex items-center gap-1.5 mb-2 flex-wrap">
           {rank !== undefined && (
-            <span className="text-[11px] font-mono text-[var(--text-muted)] shrink-0">{String(rank + 1).padStart(2, "0")}</span>
+            <span className="text-[length:var(--font-meta)] font-mono text-[var(--text-muted)] shrink-0">{String(rank + 1).padStart(2, "0")}</span>
           )}
           <LabelTypeBadge labelType={item.labelType} />
           <ChangeBadge id={item.id}/>
@@ -152,7 +153,7 @@ function ItemCard({
             href={item.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-[11px] text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors shrink-0 flex items-center gap-0.5 font-medium"
+            className="text-[length:var(--font-meta)] text-[var(--accent)] hover:text-[var(--accent-hover)] transition-colors shrink-0 flex items-center gap-0.5 font-medium"
           >
             原文
             <svg width="9" height="9" viewBox="0 0 10 10" fill="none">
@@ -223,7 +224,7 @@ function HotRankingCard({ item, index }: { item: DigestItem; index: number }) {
             ))}
           </div>
           <a href={item.url} target="_blank" rel="noopener noreferrer"
-            className="text-[11px] text-[var(--accent)] hover:text-[var(--accent-hover)] font-medium transition-colors flex items-center gap-0.5 shrink-0">
+            className="text-[length:var(--font-meta)] text-[var(--accent)] hover:text-[var(--accent-hover)] font-medium transition-colors flex items-center gap-0.5 shrink-0">
             原文
             <svg width="9" height="9" viewBox="0 0 10 10" fill="none">
               <path d="M2 8L8 2M8 2H4M8 2V6" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
@@ -264,7 +265,7 @@ function PMFocusSection({ items }: { items: DigestItem[] }) {
             <div key={key} className="digest-card digest-card-padding">
               <div className="flex items-center gap-2 mb-3 pb-2.5 border-b border-[var(--border-subtle)]">
                 <span className="text-[13px] font-semibold text-[var(--text-primary)]">{cfg.label}</span>
-                <span className="text-[11px] text-[var(--text-muted)] ml-auto">{keyItems.length}</span>
+                <span className="text-[length:var(--font-meta)] text-[var(--text-muted)] ml-auto">{keyItems.length}</span>
               </div>
               <div className="flex flex-col gap-3">
                 {keyItems.map((item) => (
@@ -280,7 +281,7 @@ function PMFocusSection({ items }: { items: DigestItem[] }) {
                     {item.insight && (
                       <DigestText>{item.insight}</DigestText>
                     )}
-                    <p className="text-[11px] text-[var(--text-muted)] mt-1">{item.source}</p>
+                    <p className="text-[length:var(--font-meta)] text-[var(--text-muted)] mt-1">{item.source}</p>
                   </div>
                 ))}
               </div>
@@ -310,7 +311,7 @@ function GitHubSection({ newItems, hotItems }: { newItems: DigestItem[]; hotItem
           {newItems.length > 0 && (
             <button
               onClick={() => setTab("new")}
-              className={`text-[11px] font-medium px-3 py-1 rounded-lg transition-all ${
+              className={`text-[length:var(--font-meta)] font-medium px-3 py-1 rounded-lg transition-all ${
                 tab === "new" ? "bg-white shadow-sm text-[var(--text-primary)]" : "text-[var(--text-muted)]"
               }`}
             >
@@ -320,7 +321,7 @@ function GitHubSection({ newItems, hotItems }: { newItems: DigestItem[]; hotItem
           {hotItems.length > 0 && (
             <button
               onClick={() => setTab("hot")}
-              className={`text-[11px] font-medium px-3 py-1 rounded-lg transition-all ${
+              className={`text-[length:var(--font-meta)] font-medium px-3 py-1 rounded-lg transition-all ${
                 tab === "hot" ? "bg-white shadow-sm text-[var(--text-primary)]" : "text-[var(--text-muted)]"
               }`}
             >
@@ -331,7 +332,7 @@ function GitHubSection({ newItems, hotItems }: { newItems: DigestItem[]; hotItem
       </SectionHeader>
 
       {tab === "hot" && hotItems.length > 0 && (
-        <p className="text-[12px] text-[var(--text-muted)] mb-4 ml-0.5">这些项目过去7天曾出现于 Trending，本次再次上榜；不代表每天在榜或今日发布。</p>
+        <p className="text-[length:var(--font-caption)] text-[var(--text-muted)] mb-4 ml-0.5">这些项目过去7天曾出现于 Trending，本次再次上榜；不代表每天在榜或今日发布。</p>
       )}
 
       <div className="digest-grid">
@@ -365,98 +366,20 @@ function SectionBlock({
   );
 }
 
-/* ─────────────────────────────────────────
-   Mobile Tab Nav
-───────────────────────────────────────── */
-
-function MobileTabNav({ activeSection, counts, navigate }: { activeSection: string; counts: Record<string, number>; navigate: (id: string) => void }) {
-  return (
-    <div
-      className="lg:hidden sticky top-14 z-40 overflow-x-auto scrollbar-hide border-b"
-      style={{ background: "rgba(244,243,239,0.96)", backdropFilter: "blur(12px)", borderColor: "var(--border-card)" }}
-    >
-      <div className="flex items-center gap-1 px-4 py-2.5 min-w-max">
-        {SECTIONS.map(({ id, label }) => {
-          const count = counts[id] ?? 0;
-          if (!count && id !== "trends" && id !== "knowledge") return null;
-          const active = activeSection === id;
-          return (
-            <button
-              key={id}
-              onClick={() => navigate(id)}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-medium transition-all duration-150 shrink-0 ${
-                active ? "bg-[var(--text-primary)] text-white" : "text-[var(--text-secondary)] hover:bg-[var(--bg-hover)]"
-              }`}
-            >
-              {label}
-              {active && id !== "personal" && <span className="text-[11px] opacity-60">{count}</span>}
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
+function EditionNav({active,counts,navigate}:{active:string;counts:Record<string,number>;navigate:(id:string)=>void}) {
+  return <nav aria-label="本期目录" className="edition-nav scrollbar-hide">
+    {SECTIONS.filter(s=>counts[s.id]).map(s=>
+      <button key={s.id} title={s.label+" · "+s.key} aria-current={active===s.id?"location":undefined}
+        onClick={()=>navigate(s.id)}>{s.label}</button>
+    )}
+  </nav>;
 }
-
-/* ─────────────────────────────────────────
-   Desktop Sidebar
-───────────────────────────────────────── */
-
-function DesktopSidebar({
-  activeSection, counts, navigate,
-}: {
-  activeSection: string; counts: Record<string, number>; navigate: (id: string) => void;
-}) {
-  return (
-    <aside className="hidden lg:flex w-44 shrink-0 sticky top-14 self-start h-[calc(100vh-3.5rem)] flex-col pt-8 pl-2 pr-4">
-      <nav className="flex flex-col gap-0.5 flex-1 overflow-y-auto">
-        {SECTIONS.map(({ id, label, icon, key }) => {
-          const count = counts[id] ?? 0;
-          if (!count && id !== "trends" && id !== "knowledge") return null;
-          const active = activeSection === id;
-          return (
-            <button
-              key={id}
-              onClick={() => navigate(id)}
-              className={`w-full flex items-center justify-between px-3 py-2 rounded-xl transition-all duration-150 text-left group ${
-                active ? "bg-[var(--text-primary)] text-white" : "text-[var(--text-secondary)] hover:bg-[var(--bg-hover)] hover:text-[var(--text-primary)]"
-              }`}
-            >
-              <div className="flex items-center gap-2">
-                <span className={`text-[12px] leading-none ${active ? "opacity-80" : "opacity-40"}`}>{icon}</span>
-                <span className="text-[12px] font-medium">{label}</span>
-              </div>
-              <div className="flex items-center gap-1">
-                {id !== "personal" && <span className={`text-[11px] font-mono ${active ? "opacity-60" : "text-[var(--text-muted)]"}`}>{count}</span>}
-                <kbd className={`text-[11px] border rounded px-1 hidden group-hover:inline ${active ? "border-white/20 text-white/50" : "border-[var(--border-light)] text-[var(--text-muted)]"}`}>{key}</kbd>
-              </div>
-            </button>
-          );
-        })}
-      </nav>
-
-      <div className="mt-4 pt-4 border-t border-[var(--border-subtle)] pb-6">
-        <p className="text-[11px] text-[var(--text-muted)] mb-2 font-medium uppercase tracking-wider">快捷键</p>
-        {[["j/k","逐条阅读"],["PgUp/Dn","翻页"],["0–9","跳转"],["/","搜索"],["?","帮助"]].map(([k, d]) => (
-          <div key={k} className="flex items-center justify-between mb-1.5">
-            <kbd className="text-[11px] text-[var(--text-secondary)] bg-[var(--bg-inset)] border border-[var(--border-light)] rounded px-1.5 py-0.5 font-mono">{k}</kbd>
-            <span className="text-[11px] text-[var(--text-muted)]">{d}</span>
-          </div>
-        ))}
-      </div>
-    </aside>
-  );
-}
-
-/* ─────────────────────────────────────────
-   Main DigestView
-───────────────────────────────────────── */
 
 export function DigestView({digest,editionControls}:{digest:DailyDigest;editionControls?:React.ReactNode}) {
   return <ReaderProvider><EditionChanges.Provider value={digest.comparison}><DigestContent key={digest.date} digest={digest} editionControls={editionControls}/></EditionChanges.Provider></ReaderProvider>;
 }
 function DigestContent({ digest, editionControls }: { digest: DailyDigest; editionControls?:React.ReactNode }) {
-  const [activeSection, setActiveSection] = useState("trends");
+  const [activeSection, setActiveSection] = useState("insights");
   const [searchQuery, setSearchQuery]     = useState("");
 
 
@@ -495,7 +418,7 @@ function DigestContent({ digest, editionControls }: { digest: DailyDigest; editi
   const githubCount = githubNew.length + githubHot.length;
 
   const counts: Record<string, number> = {
-    personal: 1,
+    insights: 1, personal: 1,
     trends: topics.length, knowledge: 6,
     "hot-ranking": hotRanking.length,
     "pm-focus":    pmHighlights.length,
@@ -522,6 +445,12 @@ function DigestContent({ digest, editionControls }: { digest: DailyDigest; editi
     return () => observer.disconnect();
   }, [searchQuery]);
 
+  useEffect(() => {
+    const nav = document.querySelector<HTMLElement>(".edition-nav");
+    const current = nav?.querySelector<HTMLElement>("[aria-current]");
+    if (nav && current) nav.scrollLeft = current.offsetLeft - (nav.clientWidth - current.offsetWidth) / 2;
+  }, [activeSection, q]);
+
   const clearSearch = useCallback(() => setSearchQuery(""), []);
   const navigate = useCallback((id: string) => {
     setSearchQuery("");
@@ -532,6 +461,7 @@ function DigestContent({ digest, editionControls }: { digest: DailyDigest; editi
       section.focus({ preventScroll: true });
       section.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
       setActiveSection(id);
+      if (id==="insights") window.scrollTo({top:0,behavior:"instant"});
     });
   }, []);
   useReaderKeyboard(clearSearch, navigate, SECTIONS);
@@ -540,111 +470,37 @@ function DigestContent({ digest, editionControls }: { digest: DailyDigest; editi
     <div className="min-h-screen" style={{ background: "var(--bg-page)" }}>
 
       <KeyboardHelp />
-      {/* Header */}
-      <header
-        className="sticky top-0 z-50 border-b"
-        style={{ background: "rgba(244,243,239,0.92)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", borderColor: "var(--border-card)" }}
-      >
-        <div className="max-w-[1200px] mx-auto px-5 sm:px-8 h-14 flex items-center justify-between gap-4">
-          {/* Logo */}
-          <div className="flex items-center gap-2.5 shrink-0">
-            <div className="w-7 h-7 rounded-xl bg-[var(--text-primary)] flex items-center justify-center">
-              <span className="text-[11px] font-bold text-white tracking-tight">日报</span>
-            </div>
-            <span className="font-semibold text-[13px] sm:text-[15px] text-[var(--text-primary)] tracking-tight">pupu的AI日报</span>
-          </div>
-
-          {/* Search — desktop only, fixed width centered */}
-          <div className="relative w-72 hidden lg:block">
-            <svg className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] pointer-events-none" width="12" height="12" viewBox="0 0 16 16" fill="none">
-              <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" strokeWidth="1.5"/>
-              <path d="M10.5 10.5L14 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      <header className="masthead">
+        <div className="paper-width masthead-row">
+          <button className="wordmark" onClick={()=>navigate("insights")} aria-label="返回本期洞见">
+            <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="16" cy="16" r="15" fill="currentColor"/>
+              <path d="M3 19 Q10 10 16 16 T29 13 M5 23 Q11 15 17 20 T28 18 M8 26 Q13 21 18 24 T25 23" stroke="var(--bg-page)" strokeWidth="1.8" fill="none"/>
             </svg>
-            <input
-              data-reader-search
-              aria-label="搜索资讯与专题"
-              type="text"
-              placeholder="搜索标题、来源、标签..."
-              value={searchQuery}
-              onChange={(e) => { setSearchQuery(e.target.value); }}
-              className="w-full bg-white border border-[var(--border-light)] rounded-xl pl-8 pr-8 py-1.5 text-[13px] text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none focus:border-[var(--accent)] transition-all"
-            />
-            {q && (
-              <button
-                aria-label="清除搜索"
-                onClick={() => { setSearchQuery(""); }}
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors"
-              >
-                <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-                  <path d="M2 2l6 6M8 2l-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                </svg>
-              </button>
-            )}
+            <span>pupu 的 AI 日报</span>
+          </button>
+          <div className="paper-search">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" stroke="currentColor" strokeWidth="1.5"/><path d="M10.5 10.5L14 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>
+            <input data-reader-search aria-label="搜索资讯与专题" placeholder="搜索本期" value={searchQuery} onChange={e=>setSearchQuery(e.target.value)}/>
+            {searchQuery ? <button aria-label="清除搜索" onClick={clearSearch}>×</button> : <kbd>/</kbd>}
           </div>
-
-          {/* Right meta */}
-          <div className="flex items-center gap-3 shrink-0">
-            <span className="text-[12px] text-[var(--text-muted)] hidden sm:block">{digest.dateZh}</span>
-            <div className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-[var(--text-muted)]" />
-              <span className="text-[11px] text-[var(--text-muted)]">本期 {digest.date}</span>
-            </div>
-          </div>
+          <button className="key-guide" onClick={()=>document.querySelector<HTMLDialogElement>("#keyboard-help")?.showModal()} aria-label="键盘阅读指南"><span>快捷键</span> <kbd>?</kbd></button>
         </div>
+        <div className="paper-width"><EditionNav active={q?"":activeSection} counts={counts} navigate={navigate}/></div>
       </header>
-
-      <MobileTabNav activeSection={activeSection} counts={counts} navigate={navigate} />
-
-      <div className="max-w-[1200px] mx-auto px-5 sm:px-8 flex gap-10">
-
-        <DesktopSidebar
-          activeSection={activeSection}
-          counts={counts}
-          navigate={navigate}
-        />
-
-        <main className="flex-1 min-w-0 py-6 sm:py-8">
-
-          {/* Mobile search */}
-          <div className="relative mb-5 lg:hidden">
-            <svg className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" width="13" height="13" viewBox="0 0 16 16" fill="none">
-              <circle cx="6.5" cy="6.5" r="5" stroke="currentColor" strokeWidth="1.5"/>
-              <path d="M10.5 10.5L14 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-            </svg>
-            <input
-              data-reader-search
-              aria-label="搜索资讯与专题"
-              type="text"
-              placeholder="搜索资讯、来源、标签..."
-              value={searchQuery}
-              onChange={(e) => { setSearchQuery(e.target.value); }}
-              className="w-full bg-white border border-[var(--border-light)] rounded-xl pl-9 pr-10 py-2.5 text-[13px] text-[var(--text-primary)] placeholder-[var(--text-muted)] outline-none focus:border-[var(--accent)] transition-all"
-            />
-            {q && (
-              <button aria-label="清除搜索" onClick={() => setSearchQuery("")} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)]">
-                <svg width="11" height="11" viewBox="0 0 10 10" fill="none">
-                  <path d="M2 2l6 6M8 2l-6 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
-                </svg>
-              </button>
-            )}
+      <div className="paper-width">
+        <main className="min-w-0">
+          <div className="issue-line">
+            <h1>AI FRONTIER <span>/</span> {allItems.length} 条资讯 · {topics.length} 个专题</h1>
+            {editionControls}
           </div>
-
-          {/* Hero */}
-          <div className="mb-6">
-            <h1 className="text-[22px] sm:text-[26px] font-bold text-[var(--text-primary)] tracking-tight mb-1">每日 AI 前沿 · 从资讯到洞见</h1>
-            <p className="text-[13px] text-[var(--text-muted)]">{digest.dateZh} · 共 {allItems.length} 条去重资讯 · {topics.length} 个专题</p>
-            <button onClick={() => document.querySelector<HTMLDialogElement>("#keyboard-help")?.showModal()} className="digest-help-trigger mt-3">键盘阅读指南 ?</button>
-          </div>
-
-          {!q && <Coverage coverage={digest.coverage} />}
-          {!q && editionControls}
           {/* Editor Note */}
           {!q && digest.coreInsight && <CoreInsight insight={digest.coreInsight} />}
           {!q && !digest.coreInsight && digest.editorNote && (
             <div className="digest-editor-note mb-8 digest-card-padding">
               <div className="flex items-center gap-2 mb-3">
                 <h2 className="digest-card-title">✦ 本期洞见</h2>
-                <span className="text-[11px] text-[var(--text-muted)] ml-1">· 编辑说明</span>
+                <span className="text-[length:var(--font-meta)] text-[var(--text-muted)] ml-1">· 编辑说明</span>
               </div>
               <DigestText className="digest-editor-prose">{digest.editorNote}</DigestText>
             </div>
@@ -658,7 +514,7 @@ function DigestContent({ digest, editionControls }: { digest: DailyDigest; editi
                 <span className="text-[13px] text-[var(--text-secondary)]">搜索</span>
                 <span className="text-[13px] font-mono text-[var(--text-primary)] bg-[var(--bg-inset)] border border-[var(--border-light)] px-2 py-0.5 rounded-lg break-all min-w-0">&quot;{searchQuery}&quot;</span>
                 <span className="text-[13px] text-[var(--text-muted)]">· {filteredItems?.length ?? 0} 条资讯 / {filteredTopics.length} 个专题</span>
-                <button onClick={() => setSearchQuery("")} className="ml-auto text-[12px] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors border border-[var(--border-light)] rounded-lg px-3 py-1">清除</button>
+                <button onClick={() => setSearchQuery("")} className="ml-auto text-[length:var(--font-caption)] text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors border border-[var(--border-light)] rounded-lg px-3 py-1">清除</button>
               </div>
               <div className="space-y-4 mb-5">{filteredTopics.map((topic) => <TopicCard key={topic.id} topic={topic} editionDate={digest.date}/>)}</div>
               <div className="digest-grid">
@@ -675,9 +531,9 @@ function DigestContent({ digest, editionControls }: { digest: DailyDigest; editi
           {/* Main content */}
           {!q && (
             <>
-              <PersonalDesk items={allItems} date={digest.date}/>
               <TrendSection date={digest.date} topics={topics} background={digest.backgroundTopics} generation={digest.topicGeneration} />
               <KnowledgeGraph items={allItems} topics={allTopics} />
+              <PersonalDesk items={allItems} date={digest.date}/>
               {/* ── 全球热榜 ── */}
               {hotRanking.length > 0 && (
                 <section id="hot-ranking" className="scroll-mt-28 mb-8">
@@ -710,9 +566,10 @@ function DigestContent({ digest, editionControls }: { digest: DailyDigest; editi
             </>
           )}
 
+          {!q && <Coverage coverage={digest.coverage} />}
           <footer className="mt-16 pt-6 border-t border-[var(--border-subtle)]">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-              <span className="text-[12px] text-[var(--text-muted)]">pupu的AI日报 · Claude API 每日自动生成</span>
+              <span className="text-[length:var(--font-caption)] text-[var(--text-muted)]">pupu 的 AI 日报 · AI Frontier</span>
               <div className="flex items-center gap-3 flex-wrap">
                 {(["model-release","benchmark","knowledge-base","thought-leader"] as const).map((k) => (
                   <span key={k} className="digest-badge">

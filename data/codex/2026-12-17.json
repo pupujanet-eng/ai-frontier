@@ -1,0 +1,332 @@
+{
+  "date": "2026-12-17",
+  "articles": [
+    {
+      "key": "flow",
+      "title": "A more helpful creative agent in Google Flow",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview",
+      "publishedAt": "2026-12-15T18:00:00.000Z",
+      "source": "Google AI",
+      "category": "industry",
+      "kind": "primary",
+      "importance": 10,
+      "layers": [
+        "agents",
+        "products"
+      ],
+      "tags": [
+        "视频",
+        "分镜"
+      ],
+      "titleZh": "Google Flow 让同一个助手从写分镜跟到改片",
+      "summaryZh": "Google 开始向部分 AI Ultra 订阅者开放桌面网页预览。用户能在一次对话里拆分镜头、生成画面、安排旁白和配乐，制作最长 60 秒的多镜头视频，再指定某个地方重做。",
+      "whyItMatters": "拿同一条广告改三版，记录有多少镜头能直接沿用，才能算出真实节省的工时。",
+      "limitations": "目前有资格和平台限制，官方演示没有给出跨镜头一致性的独立测评。"
+    },
+    {
+      "key": "higgs",
+      "title": "How Higgsfield built a fast-growing business around AI video",
+      "url": "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video",
+      "publishedAt": "2026-12-17T04:53:24.000Z",
+      "source": "TechCrunch AI",
+      "category": "thought-leader",
+      "kind": "analysis",
+      "importance": 9,
+      "layers": [
+        "business",
+        "products"
+      ],
+      "tags": [
+        "访谈",
+        "视频"
+      ],
+      "titleZh": "Higgsfield 联合创始人谈转向桌面端的原因",
+      "summaryZh": "技术负责人 Yerzat Dulat 在采访中回忆，团队找创意总监聊产品，反复听到同一个要求——能不能控制镜头？公司随后让创作者和工程师一起做工具，把重心从手机应用转向桌面制作。",
+      "whyItMatters": "用户说画面不对时，追问他想改机位、打光还是人物动作，往往比加一排风格滤镜更有用。",
+      "limitations": "这是创始团队的复盘，不能据此单独判断哪项功能带来了增长。"
+    },
+    {
+      "key": "lyria",
+      "title": "Lyria 4: Evolving music generation into co-production",
+      "url": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production",
+      "publishedAt": "2026-12-15T18:01:30.000Z",
+      "source": "Google DeepMind",
+      "category": "research",
+      "kind": "primary",
+      "importance": 9,
+      "layers": [
+        "models",
+        "products"
+      ],
+      "tags": [
+        "音乐",
+        "音轨"
+      ],
+      "titleZh": "Lyria 4 支持保留原录音，单独改一段编曲",
+      "summaryZh": "DeepMind 介绍了音乐模型 Lyria 4。创作者可以从自己的录音起步，改写某一段，或者单独换掉一种乐器的音轨。已有旋律可以继续用，调整时不必整首重做。",
+      "whyItMatters": "把局部编辑做成可试听、可撤销的版本，更容易让音乐人比较两次修改。",
+      "limitations": "原曲风格能保留多少、不同录音条件下效果如何，仍需同一素材对照。"
+    },
+    {
+      "key": "adobe",
+      "title": "Adobe will let Photoshop and Lightroom users turn off generative AI",
+      "url": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai",
+      "publishedAt": "2026-12-16T14:00:00.000Z",
+      "source": "TechCrunch AI",
+      "category": "industry",
+      "kind": "reporting",
+      "importance": 9,
+      "layers": [
+        "products",
+        "governance"
+      ],
+      "tags": [
+        "摄影",
+        "控制权"
+      ],
+      "titleZh": "Adobe 让摄影师一键关闭生成式功能",
+      "summaryZh": "据 TechCrunch 报道，Adobe 正在 Photoshop 和 Lightroom 等应用里推出生成式 AI 总开关。摄影师可以在设置中停用生成式填充等功能，减少工作中误用的机会。",
+      "whyItMatters": "有真实性要求的团队可以先统一编辑设置，再用原片和操作记录核验交付物。",
+      "limitations": "关闭开关无法证明一张历史图片从未被其他工具处理过。"
+    },
+    {
+      "key": "live",
+      "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+      "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1",
+      "publishedAt": "2026-12-16T20:03:38.000Z",
+      "source": "Google DeepMind",
+      "category": "research",
+      "kind": "primary",
+      "importance": 9,
+      "layers": [
+        "models",
+        "products"
+      ],
+      "tags": [
+        "全双工",
+        "语音"
+      ],
+      "titleZh": "Gemini Live Duplex 1 尝试让对话双方同时开口",
+      "summaryZh": "Google 发布两款实时对话模型。Duplex 1 能在说话时继续听声音、看画面，用户可以直接插话。两款都能在 AI Studio 试用，谷歌另将 Live 1 用于移动端 Gemini 应用。",
+      "whyItMatters": "对语音助手来说，听见纠正后多久停止旧回答、能否接着正确做事，比开口快多少更影响体验。",
+      "limitations": "不同语言和嘈杂环境下的插话识别率还需要实际测试。"
+    },
+    {
+      "key": "muse",
+      "title": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
+      "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop",
+      "publishedAt": "2026-12-17T01:09:22.000Z",
+      "source": "TechCrunch AI",
+      "category": "industry",
+      "kind": "reporting",
+      "importance": 8,
+      "layers": [
+        "models",
+        "products"
+      ],
+      "tags": [
+        "社交",
+        "视频"
+      ],
+      "titleZh": "Meta 把图像和视频生成接进 Muse",
+      "summaryZh": "据 TechCrunch 报道，Meta 在 Muse 中加入图片和视频生成，背后是 Muse Image 2 和 Muse Video 2。用户能先描述场景，再对已有视频提出修改要求。",
+      "whyItMatters": "从对话到分享的路径更短，可以观察用户第二次打开时会继续改旧作品，还是重新生成。",
+      "limitations": "公开演示只展示了选中的例子，无法推断复杂编辑的平均成功率。"
+    },
+    {
+      "key": "local",
+      "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
+      "url": "https://huggingface.co/blog/diffusersjs",
+      "publishedAt": "2026-12-15T00:00:00.000Z",
+      "source": "HuggingFace Blog",
+      "category": "research",
+      "kind": "primary",
+      "importance": 8,
+      "layers": [
+        "infrastructure",
+        "products"
+      ],
+      "tags": [
+        "浏览器",
+        "WebGPU"
+      ],
+      "titleZh": "Diffusers.js 把生成任务放到浏览器里跑",
+      "summaryZh": "Hugging Face 发布 JavaScript 库 Diffusers.js，利用 WebGPU 在本机处理图像生成、编辑和放大，也能尝试短视频和音乐生成。跑通这些示例无需调用远程推理接口。",
+      "whyItMatters": "创作工具可以把低清预览放到本机，减少上传素材和等待服务器的时间。",
+      "limitations": "首次下载、显存占用和浏览器兼容性会影响可用性，应用本身的数据传输仍需单独核查。"
+    },
+    {
+      "key": "sandbox",
+      "title": "Using Fly Sprites as a sandboxed code execution environment for Datasette Agent (Advent Day 15)",
+      "url": "https://simonwillison.net/2026/Dec/15/fly-sprites-datasette-agent",
+      "publishedAt": "2026-12-15T23:54:07.000Z",
+      "source": "Simon Willison",
+      "category": "thought-leader",
+      "kind": "primary",
+      "importance": 8,
+      "layers": [
+        "agents",
+        "infrastructure",
+        "governance"
+      ],
+      "tags": [
+        "沙箱",
+        "数据清洗"
+      ],
+      "titleZh": "Simon Willison 给数据助手配了隔离执行环境",
+      "summaryZh": "Willison 演示了 Datasette Agent 的新插件。面对只用 SQL 很难表达的数据导入和清理任务，助手能在 Fly Sprites 提供的隔离环境里运行代码。这也是他计划支持的首个沙箱后端。",
+      "whyItMatters": "把执行代码和写回正式数据拆开，方便在提交前检查改了哪些行。",
+      "limitations": "这是开发者演示，权限隔离和异常恢复还需要结合具体部署复核。"
+    },
+    {
+      "key": "metrics",
+      "title": "Can you trust Hugging Face downloads as a metric of success?",
+      "url": "https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads",
+      "publishedAt": "2026-12-15T12:02:51.000Z",
+      "source": "Nathan Lambert (Interconnects)",
+      "category": "thought-leader",
+      "kind": "analysis",
+      "importance": 7,
+      "layers": [
+        "business",
+        "governance"
+      ],
+      "tags": [
+        "开源",
+        "指标"
+      ],
+      "titleZh": "开源模型下载量变了，用户也跟着变了吗？",
+      "summaryZh": "Nathan Lambert 指出，Hugging Face 统计工具有调整，同时适合本地运行的 GGUF 格式更受关注。两件事叠在一起，让下载曲线很难直接反映使用人数的变化。",
+      "whyItMatters": "看开源模型采用情况时，建议按文件格式和模型体量分组，再补充活跃项目数。",
+      "limitations": "下载、部署和持续使用是不同的统计对象，公开下载量无法直接换算为付费需求。"
+    },
+    {
+      "key": "tokens",
+      "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
+      "url": "https://huggingface.co/blog/tokenizers-v1-release",
+      "publishedAt": "2026-12-16T00:00:00.000Z",
+      "source": "HuggingFace Blog",
+      "category": "research",
+      "kind": "primary",
+      "importance": 7,
+      "layers": [
+        "infrastructure",
+        "models"
+      ],
+      "tags": [
+        "分词",
+        "性能"
+      ],
+      "titleZh": "Tokenizers 1.0 发布，升级前先对照分词结果",
+      "summaryZh": "Hugging Face 发布分词库 1.0。团队报告，相比 0.23 版本，部分测试最高提速 50 倍，99.99% 的编码结果得到相同的词元编号。分词负责把文本转换成模型可以处理的数字序列。",
+      "whyItMatters": "升级时抽取真实中文、特殊符号和长文档做回放，既测吞吐也核对输入是否变化。",
+      "limitations": "最高提速对应特定测试，不能直接换算为整个模型回答速度的提升。"
+    }
+  ],
+  "core": {
+    "takeaway": "AI 做出第一版越来越快，真正影响交付的，是你能不能只改错的那一处，保住已经做对的部分。",
+    "highlights": [
+      "只改错的那一处",
+      "保住已经做对的部分"
+    ],
+    "points": [
+      {
+        "title": "改一个镜头，别重做整条片",
+        "fact": "Flow 能指定镜头返工。Higgsfield 的访谈也提到，导演想自己控制镜头。",
+        "meaning": "客户只想换机位时，人物、光线和节奏都应该留下来。",
+        "watch": "改一处之后，还得跟着修几处？",
+        "highlights": [
+          "控制镜头"
+        ],
+        "sourceIds": [
+          "flow",
+          "higgs"
+        ]
+      },
+      {
+        "title": "让用户随时接手",
+        "fact": "Lyria 4 允许单独换乐器音轨，Adobe 则给摄影师提供了关闭生成式功能的选项。",
+        "meaning": "同一个人做创意草稿和交付纪实照片时，需要的权限完全不同。",
+        "watch": "能否按项目保存设置，并追溯每次修改？",
+        "highlights": [
+          "单独换乐器音轨",
+          "关闭生成式功能"
+        ],
+        "sourceIds": [
+          "lyria",
+          "adobe"
+        ]
+      },
+      {
+        "title": "听到纠正，要能及时停下",
+        "fact": "Gemini Live Duplex 1 在说话时也能继续听。Meta 的 Muse 允许用户针对已经生成的视频追加修改。",
+        "meaning": "对话里的第二条指令经常是在纠正第一条，产品得知道哪些要求已经作废。",
+        "watch": "用户插话后，助手会不会继续执行旧要求？",
+        "highlights": [
+          "纠正第一条"
+        ],
+        "sourceIds": [
+          "live",
+          "muse"
+        ]
+      }
+    ],
+    "boundary": "这些材料能确认产品提供了哪些操作。它们能省多少返工时间，还要看同一批真实任务的对照结果。"
+  },
+  "topics": [
+    {
+      "title": "AI 视频能出片了，为什么导演还在要一个好用的修改键？",
+      "thesis": "专业创作者愿意把项目留在哪个工具里，可能取决于第十次修改时，前九次确认过的细节还能保住多少。",
+      "whyNow": "这周，Google 把分镜和局部修订放进同一次对话，Meta 也让普通用户能追着改视频。Higgsfield 的访谈补上了专业用户的视角。",
+      "layers": [
+        "products",
+        "agents",
+        "business"
+      ],
+      "sections": [
+        {
+          "kind": "fact",
+          "heading": "同一句“再改一下”，背后是三种需求",
+          "body": "据 TechCrunch 报道，Meta 的 Muse 让用户通过对话生成和修改视频。Google Flow 的预览版把范围扩到了多镜头项目，从列出分镜到对齐旁白与音乐都在同一段对话里完成。Higgsfield 联合创始人则回忆，受访创意总监最常提的要求很具体，他们想自己决定镜头怎么动。",
+          "sourceIds": [
+            "muse",
+            "flow",
+            "higgs"
+          ]
+        },
+        {
+          "kind": "analysis",
+          "heading": "改动范围决定了返工成本",
+          "body": "想象一条咖啡广告。客户已经确认了人物、杯子和配乐，只要求把最后两秒换成俯拍。如果重做后桌布换了颜色，剪辑师就得再查前后镜头。一个实用的设计是让用户先选时间段，再锁定要保留的元素，最后并排看修改前后的差异。这样才能判断这次修改究竟省下了几道工序。",
+          "sourceIds": [
+            "flow",
+            "higgs"
+          ]
+        },
+        {
+          "kind": "analysis",
+          "heading": "音乐制作提供了一个更清楚的参照",
+          "body": "乐手说把鼓换掉时，其他乐器通常应该原样保留。Lyria 4 允许替换乐器音轨，把这种习惯带进了生成工具。视频产品也可以借用这个思路，让镜头、动作、字幕和声音各自有版本。对团队来说，能把客户的一句反馈准确地落到某一版素材上，才方便多人分工和验收。",
+          "sourceIds": [
+            "lyria",
+            "flow"
+          ]
+        },
+        {
+          "kind": "uncertainty",
+          "heading": "用同一条片子做一次盲测",
+          "body": "目前能看到的主要是厂商演示和创始人的经验，缺少同一批导演使用不同工具的对照数据。可以把同一组素材分给两组剪辑师，先交首版，再按相同的三条反馈改片。请不知道工具名称的评审检查成片，同时把失败重试、人工修补和等待渲染的时间全部计入成本。",
+          "sourceIds": [
+            "flow",
+            "higgs",
+            "muse"
+          ]
+        }
+      ],
+      "watchNext": [
+        "指定修改一次通过的镜头占比",
+        "从收到反馈到客户确认的总时长"
+      ]
+    }
+  ]
+}

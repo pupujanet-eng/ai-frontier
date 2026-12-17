@@ -23,9 +23,9 @@ async function getTopics(digest: DailyDigest) {
   const briefings = (await Promise.all(files.filter((f) => f.endsWith(".json")).map(async (file) => {
     try { const topic=JSON.parse(await fs.readFile(path.join(process.cwd(), "data/briefings", file), "utf8")) as TrendTopic; return isCompleteTopic(topic)?[topic]:[]; } catch {return [];}
   }))).flat();
-  const historyFiles = await fs.readdir(path.join(process.cwd(), "data/digests")).catch(() => []);
+  const historyFiles = await fs.readdir(path.join(process.cwd(), "public/editions")).catch(() => []);
   const history = await Promise.all(historyFiles.filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f) && f.slice(0,10) < digest.date).sort().reverse().slice(0, 14).map(async (file) => {
-    try { const edition = displayDigest(JSON.parse(await fs.readFile(path.join(process.cwd(), "data/digests", file), "utf8"))); return (edition.topics ?? []).filter(isCompleteTopic); } catch { return []; }
+    try { const edition = displayDigest(JSON.parse(await fs.readFile(path.join(process.cwd(), "public/editions", file), "utf8"))); return (edition.topics ?? []).filter(isCompleteTopic); } catch { return []; }
   }));
   return topicEditions(digest.date, digest.topics ?? [], [...briefings, ...history.flat()]);
 }

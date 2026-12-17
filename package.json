@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "tsx scripts/prepare-editions.ts && next build",
+    "build": "npm run editions && next build",
     "start": "next start",
     "lint": "eslint",
-    "generate": "npx tsx scripts/generate-digest.ts",
+    "editions": "tsx scripts/codex-edition.ts",
+    "sources": "tsx scripts/codex-sources.ts",
+    "generate:legacy": "tsx scripts/generate-digest.ts",
     "test": "tsx --test tests/*.test.ts"
   },
   "dependencies": {
