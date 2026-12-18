@@ -1,0 +1,339 @@
+{
+  "date": "2026-12-19",
+  "cutoff": "2026-12-18T19:00:00+08:00",
+  "articles": [
+    {
+      "key": "ink",
+      "title": "Introducing Inkling Interaction",
+      "url": "https://thinkingmachines.ai/news/inkling-interaction/",
+      "publishedAt": "2026-12-17",
+      "source": "Thinking Machines Lab",
+      "category": "industry",
+      "kind": "primary",
+      "importance": 10,
+      "layers": [
+        "models",
+        "agents",
+        "products"
+      ],
+      "tags": [
+        "实时交互",
+        "并行任务"
+      ],
+      "titleZh": "Inkling Interaction 让助手一边听人改主意，一边做事",
+      "summaryZh": "Thinking Machines Lab 开放实时交互模型预览。模型持续接收语音和画面，判断何时接话、何时保持沉默。它能把检索或制作页面分给后台任务，再把结果带回当前对话。",
+      "whyItMatters": "旧任务返回时，人的要求可能已经变了。产品需要保留每个结果所依据的那一版指令。",
+      "limitations": "网页预览中的作品仅在本次会话中保留，无法导出。开发接口目前只向部分合作伙伴开放。"
+    },
+    {
+      "key": "write",
+      "title": "Talk instead of type with Claude in more apps and languages",
+      "url": "https://claude.com/resources/articles/talk-instead-of-type",
+      "publishedAt": "2026-12-17",
+      "source": "Anthropic",
+      "category": "industry",
+      "kind": "primary",
+      "importance": 10,
+      "layers": [
+        "products",
+        "governance"
+      ],
+      "tags": [
+        "语音输入",
+        "写作"
+      ],
+      "titleZh": "Claude 把听写和代笔分给两个快捷键",
+      "summaryZh": "Anthropic 在桌面端测试 Quick Write。按住一个快捷键，口述内容会写进当前输入框，系统可整理口误。换一个快捷键，用户可以请它代拟或修改文字，再自行检查、发送。",
+      "whyItMatters": "当用户说“我也许能参加”，省掉“也许”就改变了承诺。写作工具需要把这种改动标得比标点变化更醒目。",
+      "limitations": "官方说明称听写只在按键期间收音。音频不存储，但请求与整理后的听写会以文字保存。"
+    },
+    {
+      "key": "asr",
+      "title": "Arabic ASR with NVIDIA Nemotron 3.5 Transcribe: Why the Prompt Language Matters",
+      "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+      "publishedAt": "2026-12-18T05:00:13.000Z",
+      "source": "NVIDIA · Hugging Face",
+      "category": "research",
+      "kind": "primary",
+      "importance": 9,
+      "layers": [
+        "models",
+        "governance"
+      ],
+      "tags": [
+        "语音识别",
+        "多语言"
+      ],
+      "titleZh": "同一段阿拉伯语录音，提示语也会改变听写结果",
+      "summaryZh": "NVIDIA 团队在 SADA 的 6,189 段音频上测试 Nemotron 3.5 Transcribe。与英文提示相比，阿拉伯语提示下的词错误率相对降低了 19.9%。后续实验显示，指令语言和具体措辞都会影响结果。",
+      "whyItMatters": "复现听写评测时，除了记录模型版本，也要保留提示语原文、标点处理和数字规范。",
+      "limitations": "这是特定模型与数据集上的相对降幅。实验没有直接测量承诺、否定或犹豫被误读的频率。"
+    },
+    {
+      "key": "pocket",
+      "title": "Pocket says it has sold 600K devices as it preps to launch an agent for work automation",
+      "url": "https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation",
+      "publishedAt": "2026-12-17T17:00:00.000Z",
+      "source": "TechCrunch",
+      "category": "industry",
+      "kind": "reporting",
+      "importance": 9,
+      "layers": [
+        "business",
+        "products",
+        "agents"
+      ],
+      "tags": [
+        "录音硬件",
+        "会议"
+      ],
+      "titleZh": "Pocket 想把录音设备的生意延伸到会后",
+      "summaryZh": "Pocket 向 TechCrunch 表示，设备累计销量已超过 60 万台。公司计划在次月的 CES 展示新助手，根据会议笔记建议起草邮件、整理消息、安排日程等后续动作。",
+      "whyItMatters": "如果用户总把记录导入别的助手，硬件厂商就难以了解哪些建议最终被采纳。会后的工作入口关系到软件续费。",
+      "limitations": "销量来自企业自述。会后助手仍属发布计划，尚无可核实的留存与付费数据。"
+    },
+    {
+      "key": "presence",
+      "title": "The State of Agent Engineering — Harrison Chase & Julia Schottenstein, LangChain",
+      "url": "https://latent.space/p/langchain-agents",
+      "publishedAt": "2026-12-17T14:07:52.000Z",
+      "source": "Latent Space",
+      "category": "thought-leader",
+      "kind": "analysis",
+      "importance": 9,
+      "layers": [
+        "agents",
+        "products",
+        "governance"
+      ],
+      "tags": [
+        "访谈",
+        "LangChain"
+      ],
+      "titleZh": "LangChain 团队谈分工，先问用户还在不在键盘前",
+      "summaryZh": "在 Latent Space 访谈中，Harrison Chase 和 Julia Schottenstein 讨论了内部助手 Robin。Chase 提出一种分工思路，人在场时能随时补充背景、纠正方向，离开后则适合按任务分别限定指令和权限。",
+      "whyItMatters": "同一位助手从实时对话切换到后台执行时，可以重新确认哪些动作允许独立完成。",
+      "limitations": "这是团队经验和设计假设。不同组织能否减少误操作，取决于任务范围和人员响应速度。"
+    },
+    {
+      "key": "muse",
+      "title": "Meta’s Muse wants to be the voice of your app",
+      "url": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app",
+      "publishedAt": "2026-12-17T18:00:31.000Z",
+      "source": "TechCrunch",
+      "category": "industry",
+      "kind": "reporting",
+      "importance": 8,
+      "layers": [
+        "models",
+        "products",
+        "business"
+      ],
+      "tags": [
+        "语音接口",
+        "开发者"
+      ],
+      "titleZh": "Meta 将 Muse 的实时语音能力开放给开发者",
+      "summaryZh": "据 TechCrunch 报道，Meta 将 Muse Realtime Voice 接入开发者接口。该语音到语音模型已用于自家助手，面向快速应答，提供超过 200 种预设声音，开发者还能调整说话风格。",
+      "whyItMatters": "选型时可以用同一组改口、重叠说话和长停顿的录音，比较不同模型何时抢话、何时等待。",
+      "limitations": "声音选择的数量不能说明复杂意图的识别水平，实际延迟还受应用网络与工具调用影响。"
+    },
+    {
+      "key": "agency",
+      "title": "2026 年度单词：AI 时代，我们更需要「能动性」",
+      "url": "https://www.ifanr.com/1701933",
+      "publishedAt": "2026-12-18T03:07:10.000Z",
+      "source": "爱范儿",
+      "category": "chinese",
+      "kind": "analysis",
+      "importance": 8,
+      "layers": [
+        "products",
+        "governance"
+      ],
+      "tags": [
+        "能动性",
+        "人机关系"
+      ],
+      "titleZh": "爱范儿从 Agency 谈起，委托之后还剩多少主动权",
+      "summaryZh": "爱范儿从英文词 Agency 的不同含义切入，讨论人的能动性与智能体代办之间的关系。人把行动交给代理人，也交出了一部分临场选择的空间。",
+      "whyItMatters": "可以把主动权拆成三个具体动作来观察，用户能否改目标、暂停流程、拒绝采用结果。",
+      "limitations": "这是对技术文化的评论。词汇受到关注，无法证明特定产品让用户更主动或更被动。"
+    },
+    {
+      "key": "shop",
+      "title": "淘宝开店两年多，我开始用 AI 打理自己的生意",
+      "url": "https://sspai.com/post/120090",
+      "publishedAt": "2026-12-17T06:16:18.000Z",
+      "source": "少数派",
+      "category": "chinese",
+      "kind": "community",
+      "importance": 8,
+      "layers": [
+        "business",
+        "products"
+      ],
+      "tags": [
+        "小微经营",
+        "淘宝"
+      ],
+      "titleZh": "淘宝店主复盘两年经营，先让 AI 接手算账",
+      "summaryZh": "少数派一位经营淘宝店的作者分享了夫妻二人的分工变化。他们让 AI 辅助计算利润、制作收入报表、分析自家店铺数据。作者也把经营改善归因于经验增加和选品、定价更加成熟。",
+      "whyItMatters": "一份可重复核对的利润表给店主留下了判断空间。分析哪些商品值得追加库存，仍要结合供货节奏与现金占用。",
+      "limitations": "这是单店自述，经营策略与工具使用同时变化，无法单独估算 AI 对收入的贡献。"
+    },
+    {
+      "key": "swarm",
+      "title": "SmolSwarm: learning to collaborate through self-distillation",
+      "url": "https://huggingface.co/blog/smolswarm",
+      "publishedAt": "2026-12-17",
+      "source": "Hugging Face",
+      "category": "research",
+      "kind": "primary",
+      "importance": 8,
+      "layers": [
+        "models",
+        "agents",
+        "infrastructure"
+      ],
+      "tags": [
+        "开源",
+        "多智能体"
+      ],
+      "titleZh": "SmolSwarm 公开训练方法，让小模型学习如何合作",
+      "summaryZh": "Hugging Face 团队用共享留言板让多个智能体交换进展，再从成功协作记录中选样本微调 Qwen3.5-9B。研究者在两组数学测试中评估了最多 16 个智能体的组合，并公开训练方法。",
+      "whyItMatters": "评估多人协作式系统时，固定总用量，比较新增一个同伴与改善信息传递分别带来多少收益。",
+      "limitations": "数学问题通常有清晰的对错标准。开放式写作和商业决策未必能用同样办法筛选成功样本。"
+    },
+    {
+      "key": "mistral",
+      "title": "Mistral 5. Nano and Flash",
+      "url": "https://mistral.ai/news/mistral-5/",
+      "publishedAt": "2026-12-17",
+      "source": "Mistral AI",
+      "category": "industry",
+      "kind": "primary",
+      "importance": 8,
+      "layers": [
+        "models",
+        "infrastructure",
+        "business"
+      ],
+      "tags": [
+        "开放权重",
+        "推理成本"
+      ],
+      "titleZh": "Mistral 推出 5 Nano 和 Flash 两款开放权重预览模型",
+      "summaryZh": "Mistral 公布两款模型的总参数量与每次计算激活的参数量。Nano 分别约为 950 亿和 70 亿，Flash 分别约为 4,220 亿和 240 亿。厂商同时提供权重与托管接口。",
+      "whyItMatters": "估算自部署成本时，先按总权重测算存储和显存，再用实际并发、上下文长度测试吞吐。",
+      "limitations": "激活参数量只反映部分计算开销。部署前还需核对许可条款，并测试自己的硬件与任务。"
+    }
+  ],
+  "core": {
+    "takeaway": "人在说话时也在想。语音 AI 越快接手，越要给人留下改口的时间。",
+    "highlights": [
+      "改口的时间"
+    ],
+    "points": [
+      {
+        "title": "听写也有编辑权",
+        "fact": "Claude 会整理口述中的改口。NVIDIA 的实验还发现，同一批阿拉伯语录音，换一种提示语，词错误率就有变化。",
+        "meaning": "把“三点，哦，四点”整理成“四点”很省事。把“大概四点”写成“四点”，却替人作了承诺。",
+        "watch": "整理口述时，多少个“可能”被删掉了？",
+        "highlights": [
+          "整理口述",
+          "替人作了承诺"
+        ],
+        "sourceIds": [
+          "write",
+          "asr"
+        ]
+      },
+      {
+        "title": "人还在说，任务已出发",
+        "fact": "Inkling Interaction 能把工作分给后台，同时听用户继续说。Pocket 也计划从会议记录里提取行动建议。",
+        "meaning": "人会在后半句话里推翻前半句。后台结果回来时，最初的委托可能早已失效。",
+        "watch": "一句“先别发”，能叫停哪些在途任务？",
+        "highlights": [
+          "委托可能早已失效"
+        ],
+        "sourceIds": [
+          "ink",
+          "pocket"
+        ]
+      },
+      {
+        "title": "离席也是一种状态变化",
+        "fact": "LangChain 的 Harrison Chase 在访谈里提出，人在键盘前和离开后，适合的智能体分工可能不同。",
+        "meaning": "人在场能随手纠偏。人一离开，原本只需一句话就能消除的歧义，可能被写进另一位同事的日程。",
+        "watch": "会议结束时，哪些权限应当自动收回？",
+        "highlights": [
+          "随手纠偏",
+          "自动收回"
+        ],
+        "sourceIds": [
+          "presence",
+          "agency"
+        ]
+      }
+    ],
+    "boundary": "现有材料能说明听写、并行执行和会后建议各自如何工作。它们尚未给出同一组真实对话中，试探性发言被误当成指令的比例。"
+  },
+  "topics": [
+    {
+      "title": "“要不周五发？”一句商量，什么时候变成了待办？",
+      "thesis": "开会时，人们常把一个想法说出来，借别人的反应判断自己是否赞同它。助手若只留下结论，最先消失的可能正是这段思考。",
+      "whyNow": "本周，实时助手开始一边听一边在后台做事，听写工具主动整理口误，录音硬件厂商也在筹备会后助手。三种产品都得面对同一个问题，怎样听出一句话的分量？",
+      "layers": [
+        "products",
+        "agents",
+        "governance"
+      ],
+      "sections": [
+        {
+          "kind": "fact",
+          "heading": "三个产品，三个接手时刻",
+          "body": "在 Claude 的 Quick Write 里，用户按住快捷键才开始听写，代拟回复还有另一个快捷键。Thinking Machines 的 Inkling Interaction 在会话中持续接收信息，自己判断什么时候接话，也能同时安排后台任务。Pocket 则向 TechCrunch 介绍了下一步计划，等会议结束，再根据笔记提出起草邮件、安排日程等建议。后者仍未正式推出。",
+          "sourceIds": [
+            "write",
+            "ink",
+            "pocket"
+          ]
+        },
+        {
+          "kind": "analysis",
+          "heading": "一句话里，可能藏着三种不同的行动",
+          "body": "设想一次新品会上，有人问“要不周五发”，同事答“渠道那边还没点头”，主持人最后说“周四再定”。这里有人提出方案，有人补充条件，最后团队只约定了下一次决策时间。如果摘要把三句话压成“周五发布”，日期一个字都没听错，团队却平白多出了一项承诺。评估转写质量时，这种错很容易被逐字比对漏掉。",
+          "sourceIds": [
+            "asr",
+            "write"
+          ]
+        },
+        {
+          "kind": "analysis",
+          "heading": "给提议留一个能被否决的位置",
+          "body": "可以让同一条记录依次保留提议、条件和决定。点开日程里的“周四再定”，就能看到周五这个日期是谁提的、还缺谁同意。助手仍然可以提前起草两版通知。等渠道确认后，再请负责人选一版发出去。这样，机器先做了随时能丢弃的准备工作，把改变他人预期的那一步留给真正需要承担后果的人。",
+          "sourceIds": [
+            "ink",
+            "presence",
+            "agency"
+          ]
+        },
+        {
+          "kind": "uncertainty",
+          "heading": "多问一句，也可能让人更少思考",
+          "body": "如果每次记笔记都要求确认，用户很快就可能习惯性地点同意。更值得比较的是三种做法，全部确认、只在影响他人时确认、默认执行但允许撤销。拿同一批获得参与者许可的会议片段做回放，专门挑出临时改口、附带条件和明确授权的句子。除了记录错误，还要计入被打断的次数和漏掉的真实任务，才能看出哪种设计值得保留。",
+          "sourceIds": [
+            "presence",
+            "pocket",
+            "write"
+          ]
+        }
+      ],
+      "watchNext": [
+        "每百条试探性提议中，被误列为已承诺事项的条数",
+        "每次会议的确认次数，以及明确交办却未被记录的任务比例"
+      ]
+    }
+  ]
+}
