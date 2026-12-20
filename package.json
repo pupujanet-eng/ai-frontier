@@ -9,6 +9,8 @@
     "lint": "eslint",
     "issue-date": "tsx scripts/issue-date.ts",
     "editions": "tsx scripts/codex-edition.ts",
+    "editor": "tsx scripts/editor.ts",
+    "focus": "tsx scripts/focus.ts",
     "sources": "tsx scripts/codex-sources.ts",
     "generate:legacy": "tsx scripts/generate-digest.ts",
     "test": "tsx --test tests/*.test.ts"

@@ -1,0 +1,336 @@
+{
+  "date": "2026-12-20",
+  "cutoff": "2026-12-19T19:00:00+08:00",
+  "articles": [
+    {
+      "key": "twin",
+      "title": "InSpatio-R2S2R: An Open-Source Real-to-Sim-to-Real System for Learning Robot Manipulation from Simulation",
+      "url": "https://arxiv.org/html/2612.21930v1",
+      "publishedAt": "2026-12-14T10:32:50Z",
+      "source": "InSpatio · arXiv",
+      "category": "research",
+      "kind": "primary",
+      "importance": 10,
+      "layers": [
+        "models",
+        "infrastructure",
+        "governance"
+      ],
+      "tags": [
+        "仿真",
+        "具身智能"
+      ],
+      "titleZh": "同样练习 4,400 次，机械臂换灯后表现相差 47.7 个百分点",
+      "summaryZh": "InSpatio 团队用两组各 4,400 条模拟轨迹训练同一种抓取策略。只改变摆放位置时，真机在变化光照下的成功率为 40.9%。训练时再随机改变物理参数和外观，成功率升至 88.6%。论文第 4.6 节 给出了对照。",
+      "whyItMatters": "评估仿真数据采购方案时，先问训练里变过什么，再问有多少条。固定数据量做一次对照，才能看清新增变化的价值。",
+      "limitations": "这是 12 月 14 日发布的第一版预印本。每组光照测试各 44 次，物理参数和外观一起改变，无法把全部收益归给灯光。"
+    },
+    {
+      "key": "map",
+      "title": "云图知行张凡：放弃地面采集，押注 AI 生成地图 | 世界模型 50 人",
+      "url": "https://www.leiphone.com/category/ai/S2zHeyvKvlk4lrFc.html",
+      "publishedAt": "2026-12-18T09:38:00.000Z",
+      "source": "雷峰网",
+      "category": "thought-leader",
+      "kind": "analysis",
+      "importance": 9,
+      "layers": [
+        "infrastructure",
+        "business",
+        "products"
+      ],
+      "tags": [
+        "地图",
+        "访谈"
+      ],
+      "titleZh": "云图知行张凡谈做地图，最难的是知道哪里刚刚变了",
+      "summaryZh": "张凡在雷峰网访谈中介绍，团队把遥感影像、带时间地点的照片和车辆轨迹放在一起比对，找出可能发生变化的区域，再局部重算地图。物流客户关心的具体问题包括门址解析和仓网匹配。",
+      "whyItMatters": "一条路画得再精细，也可能已经封闭。评估地图服务时，可以跟踪从道路改变到用户拿到新路线之间隔了多久。",
+      "limitations": "访谈反映创业团队的产品方案。内部发现疑点的比例与真实道路错误率含义不同，后者还需独立抽查。"
+    },
+    {
+      "key": "unitree",
+      "title": "从好莱坞工作室到车企与机器人团队，Seedance 客户生态亮相 FORCE 大会",
+      "url": "https://www.leiphone.com/category/industrynews/GY9mCJ8U13ouONut.html",
+      "publishedAt": "2026-12-18T09:23:00.000Z",
+      "source": "雷峰网",
+      "category": "chinese",
+      "kind": "reporting",
+      "importance": 9,
+      "layers": [
+        "models",
+        "infrastructure",
+        "products"
+      ],
+      "tags": [
+        "宇树",
+        "合成数据"
+      ],
+      "titleZh": "宇树用生成数据拓宽机器人练习场景",
+      "summaryZh": "据雷峰网对 FORCE 大会的报道，宇树科技从少量高质量素材出发，生成不同房间布局、物体组合、视角和光照下的训练样本。小鹏则用动态画面检验汽车设计构想。同一种生成工具进入了两种验收标准不同的工作。",
+      "whyItMatters": "设计师可以凭画面判断造型是否合意。机器人团队还要验证，画面变化能否改善真机动作。",
+      "limitations": "大会报道未公布宇树的真机对照数据，不能用其他团队的实验数字估算它的收益。"
+    },
+    {
+      "key": "ash",
+      "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
+      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+      "publishedAt": "2026-12-15T15:47:52.000Z",
+      "source": "Multiverse Computing",
+      "category": "research",
+      "kind": "primary",
+      "importance": 9,
+      "layers": [
+        "models",
+        "infrastructure"
+      ],
+      "tags": [
+        "端侧推理",
+        "机械臂"
+      ],
+      "titleZh": "一块 8 GB 开发板，带动机械臂把笔放进杯子",
+      "summaryZh": "Multiverse Computing 展示了两次真机运行。机械臂把笔放进杯子，又在另一段演示中把零食递到人手里。模型在 Jetson Orin Nano Super 上运行，两个具体任务的练习数据来自模拟环境。",
+      "whyItMatters": "小型设备能否独立运行，会影响机器人断网时的响应能力，也决定每个工位需要多少额外计算设备。",
+      "limitations": "模型此前接触过同类机械臂的公开数据。两个任务没有专门录制真机示范，两段成功演示也无法给出长期成功率。"
+    },
+    {
+      "key": "holo",
+      "title": "地平线公布最新技术进展 携手产业伙伴共赴物理AI新征程",
+      "url": "https://www.leiphone.com/category/industrynews/3P4rbvy9WXTNN28Z.html",
+      "publishedAt": "2026-12-19T06:45:00.000Z",
+      "source": "雷峰网",
+      "category": "chinese",
+      "kind": "reporting",
+      "importance": 8,
+      "layers": [
+        "models",
+        "agents",
+        "infrastructure"
+      ],
+      "tags": [
+        "地平线",
+        "机器人"
+      ],
+      "titleZh": "地平线把感知、运动和任务协作放进 HoloWorld 框架",
+      "summaryZh": "据地平线技术生态大会报道，HoloWorld 将视觉、全身运动、物体操作、环境建模和智能体协作分成五个模块。团队提出让机器人在设备上完成更多实时判断。",
+      "whyItMatters": "一台机器人伸手抓空时，拆开查看目标位置、动作规划和执行反馈，更容易找到应该补数据的环节。",
+      "limitations": "大会介绍了框架设计。各模块可下载的版本、许可和跨设备表现，仍需逐项核对。"
+    },
+    {
+      "key": "molmo",
+      "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
+      "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
+      "publishedAt": "2026-12-17T19:24:18.000Z",
+      "source": "Ai2 · Hugging Face",
+      "category": "research",
+      "kind": "primary",
+      "importance": 8,
+      "layers": [
+        "models",
+        "infrastructure"
+      ],
+      "tags": [
+        "开源",
+        "视觉定位"
+      ],
+      "titleZh": "让模型直接指出图中位置，推理软件也得跟着改",
+      "summaryZh": "Ai2 团队复盘了把 Molmo 3 接入开源推理软件 vLLM 的过程。模型用专门的计算模块直接指出图中位置、圈出物体轮廓。为了接收这些结果，工程师需要改造原本围绕文本输出设计的流程。",
+      "whyItMatters": "视觉模型选型时可以先跑通从像素定位到下游程序读取结果的全过程，避免部署后才发现输出格式不兼容。",
+      "limitations": "这篇工程记录讨论的是特定架构的适配工作，不能据此推断所有视觉服务都会提速。"
+    },
+    {
+      "key": "chip",
+      "title": "地平线公布新一代旗舰智驾芯片征程 7P，下一代 HSD 冲击千公里一次接管",
+      "url": "https://www.ifanr.com/1702630",
+      "publishedAt": "2026-12-18T13:57:09.000Z",
+      "source": "爱范儿",
+      "category": "chinese",
+      "kind": "reporting",
+      "importance": 8,
+      "layers": [
+        "infrastructure",
+        "products",
+        "business"
+      ],
+      "tags": [
+        "车载芯片",
+        "辅助驾驶"
+      ],
+      "titleZh": "地平线公布征程 7P，车载计算还要算上数据搬运时间",
+      "summaryZh": "据爱范儿报道，地平线公布了计划于 2027 年推向市场的征程 7P。厂商称，新平台可用内存带宽较上代提高至四倍，并在芯片上引入自研图像处理模块，缩短摄像头数据进入计算环节的等待。",
+      "whyItMatters": "评价一套车载系统，可以从摄像头采样一直计时到控制指令发出，找出拥堵发生在哪一段。",
+      "limitations": "参数来自厂商发布会。单段处理耗时无法代表整车反应时间，下一代辅助驾驶的接管指标仍属目标。"
+    },
+    {
+      "key": "adapter",
+      "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
+      "url": "https://huggingface.co/blog/qwen4-harness-adapters",
+      "publishedAt": "2026-12-18",
+      "source": "Hugging Face",
+      "category": "research",
+      "kind": "primary",
+      "importance": 8,
+      "layers": [
+        "models",
+        "agents",
+        "infrastructure"
+      ],
+      "tags": [
+        "编程助手",
+        "开源"
+      ],
+      "titleZh": "Qwen4 编程适配器，把每道做对的题花了多少也列出来",
+      "summaryZh": "Hugging Face 团队在固定基础模型权重的情况下，训练一小组额外参数，让模型适应编程工具。团队报告，在 SWE-bench Pro Hard 的高推理档，适配前后平均解题率均为 69.3%。他们还单独比较了共同解出的任务所耗的输出词元。",
+      "whyItMatters": "两款助手解题率接近时，值得同时看失败尝试、工具调用和总等待时间，算出交付一项修复的完整成本。",
+      "limitations": "用量图只纳入各组都能解出的题，不能直接外推整个代码库的费用变化。"
+    },
+    {
+      "key": "capital",
+      "title": "India’s deep tech ambitions collide with its VCs’ risk appetite",
+      "url": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite",
+      "publishedAt": "2026-12-18T01:02:00.000Z",
+      "source": "TechCrunch",
+      "category": "industry",
+      "kind": "reporting",
+      "importance": 7,
+      "layers": [
+        "business",
+        "infrastructure"
+      ],
+      "tags": [
+        "硬科技",
+        "创业融资"
+      ],
+      "titleZh": "印度硬科技融资额增长，第一次拿到钱的公司却更少了",
+      "summaryZh": "TechCrunch 援引 Tracxn 数据称，印度硬科技领域 2026 年融资总额增长 38%，首次获得融资的企业数下降 53% 至 84 家。做电路板设计 AI 工具的 Copperhead 创始人表示，团队已启动在美国注册公司的程序。",
+      "whyItMatters": "对需要先造样机才能证明价值的团队，第一笔资金何时到账，可能比行业全年融资总额更能说明生存条件。",
+      "limitations": "统计覆盖整个硬科技行业。单家公司的选址过程，无法说明所有 AI 初创公司都会作出相同选择。"
+    },
+    {
+      "key": "links",
+      "title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
+      "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension",
+      "publishedAt": "2026-12-18T22:19:44.000Z",
+      "source": "TechCrunch",
+      "category": "industry",
+      "kind": "reporting",
+      "importance": 7,
+      "layers": [
+        "products",
+        "business",
+        "governance"
+      ],
+      "tags": [
+        "搜索",
+        "用户选择"
+      ],
+      "titleZh": "EFF 用浏览器扩展给搜索用户一个关闭 AI 摘要的选项",
+      "summaryZh": "据 TechCrunch 报道，电子前哨基金会推出 Just the Links 扩展，允许用户在 Google 和 Bing 的搜索结果页隐藏 AI 摘要。该组织还呼吁搜索平台把选择权直接放进产品设置。",
+      "whyItMatters": "对内容发布者，摘要曝光量与读者进入原文的次数需要分开统计。对搜索用户，找原始出处时能否快速切换视图也值得观察。",
+      "limitations": "扩展改变浏览器里的展示。主动安装它的人有明确偏好，无法代表全部搜索用户。"
+    }
+  ],
+  "core": {
+    "takeaway": "教机器人认识世界，最难的是替它选好哪些细节可以变，哪些规律必须守住。",
+    "highlights": [
+      "哪些细节可以变",
+      "哪些规律必须守住"
+    ],
+    "points": [
+      {
+        "title": "换一盏灯，考的是抓取",
+        "fact": "InSpatio 的机械臂在变化光照下抓放物品。训练时加入外观和物理参数的随机变化后，真机成功率从 40.9% 升至 88.6%。",
+        "meaning": "如果每次杯子旁边都有同一块阴影，机器可能学会了认阴影。换灯能暴露这种取巧。",
+        "watch": "移走阴影，夹爪还能对准杯沿吗？",
+        "highlights": [
+          "40.9%",
+          "88.6%"
+        ],
+        "sourceIds": [
+          "twin"
+        ]
+      },
+      {
+        "title": "省掉的是哪段示范",
+        "fact": "Ash 机械臂在模拟环境中练习把笔放进杯子。此前，模型已用同类机械臂的公开数据做过训练。",
+        "meaning": "过去积累的经验让新动作更容易学。估算成本时，要分清第一次认身体和后来学任务各花了多少。",
+        "watch": "换一副夹爪，哪些经验还用得上？",
+        "highlights": [
+          "公开数据",
+          "换一副夹爪"
+        ],
+        "sourceIds": [
+          "ash"
+        ]
+      },
+      {
+        "title": "地图也有保质期",
+        "fact": "云图知行创始人张凡介绍，团队对比车辆轨迹和不同时点的影像，找出需要更新的区域，再局部重算地图。",
+        "meaning": "机器人要学会忽略光线变化，地图却不能忽略路口多出的隔离栏。任务决定了什么算噪声。",
+        "watch": "从封路到路线更新，用户要等多久？",
+        "highlights": [
+          "局部重算",
+          "什么算噪声"
+        ],
+        "sourceIds": [
+          "map"
+        ]
+      }
+    ],
+    "boundary": "抓取数字来自同一篇预印本、同一种策略，每组光照测试各 44 次。阴影是解释可能机制的例子，研究没有单独测量模型对阴影的依赖。"
+  },
+  "topics": [
+    {
+      "title": "训练机器人，为什么要故意把练习场变得不一样？",
+      "thesis": "复制一间逼真的房间，只给了机器人一种经验。要教它在陌生厨房里抓住同一只杯子，还要让它见过杯子没变、周围却全变了的情形。",
+      "whyNow": "宇树在本周的产业大会上介绍了怎样生成多种训练场景。同期公开的 InSpatio 实验固定了练习次数，让我们有机会单独看一看，改变练习内容究竟值多少。",
+      "layers": [
+        "models",
+        "infrastructure",
+        "governance"
+      ],
+      "sections": [
+        {
+          "kind": "fact",
+          "heading": "模拟器里只差两分，真机上差了三十五分",
+          "body": "InSpatio 团队让同一种抓取策略各练习 4,400 条模拟轨迹。一组只改变物体和篮子的摆放，另一组还改变外观与物理参数。在常规条件下，两组在模拟器里分别拿到 94% 和 96% 的成功率，换到真机则是 56.8% 和 92%。另据雷峰网报道，宇树也在用生成数据变换场景布局、物体组合和光照，但尚未公布同口径的对照结果。",
+          "sourceIds": [
+            "twin",
+            "unitree"
+          ]
+        },
+        {
+          "kind": "analysis",
+          "heading": "杯子、影子和一条碰巧管用的捷径",
+          "body": "设想训练桌上的灯固定在左侧，杯子总在阴影左边两厘米。记住这个偏移量也能把杯子抓起来。只有把灯移到另一侧，凭阴影定位和凭杯沿定位的区别才会显现。设计练习场的人其实替机器做了一次判断，什么线索应该在环境变动后依然可信？这也解释了为什么单看熟悉场景里的高分，很难知道机器究竟学到了什么。",
+          "sourceIds": [
+            "twin",
+            "ash"
+          ]
+        },
+        {
+          "kind": "analysis",
+          "heading": "换个任务，昨天的噪声就是今天的消息",
+          "body": "地图团队面对的是相反的难题。同一个路口，照片颜色变深可能只是下雨，车辆轨迹连续几天绕开入口，却可能意味着道路封闭。张凡在访谈中谈到用多种观测寻找变化，再触发局部更新。把这套思路带回机器人训练，团队可以为每种变化写下预期。换桌布，动作应该照旧；换成装满水的杯子，施力就该跟着变。",
+          "sourceIds": [
+            "map",
+            "twin"
+          ]
+        },
+        {
+          "kind": "uncertainty",
+          "heading": "什么时候，真实示范更划算？",
+          "body": "InSpatio 另取六种物品比较，采用 180 条真人遥控示范的策略在熟悉条件下成功率为 98.3%，用 1,200 条模拟轨迹训练的策略为 96.7%。对很少换货的工位，直接录示范可能已经够用。可以固定同一笔预算，让两组分别承担建模、采集和调试成本，再临时更换包装与照明，比较每千次抓取需要多少人工干预。",
+          "sourceIds": [
+            "twin",
+            "ash"
+          ]
+        }
+      ],
+      "watchNext": [
+        "更换照明和包装后，每千次抓取新增的人工干预次数",
+        "加入一种新商品后，达到相同真机成功率所需的总工时"
+      ]
+    }
+  ]
+}

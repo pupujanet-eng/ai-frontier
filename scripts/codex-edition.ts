@@ -1,3 +1,6 @@
+import { buildLibrary, type Publication } from "../src/lib/library";
+import { checkLead, evidenceHistory, type Agenda } from "./editor";
+import { compileReading, type ReadingDraft } from "../src/lib/reading";
 import { evidenceEnd } from "../src/lib/issue-time";
 import { promises as fs } from "node:fs";
 import path from "node:path";
@@ -10,8 +13,11 @@ import { assertCompleteEdition } from "./publish-digest";
 import { prepareEditions } from "./prepare-editions";
 
 type Story = Pick<DigestItem, "source" | "title" | "url" | "category" | "titleZh" | "summaryZh" | "tags" | "importance" | "layers" | "whyItMatters" | "limitations"> &
-  {key:string; publishedAt:string; kind:SourceKind; relevance?:DigestItem["relevance"]; insight?:string};
+  {key:string; originUrl?:string; publishedAt:string; kind:SourceKind; relevance?:DigestItem["relevance"]; insight?:string};
 export type Copy = {
+  publication?: Publication;
+  agenda?: Agenda;
+  reading?: ReadingDraft;
   date:string; cutoff?:string; articles:Story[];
   core: Pick<CoreInsight, "takeaway" | "highlights" | "points" | "boundary">;
   topics: Pick<TrendTopic, "title" | "thesis" | "whyNow" | "layers" | "sections" | "watchNext">[];
@@ -52,6 +58,8 @@ export function compileCopy(copy: Copy, date: string, now = new Date()): DailyDi
   const topics = validatedTopics(copy.topics.map(t=>({...t,sections:t.sections.map(s=>({...s,sourceIds:resolve(s.sourceIds)}))})),inputs,date);
   const by = (category:DigestItem["category"])=>stories.filter(i=>i.category===category);
   const digest = displayDigest({
+    publication:copy.publication,
+    reading: copy.reading ? compileReading(copy.reading,date,copy.cutoff,copy.articles) : undefined,
     schemaVersion:2,date,cutoff:copy.cutoff,dateZh:new Intl.DateTimeFormat("zh-CN",{dateStyle:"full",timeZone:"Asia/Shanghai"}).format(new Date(date+"T00:00:00+08:00")),
     hotRanking:stories.slice(0,10),pmHighlights:stories.filter(i=>i.relevance!=="general"),
     githubNew:by("github-new"),githubHot:by("github-hot"),research:by("research"),industry:by("industry"),
@@ -79,12 +87,24 @@ export async function preparePublication() {
   const dir = await fs.mkdtemp(path.join(tmpdir(),"ai-frontier-"));
   try {
     const editions = new Map<string,DailyDigest>();
+    const recent: Copy[] = [];
     for (const folder of ["data/reviewed-editions","data/codex"]) {
-      for (const name of (await fs.readdir(folder)).filter(n=>n.endsWith(".json")).sort().slice(-90)) {
+      for (const name of (await fs.readdir(folder)).filter(n=>n.endsWith(".json")).sort()) {
         if (!/^\d{4}-\d{2}-\d{2}\.json$/.test(name)) throw Error("Invalid edition filename: "+name);
         const date = name.slice(0,10);
         if (editions.has(date) || (folder!=="data/codex" && date > beijingDay())) throw Error("Duplicate or future date: "+date);
         const raw = JSON.parse(await fs.readFile(path.join(folder,name),"utf8"));
+        if (folder === "data/codex") {
+          // Optional review overlays keep existing source editions unchanged.
+          const overlay = await fs.readFile(path.join("data/reading",name),"utf8")
+            .catch(error => { if (error.code !== "ENOENT") throw error; });
+          if (overlay !== undefined) {
+            if (raw.reading) throw Error("Duplicate reading draft: " + date);
+            raw.reading = JSON.parse(overlay);
+          }
+          if (date >= "2026-12-20" || raw.agenda || raw.publication) checkLead(raw,raw.reading,evidenceHistory(recent));
+          recent.push(raw);
+        }
         const digest = folder==="data/codex" ? compileCopy(raw,date) : displayDigest(raw,date);
         assertCompleteEdition(digest,date);
         if (folder==="data/codex") checkNewEvidence(digest,[...editions.values()]);
@@ -94,8 +114,25 @@ export async function preparePublication() {
     }
     const dates = [...editions.keys()].sort().reverse();
     if (!dates.length) throw Error("No complete edition");
-    const published = await prepareEditions(dir,"public/editions");
-    if (JSON.stringify(published)!==JSON.stringify(dates.slice(0,90))) throw Error("Archive mismatch");
+    const notes=JSON.parse(await fs.readFile("data/backlist.json","utf8"));
+    const library=buildLibrary([...editions.values()],notes);
+    // Previous releases remain accessible without adding a second entry to
+    // the timeline or treating the old file as a new issue.
+    const originals:Record<string,DailyDigest>={};
+    for (const entry of library) {
+      const file=path.join("data/originals",entry.date+".json");
+      const saved=await fs.readFile(file,"utf8").catch(e=>{ if(e.code!=="ENOENT") throw e; });
+      if (saved) {
+        const original=compileCopy(JSON.parse(saved),entry.date);
+        originals[entry.date]=original;
+        entry.originalTitle=original.topics![0].title;
+      }
+    }
+    const published = await prepareEditions(dir,"public/editions",dates.length);
+    if (JSON.stringify(published)!==JSON.stringify(dates)) throw Error("Archive mismatch");
+    for (const [date,original] of Object.entries(originals))
+      await fs.writeFile("public/editions/original-"+date+".json",JSON.stringify(original));
+    await fs.writeFile("public/editions/library.json",JSON.stringify(library));
     console.log("Latest complete edition: "+dates[0]);
   } finally { await fs.rm(dir,{recursive:true,force:true}); }
 }

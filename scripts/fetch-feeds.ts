@@ -69,7 +69,7 @@ const BASE_FEEDS = [
     category: "industry",
   },
   {
-    url: "https://openai.com/news/rss/",
+    url: "https://openai.com/news/rss.xml",
     source: "OpenAI News",
     category: "industry",
   },

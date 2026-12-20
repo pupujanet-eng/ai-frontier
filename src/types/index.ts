@@ -25,6 +25,8 @@ export interface DigestItem {
 }
 
 export interface DailyDigest {
+  publication?: import("../lib/library").Publication;
+  reading?: import("../lib/reading").Reading;
   cutoff?: string;
   editionNote?: string;
   comparison?: { date: string; items: Record<string, "new" | "updated" | "repeat"> };

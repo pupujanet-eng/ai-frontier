@@ -1,0 +1,11 @@
+{
+  "2026-10-15":{"title":"从 Gemini 4 Argon 看前沿模型竞争"},
+  "2026-10-16":{"title":"个人智能体能接手哪些工作？","connections":[{"concept":"Agent Harness","layer":"agents","lesson":"让助手操作电脑之前，先分清哪些账号和页面允许它访问。"}]},
+  "2026-10-17":{"title":"模型能力该由谁来评估？","connections":[{"concept":"独立验证","layer":"governance","lesson":"除了厂商自己的测试，独立评估方能否公开结果也很重要。"}]},
+  "2026-10-18":{"title":"智能体越权时，数据如何越过权限边界？"},
+  "2026-10-19":{"title":"开放权重之后，模型还要跨过哪些应用门槛？"},
+  "2026-11-24":{"title":"智能体怎样证明任务真的完成了？","connections":[{"concept":"Agent Harness","layer":"agents","lesson":"保留工具执行记录，遇到失败时才能定位从哪一步恢复。"},{"concept":"任务验收","layer":"governance","lesson":"把完成条件写成外部系统可以核实的结果。"}]},
+  "2026-12-17":{"title":"AI 视频怎样只改错的地方？","connections":[{"concept":"人机协作","layer":"products","lesson":"让创作者锁定满意的部分，只重做指定的镜头或音轨。"}]},
+  "2026-12-18":{"title":"当 AI 也在判卷，谁来检查它漏掉的证据？","connections":[{"concept":"独立验证","layer":"governance","lesson":"出题和判卷可能共享盲点，需要引入能独立质疑问题设定的证据。"},{"concept":"任务验收","layer":"governance","lesson":"拿掉最关键的证据，检查模型能否主动承认无法判断。"}]},
+  "2026-12-19":{"title":"语音助手何时该把一句提议写进待办？","connections":[{"concept":"人机协作","layer":"products","lesson":"先把提议和决定分开，给说话的人一次改口的机会。"}]}
+}

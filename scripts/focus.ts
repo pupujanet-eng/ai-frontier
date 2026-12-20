@@ -1,0 +1,55 @@
+import type { FeedHealth } from "../src/types";
+import { promises as fs } from "node:fs";
+import { eveningIssue } from "../src/lib/issue-time";
+import { canonicalUrl } from "./content-utils";
+import { selectEvidence, type Angle, type Context } from "./selection";
+import type { FeedItem } from "./fetch-feeds";
+
+export async function writeBrief(cache: {date:string; cutoff:string; items:FeedItem[]; health?:FeedHealth[]; desk?: {models:{leads:{url:string}[]}[]}}, angle?: Angle) {
+  const {date, cutoff, items} = cache;
+  const previous = new Set<string>();
+  const openQuestions: Context["openQuestions"] = [];
+  const files = (await fs.readdir("data/codex")).filter(f=>f.endsWith(".json") && f.slice(0,10)<date).sort().slice(-7).reverse();
+  for (const file of files) {
+    const past = JSON.parse(await fs.readFile("data/codex/"+file,"utf8"));
+    const overlay = await fs.readFile("data/reading/"+file,"utf8")
+      .catch(error=>{ if(error.code!=="ENOENT") throw error; });
+    const reading = overlay ? JSON.parse(overlay) : past.reading;
+    for (const article of [...past.articles,...(reading?.extra ?? [])]) {
+      previous.add(canonicalUrl(article.url));
+      if (article.originUrl) previous.add(canonicalUrl(article.originUrl));
+    }
+    openQuestions.push({date:past.date, takeaway:reading?.cover.lead ?? past.core.takeaway,
+      watch:past.publication?.question ?? reading?.market.test ?? past.topics[0].watchNext[0]});
+  }
+  const modelChanges = cache.desk?.models.flatMap(m=>m.leads.slice(0,1).map(l=>l.url)) ?? [];
+  const brief = selectEvidence(items,cutoff,{previous,openQuestions,modelChanges},angle);
+  const output = ".digest-cache/"+(angle ? "focus-" : "scan-")+date+".json";
+  if (!angle && cache.health) {
+    const missing=cache.health.filter(s=>s.status==="error").map(s=>s.source);
+    const empty=cache.health.filter(s=>s.status==="empty").map(s=>s.source);
+    console.log("订阅失败，优先补查一手发布",missing.join("、") || "无");
+    console.log("无近期条目，按选题检查缺口",empty.join("、") || "无");
+  }
+  if (angle && !brief.selected.length) console.log("缓存无命中，请定向核对原始发布。");
+  const payload = JSON.stringify(brief);
+  const stats={
+    inputs:items.length, candidates:brief.selected.length,
+    publishers:new Set(brief.selected.map(s=>new URL(s.url).hostname)).size,
+    inputBytes:Buffer.byteLength(JSON.stringify(items)), outputBytes:Buffer.byteLength(payload),
+  };
+  console.log("本地筛选统计（字节，非 token）",JSON.stringify(stats));
+  await fs.writeFile(output,payload);
+  console.log(output, brief.selected.length+"/"+items.length,"条",Buffer.byteLength(payload),"bytes");
+}
+
+async function main() {
+  const {date,cutoff} = eveningIssue();
+  const [question,...args] = process.argv.slice(2);
+  const anchors=args.filter(t=>t.startsWith("+")).map(t=>t.slice(1));
+  const terms=args.filter(t=>!t.startsWith("+"));
+  const cache = JSON.parse(await fs.readFile(".digest-cache/sources-"+date+".json","utf8"));
+  if (cache.date!==date || cache.cutoff!==cutoff) throw Error("Unexpected cache date");
+  await writeBrief(cache,question ? {question,terms,anchors} : undefined);
+}
+if (process.argv[1]?.endsWith("focus.ts")) main().catch(error=>{console.error(error);process.exitCode=1;});

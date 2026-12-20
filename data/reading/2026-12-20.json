@@ -1,0 +1,186 @@
+{
+  "date": "2026-12-20",
+  "cover": {
+    "subject": "Skydive / Agent Harness",
+    "title": "AI 操作电脑时，\n该在哪一步停下？",
+    "art": "pointer",
+    "lead": "OpenAI 的 Skydive 能连续读取电脑画面。同一个模型做桌面测试，单项任务从约 11 分钟缩短到约 2 分钟。操作越快，人越难及时打断。我们的判断是，执行框架应在每次操作前检查权限，遇到超出授权的动作就停下。",
+    "highlight": "操作前检查权限",
+    "ref": "sky"
+  },
+  "feature": {
+    "title": "实时视频怎样加快电脑操作？",
+    "intro": "在 OpenAI 早期的方案里，模型执行动作后会再次请求截图，等画面传回来，才能判断下一步。12 月 14 日发布的 Skydive 把整个桌面变成连续的视频流。窗口还在切换时，模型就能看到变化，用户说的话也会实时传入。",
+    "mechanism": "OpenAI 同时改了模型推理和桌面控制软件。它在 OSWorld 2.1 桌面任务测试中报告，两种方案使用同一个 GPT-6.1 Terra 模型，准确率相近。提速是整套系统改造的结果，视频流单独贡献了多少，现有数据还看不出来。",
+    "comparison": {
+      "label": "人怎样接手正在执行的任务？",
+      "items": [
+        [
+          "人在电脑前",
+          "Skydive 优先响应人的鼠标操作。在发送消息等部分动作前，它会停几秒让人检查。"
+        ],
+        [
+          "人已离开",
+          "Google 本周发布的 Gemini Agent 可以在后台继续工作。用户可以用语音或点击确认发送消息、完成购买等动作。"
+        ],
+        [
+          "关键区别",
+          "“随时可以打断”要求人一直看着。“确认以后才执行”允许人先离开。"
+        ]
+      ]
+    },
+    "ref": "gem",
+    "related": [
+      "zs",
+      "adapter"
+    ],
+    "limit": "ZDNET 作者请 Skydive 在网站后台修改一篇文章。助手改完就发了，没让他先审稿。作者也没明确要求只存草稿。这次试用暴露了指令里的歧义，无法用来估算误发布率。"
+  },
+  "productTitle": "国内团队怎样改进执行和验收？",
+  "products": [
+    {
+      "team": "DeepSeek",
+      "product": "V4.1 Flash 1214",
+      "ref": "ds",
+      "title": "并行调用工具，省掉不必等待的时间",
+      "fact": "DeepSeek 在 12 月 14 日的更新中说明，新版 Flash 能同时调用多个工具。该版本公布的编程智能体成绩使用了 Claude Code 的执行框架。",
+      "view": "模型和执行框架可以来自不同团队。比较两款模型时，先让它们使用相同的工具、权限和重试次数，才能判断差距来自哪里。",
+      "question": "如果同时查库存和运费，哪条结果必须等下单前再核对？"
+    },
+    {
+      "team": "MiniMax",
+      "product": "Finance Last Exam",
+      "ref": "fle",
+      "title": "把关键错误单列出来，平均分就有了边界",
+      "fact": "MiniMax 和金融从业者设计了 28 项任务，在 1,346 项检查中设了 89 项硬性要求。以报表无法配平为例，判定触犯这条要求的评审会给这次任务打零分。",
+      "view": "这套思路可以借给采购助手。它也许找到了更低的单价，可只要擅自改了交期，省下的几百元就可能换来整条线停工。验收时应该单独记下这类错误。",
+      "question": "你负责的产品里，哪一种错误足以抵消其他步骤的全部成绩？"
+    }
+  ],
+  "market": {
+    "title": "采购助手怎样避免下错一张订单？",
+    "hypothesis": "一家工厂需要补 500 件零件，周五前必须到货。新报价便宜 8%，到货时间却改到下周一。假设工厂愿意为减少停线风险付费，这套系统应当怎样设计？",
+    "layers": {
+      "models": {
+        "text": "模型把报价拆成单价、数量和到货日，标出“便宜 8%”附带的交期变化。",
+        "ref": "ds"
+      },
+      "infrastructure": {
+        "text": "记下每份报价的有效期和库存更新时间。提交前只重查可能已经变化的字段。",
+        "ref": "ds"
+      },
+      "agents": {
+        "text": "执行框架同时查价和查库存。发现日期超限后保存两份报价，暂停提交，等待生产负责人决定。",
+        "ref": "codex"
+      },
+      "products": {
+        "text": "界面给出明确选项。保留周五到货的原订单，还是接受便宜 8%、晚三天的新方案？",
+        "ref": "gem"
+      },
+      "business": {
+        "text": "按每笔合格订单的实际成本比价。把运费、复核工时、加急补救和停线损失都算进去。",
+        "ref": "enterprise"
+      },
+      "governance": {
+        "text": "批准记录绑定供应商、数量、价格和交期。下单接口逐项核对。网络超时后先查原单，避免重复采购。",
+        "ref": "claude"
+      }
+    },
+    "test": "拿历史订单回放，比较“每单都问”和“条件变了才问”。记录每百单漏掉几次关键变化、误拦几次正常操作，以及采购员用了多少时间复核。"
+  },
+  "voiceTitle": "让 AI 看见结果，也让它少看隐私",
+  "voices": [
+    {
+      "name": "Ryan Lopopolo",
+      "role": "OpenAI 工程师",
+      "medium": "2 月 11 日 · Harness Engineering 回看",
+      "ref": "ryan",
+      "topic": "为什么要让 Codex 自己打开应用？",
+      "answer": "Lopopolo 在工程复盘中介绍，团队给每个代码版本准备了独立运行环境，并接入浏览器调试工具。Codex 可以自己打开页面、复现故障，改完再验证。这样一来，工程师就不必在每次修改后替它检查页面、描述错误。",
+      "prompt": "你的助手完成一次写入后，能读回最终记录，还是只能看到请求已发送？"
+    },
+    {
+      "name": "Meredith Whittaker",
+      "role": "Signal 基金会主席",
+      "medium": "12 月 17 日 · Decoder 访谈 05:11 起",
+      "ref": "mw",
+      "topic": "帮朋友安排聚会，要先读多少私人信息？",
+      "answer": "Whittaker 用筹备生日聚会举例。为了选一个大家都有空的日子，助手可能需要查联系人、读群聊。哪怕最后一条邀请都没发出去，群里其他人的消息也已经进入了助手能接触的范围。",
+      "prompt": "如果只需要知道谁周六有空，能否只让助手拿到空闲时段？"
+    }
+  ],
+  "closing": "谁应该决定 AI 可以看到什么、做到哪一步？负责执行的人，还是承担后果的人？",
+  "background": [
+    {
+      "key": "agy",
+      "source": "Google · Gemini API",
+      "date": "2026-05-19",
+      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/managed-agents-gemini-api/"
+    },
+    {
+      "key": "codex",
+      "source": "OpenAI · Codex",
+      "date": "2026-08-19",
+      "url": "https://developers.openai.com/blog/codex-as-a-platform"
+    },
+    {
+      "key": "claude",
+      "source": "Claude Code · Hooks",
+      "url": "https://code.claude.com/docs/en/hooks"
+    },
+    {
+      "key": "dsh",
+      "source": "DeepSeek Harness · Computer Use",
+      "url": "https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/user/guide/computer-use.md"
+    },
+    {
+      "key": "tax",
+      "source": "HarnessTax · 12 月 3 日预印本",
+      "date": "2026-12-03",
+      "url": "https://arxiv.org/abs/2612.05657"
+    },
+    {
+      "key": "ryan",
+      "source": "OpenAI · 工程复盘",
+      "date": "2026-02-11",
+      "url": "https://openai.com/index/harness-engineering/"
+    }
+  ],
+  "technology": {
+    "question": "模型会做下一步，为什么还需要 Harness？",
+    "definition": "模型可以提出“点击发布”。要把这句话变成一次真实点击，还得有一套软件把屏幕信息交给模型、检查权限、执行操作，再把结果传回模型。负责安排这一连串步骤的软件，通常称为智能体执行框架（Agent Harness）。",
+    "problem": "假设编辑明确要求只保存草稿。模型如果提出发布请求，执行框架可以在调用发布工具前拦下它。若模型用的是通用鼠标工具，系统看到的可能只有一对坐标。此时把助手接入只有草稿权限的账号，比要求它每次都认对按钮更可靠。\n\n12 月 18 日，Hugging Face 团队公布了另一条路线。他们固定 Qwen4 的基础权重，在 Pi 编程助手中训练一小组额外参数，让模型更熟悉这套工具。工具用得熟，依然要由执行程序判断哪些操作可以放行。",
+    "comparisonTitle": "四种执行框架，分别管到哪一步？",
+    "examples": [
+      {
+        "product": "Google Antigravity",
+        "ref": "agy",
+        "mechanism": "Gemini API 可以为智能体启动隔离的 Linux 环境，执行代码、管理文件，后续调用可接着使用原来的状态。",
+        "consequence": "可以先在隔离环境里生成报价单。接通采购系统后，允许它改哪些字段？"
+      },
+      {
+        "product": "OpenAI Codex",
+        "ref": "codex",
+        "mechanism": "在官方物流示例中，Codex 管理任务进度和工具调用。业务应用提供订单数据、操作工具和审批流程。",
+        "consequence": "改运输方式前，先找负责人批准。订单变更后，先前的批准还能用吗？"
+      },
+      {
+        "product": "Claude Code",
+        "ref": "claude",
+        "mechanism": "开发者可配置 PreToolUse 钩子。每次工具执行前，程序先检查这次调用，必要时阻止它。",
+        "consequence": "采购助手可以先拦截超预算的下单请求。若助手还能直接操作网页，后台怎样防止它绕过这条规则？"
+      },
+      {
+        "product": "DeepSeek Harness",
+        "ref": "dsh",
+        "mechanism": "电脑操作插件按应用请求访问权限。用户可以只允许本次会话，也可以记住对该应用的授权。",
+        "consequence": "允许打开浏览器后，哪些网站可以访问？哪些订单可以提交？这些仍需单独约定。"
+      }
+    ],
+    "evidence": {
+      "text": "研究者用八个模型、三套编程执行框架和四组测试做比较。只看 Claude Fable 5 在 Terminal-Bench 4.0 上的结果，Claude Code 的费用是 Pi 的 2.1 倍，成功率没有显著差异。这个数字只适用于这组测试。",
+      "ref": "tax"
+    },
+    "forecast": "我们预计，通用执行框架会逐渐接手更多重复工作，比如记录进度、调用工具、从中断处继续。订单能否提交、谁有权批准，则更适合由业务系统决定。换一款模型后，如果仍能沿用原有审批规则，企业切换模型的成本就会降低。"
+  }
+}

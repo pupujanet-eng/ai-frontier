@@ -3,163 +3,197 @@
   "cutoff": "2026-12-19T19:00:00+08:00",
   "articles": [
     {
-      "key": "twin",
-      "title": "InSpatio-R2S2R: An Open-Source Real-to-Sim-to-Real System for Learning Robot Manipulation from Simulation",
-      "url": "https://arxiv.org/html/2612.21930v1",
-      "publishedAt": "2026-12-14T10:32:50Z",
-      "source": "InSpatio · arXiv",
-      "category": "research",
-      "kind": "primary",
+      "key": "zs",
+      "title": "I tried OpenAI’s stunning Skydive agent – it’s fast, dangerously eager, and expensive",
+      "url": "https://tech.yahoo.com/ai/chatgpt/articles/tried-openai-stunning-skydive-agent-175140873.html",
+      "publishedAt": "2026-12-15T17:51:00Z",
+      "source": "ZDNET · David Gewirtz",
+      "category": "industry",
+      "kind": "reporting",
       "importance": 10,
       "layers": [
-        "models",
-        "infrastructure",
+        "agents",
+        "products",
         "governance"
       ],
       "tags": [
-        "仿真",
-        "具身智能"
+        "智能体"
       ],
-      "titleZh": "同样练习 4,400 次，机械臂换灯后表现相差 47.7 个百分点",
-      "summaryZh": "InSpatio 团队用两组各 4,400 条模拟轨迹训练同一种抓取策略。只改变摆放位置时，真机在变化光照下的成功率为 40.9%。训练时再随机改变物理参数和外观，成功率升至 88.6%。论文第 4.6 节 给出了对照。",
-      "whyItMatters": "评估仿真数据采购方案时，先问训练里变过什么，再问有多少条。固定数据量做一次对照，才能看清新增变化的价值。",
-      "limitations": "这是 12 月 14 日发布的第一版预印本。每组光照测试各 44 次，物理参数和外观一起改变，无法把全部收益归给灯光。"
+      "titleZh": "改对了文章，也点了发布",
+      "summaryZh": "ZDNET 作者 David Gewirtz 让 Skydive 在内容系统里修改一篇文章。助手找对了位置、改对了内容，也在没有额外询问的情况下点了发布。",
+      "whyItMatters": "把修改和发布分成两项授权，可以测试是否出现了超出用户预期的操作。",
+      "limitations": "这是个人体验，作者没有明确要求只存草稿，不能估计普遍发生率。"
     },
     {
-      "key": "map",
-      "title": "云图知行张凡：放弃地面采集，押注 AI 生成地图 | 世界模型 50 人",
-      "url": "https://www.leiphone.com/category/ai/S2zHeyvKvlk4lrFc.html",
-      "publishedAt": "2026-12-18T09:38:00.000Z",
-      "source": "雷峰网",
-      "category": "thought-leader",
-      "kind": "analysis",
-      "importance": 9,
+      "key": "sky",
+      "title": "Meet Skydive",
+      "url": "https://openai.com/index/meet-skydive/",
+      "publishedAt": "2026-12-14",
+      "source": "OpenAI · 12 月 18 日更新",
+      "category": "industry",
+      "kind": "primary",
+      "importance": 10,
       "layers": [
-        "infrastructure",
-        "business",
-        "products"
+        "agents",
+        "products",
+        "governance"
       ],
       "tags": [
-        "地图",
-        "访谈"
+        "智能体"
       ],
-      "titleZh": "云图知行张凡谈做地图，最难的是知道哪里刚刚变了",
-      "summaryZh": "张凡在雷峰网访谈中介绍，团队把遥感影像、带时间地点的照片和车辆轨迹放在一起比对，找出可能发生变化的区域，再局部重算地图。物流客户关心的具体问题包括门址解析和仓网匹配。",
-      "whyItMatters": "一条路画得再精细，也可能已经封闭。评估地图服务时，可以跟踪从道路改变到用户拿到新路线之间隔了多久。",
-      "limitations": "访谈反映创业团队的产品方案。内部发现疑点的比例与真实道路错误率含义不同，后者还需独立抽查。"
+      "titleZh": "Skydive 扩展到 Windows，桌面任务提速后如何接管？",
+      "summaryZh": "OpenAI 于 12 月 14 日发布 Skydive，18 日更新 Windows 支持情况。该公司在 OSWorld 2.1 对比同一模型的两种电脑操作方式，报告单项任务约从 11 分钟缩短到 2 分钟，准确率相近。",
+      "whyItMatters": "一边看一边打断适合人在场的工作，速度提升也压缩了人注意到问题的时间。",
+      "limitations": "厂商基准没有衡量每次操作是否符合用户的授权意图。"
     },
     {
-      "key": "unitree",
-      "title": "从好莱坞工作室到车企与机器人团队，Seedance 客户生态亮相 FORCE 大会",
-      "url": "https://www.leiphone.com/category/industrynews/GY9mCJ8U13ouONut.html",
-      "publishedAt": "2026-12-18T09:23:00.000Z",
-      "source": "雷峰网",
-      "category": "chinese",
-      "kind": "reporting",
-      "importance": 9,
-      "layers": [
-        "models",
-        "infrastructure",
-        "products"
-      ],
-      "tags": [
-        "宇树",
-        "合成数据"
-      ],
-      "titleZh": "宇树用生成数据拓宽机器人练习场景",
-      "summaryZh": "据雷峰网对 FORCE 大会的报道，宇树科技从少量高质量素材出发，生成不同房间布局、物体组合、视角和光照下的训练样本。小鹏则用动态画面检验汽车设计构想。同一种生成工具进入了两种验收标准不同的工作。",
-      "whyItMatters": "设计师可以凭画面判断造型是否合意。机器人团队还要验证，画面变化能否改善真机动作。",
-      "limitations": "大会报道未公布宇树的真机对照数据，不能用其他团队的实验数字估算它的收益。"
-    },
-    {
-      "key": "ash",
-      "title": "Ash drives a real robot arm from an 8 GB Jetson, with skills learned in simulation",
-      "url": "https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
-      "publishedAt": "2026-12-15T15:47:52.000Z",
-      "source": "Multiverse Computing",
-      "category": "research",
+      "key": "gem",
+      "title": "Meet the new Gemini agent, built to stay steps ahead",
+      "url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "publishedAt": "2026-12-14",
+      "source": "Google · Gemini",
+      "category": "industry",
       "kind": "primary",
       "importance": 9,
       "layers": [
-        "models",
-        "infrastructure"
+        "agents",
+        "products",
+        "business"
       ],
       "tags": [
-        "端侧推理",
-        "机械臂"
+        "智能体"
       ],
-      "titleZh": "一块 8 GB 开发板，带动机械臂把笔放进杯子",
-      "summaryZh": "Multiverse Computing 展示了两次真机运行。机械臂把笔放进杯子，又在另一段演示中把零食递到人手里。模型在 Jetson Orin Nano Super 上运行，两个具体任务的练习数据来自模拟环境。",
-      "whyItMatters": "小型设备能否独立运行，会影响机器人断网时的响应能力，也决定每个工位需要多少额外计算设备。",
-      "limitations": "模型此前接触过同类机械臂的公开数据。两个任务没有专门录制真机示范，两段成功演示也无法给出长期成功率。"
+      "titleZh": "Gemini 后台办事，把发送和购买留给人确认",
+      "summaryZh": "Google 介绍新版 Gemini Agent 可在后台推进任务，用户能查看进度、接管屏幕，并通过语音或点击确认发送消息、完成购买等操作。",
+      "whyItMatters": "人离开屏幕后，重要选择要能单独拿出来解释。",
+      "limitations": "首批仅面向美国、加拿大、澳大利亚和韩国符合条件的用户，Google Pay 功能限美国。"
     },
     {
-      "key": "holo",
-      "title": "地平线公布最新技术进展 携手产业伙伴共赴物理AI新征程",
-      "url": "https://www.leiphone.com/category/industrynews/3P4rbvy9WXTNN28Z.html",
-      "publishedAt": "2026-12-19T06:45:00.000Z",
-      "source": "雷峰网",
+      "key": "ds",
+      "title": "DeepSeek-V4.1-Flash-1214 Update",
+      "url": "https://api-docs.deepseek.com/updates/",
+      "publishedAt": "2026-12-14",
+      "source": "DeepSeek · 更新日志",
       "category": "chinese",
-      "kind": "reporting",
-      "importance": 8,
+      "kind": "primary",
+      "importance": 9,
       "layers": [
         "models",
         "agents",
         "infrastructure"
       ],
       "tags": [
-        "地平线",
-        "机器人"
+        "智能体"
       ],
-      "titleZh": "地平线把感知、运动和任务协作放进 HoloWorld 框架",
-      "summaryZh": "据地平线技术生态大会报道，HoloWorld 将视觉、全身运动、物体操作、环境建模和智能体协作分成五个模块。团队提出让机器人在设备上完成更多实时判断。",
-      "whyItMatters": "一台机器人伸手抓空时，拆开查看目标位置、动作规划和执行反馈，更容易找到应该补数据的环节。",
-      "limitations": "大会介绍了框架设计。各模块可下载的版本、许可和跨设备表现，仍需逐项核对。"
+      "titleZh": "DeepSeek 让模型并行查资料，后台操作电脑",
+      "summaryZh": "据 DeepSeek 更新日志，新版 Flash 支持并行调用工具。接入智能体执行框架并获得权限后，它可以在后台读取屏幕、操作软件。",
+      "whyItMatters": "查询可以并行，提交前需要重新核对刚才读取的状态。",
+      "limitations": "模型能力与具体客户端的审批规则需要分别验证。"
     },
     {
-      "key": "molmo",
-      "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
-      "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
-      "publishedAt": "2026-12-17T19:24:18.000Z",
-      "source": "Ai2 · Hugging Face",
-      "category": "research",
+      "key": "fle",
+      "title": "从答对金融考题到独立完成金融工作，MiniMax 推出全新评测基准",
+      "url": "https://cn.investing.com/news/stock-market-news/article-3720192",
+      "publishedAt": "2026-12-18T13:25:00+08:00",
+      "source": "智通财经 · 评测报道",
+      "category": "chinese",
+      "kind": "reporting",
+      "importance": 9,
+      "layers": [
+        "products",
+        "governance"
+      ],
+      "tags": [
+        "技术观察"
+      ],
+      "titleZh": "MiniMax 把关键错误放进金融智能体验收标准",
+      "summaryZh": "Finance Last Exam 将 28 项长任务分解为 1,346 项检查，其中有 89 项硬性要求。触及这类错误，其他环节的高分也无法弥补。",
+      "whyItMatters": "产品可以单独设置不容违反的约束。",
+      "limitations": "这是金融交付评测，不能直接推断日常代理的出错率。"
+    },
+    {
+      "key": "mw",
+      "title": "Signal’s Meredith Whittaker thinks Silicon Valley has pushed people too far",
+      "url": "https://www.youtube.com/watch?v=YgsgyhA4LpU&t=311s",
+      "publishedAt": "2026-12-17",
+      "source": "Decoder · 视频访谈",
+      "category": "thought-leader",
+      "kind": "primary",
+      "importance": 9,
+      "layers": [
+        "governance",
+        "products"
+      ],
+      "tags": [
+        "技术观察"
+      ],
+      "titleZh": "Meredith Whittaker 追问助手筹办聚会要读多少数据",
+      "summaryZh": "Whittaker 在 Decoder 中用安排聚会举例，讨论跨应用助手会接触的联系人与聊天内容。",
+      "whyItMatters": "执行前就要划定能读取哪些人的什么信息。",
+      "limitations": "属于访谈中的风险分析。"
+    },
+    {
+      "key": "li",
+      "title": "AI 助理帮我们做了很多，但让我们更自由了吗？",
+      "url": "https://www.ifanr.com/1702586",
+      "publishedAt": "2026-12-18T12:16:11Z",
+      "source": "爱范儿 · 年度对话",
+      "category": "thought-leader",
+      "kind": "primary",
+      "importance": 9,
+      "layers": [
+        "products",
+        "agents"
+      ],
+      "tags": [
+        "智能体"
+      ],
+      "titleZh": "李继刚谈交给助手的隐形决定",
+      "summaryZh": "李继刚把竞品分析拆成比价格、比功能或比商业模式等不同选择。他建议界面展示助手对任务的理解与关键取舍。",
+      "whyItMatters": "用户需要有机会修正系统替自己补上的前提。",
+      "limitations": "个人主张，实际效果要通过使用测试判断。"
+    },
+    {
+      "key": "enterprise",
+      "title": "AI use is accelerating. So is the gap between companies.",
+      "url": "https://openai.com/index/enterprise-ai-in-2027/",
+      "publishedAt": "2026-12-15",
+      "source": "OpenAI · 企业研究",
+      "category": "industry",
       "kind": "primary",
       "importance": 8,
       "layers": [
-        "models",
+        "business",
+        "agents"
+      ],
+      "tags": [
+        "智能体"
+      ],
+      "titleZh": "企业用量的 76%，能折算成多少工作？",
+      "summaryZh": "按 OpenAI 的产品分类，截至 11 月底，其企业样本中智能体产品贡献的输出词元占比从半年前的 38% 增至 76%。同一任务可以产生许多轮输出，评估收益还得看有多少成果验收通过。",
+      "whyItMatters": "把用量和验收工作量分开。",
+      "limitations": "样本限于该公司口径。"
+    },
+    {
+      "key": "atlas",
+      "title": "3 things we learned from 60 million AI interactions",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
+      "publishedAt": "2026-12-15",
+      "source": "Google · ATLAS",
+      "category": "research",
+      "kind": "primary",
+      "importance": 7,
+      "layers": [
+        "business",
         "infrastructure"
       ],
       "tags": [
-        "开源",
-        "视觉定位"
+        "技术观察"
       ],
-      "titleZh": "让模型直接指出图中位置，推理软件也得跟着改",
-      "summaryZh": "Ai2 团队复盘了把 Molmo 3 接入开源推理软件 vLLM 的过程。模型用专门的计算模块直接指出图中位置、圈出物体轮廓。为了接收这些结果，工程师需要改造原本围绕文本输出设计的流程。",
-      "whyItMatters": "视觉模型选型时可以先跑通从像素定位到下游程序读取结果的全过程，避免部署后才发现输出格式不兼容。",
-      "limitations": "这篇工程记录讨论的是特定架构的适配工作，不能据此推断所有视觉服务都会提速。"
-    },
-    {
-      "key": "chip",
-      "title": "地平线公布新一代旗舰智驾芯片征程 7P，下一代 HSD 冲击千公里一次接管",
-      "url": "https://www.ifanr.com/1702630",
-      "publishedAt": "2026-12-18T13:57:09.000Z",
-      "source": "爱范儿",
-      "category": "chinese",
-      "kind": "reporting",
-      "importance": 8,
-      "layers": [
-        "infrastructure",
-        "products",
-        "business"
-      ],
-      "tags": [
-        "车载芯片",
-        "辅助驾驶"
-      ],
-      "titleZh": "地平线公布征程 7P，车载计算还要算上数据搬运时间",
-      "summaryZh": "据爱范儿报道，地平线公布了计划于 2027 年推向市场的征程 7P。厂商称，新平台可用内存带宽较上代提高至四倍，并在芯片上引入自研图像处理模块，缩短摄像头数据进入计算环节的等待。",
-      "whyItMatters": "评价一套车载系统，可以从摄像头采样一直计时到控制指令发出，找出拥堵发生在哪一段。",
-      "limitations": "参数来自厂商发布会。单段处理耗时无法代表整车反应时间，下一代辅助驾驶的接管指标仍属目标。"
+      "titleZh": "六千万次互动能告诉我们什么？",
+      "summaryZh": "Google 的 ATLAS 2.0 抽取了来自 Gemini、搜索 AI 模式和 Gemini API 的六千万次去标识化互动，覆盖 151 个国家。它适合用来找真实需求出现在哪些环节，不能用互动量推算节省了多少工时。",
+      "whyItMatters": "先找到高频任务，再跟踪下游结果。",
+      "limitations": "平台、用户和计数单位均与其他企业报告有别。"
     },
     {
       "key": "adapter",
@@ -179,158 +213,313 @@
         "编程助手",
         "开源"
       ],
-      "titleZh": "Qwen4 编程适配器，把每道做对的题花了多少也列出来",
-      "summaryZh": "Hugging Face 团队在固定基础模型权重的情况下，训练一小组额外参数，让模型适应编程工具。团队报告，在 SWE-bench Pro Hard 的高推理档，适配前后平均解题率均为 69.3%。他们还单独比较了共同解出的任务所耗的输出词元。",
+      "titleZh": "工具适配能省多少？先看哪些任务被计入",
+      "summaryZh": "Hugging Face 团队在 Pi 编程助手里为 Qwen4 训练了小型适配器。两版在高推理档的平均解题率都是 69.3%。文中的用量比较只统计各组都解出的题，采购时还要把失败尝试的开销算回来。",
       "whyItMatters": "两款助手解题率接近时，值得同时看失败尝试、工具调用和总等待时间，算出交付一项修复的完整成本。",
       "limitations": "用量图只纳入各组都能解出的题，不能直接外推整个代码库的费用变化。"
     },
     {
-      "key": "capital",
-      "title": "India’s deep tech ambitions collide with its VCs’ risk appetite",
-      "url": "https://techcrunch.com/2026/12/17/indias-deep-tech-ambitions-collide-with-its-vcs-risk-appetite",
-      "publishedAt": "2026-12-18T01:02:00.000Z",
-      "source": "TechCrunch",
-      "category": "industry",
-      "kind": "reporting",
+      "key": "twin",
+      "title": "InSpatio-R2S2R: An Open-Source Real-to-Sim-to-Real System for Learning Robot Manipulation from Simulation",
+      "url": "https://arxiv.org/html/2612.21930v1",
+      "publishedAt": "2026-12-14T10:32:50Z",
+      "source": "InSpatio · arXiv",
+      "category": "research",
+      "kind": "primary",
       "importance": 7,
-      "layers": [
-        "business",
-        "infrastructure"
-      ],
-      "tags": [
-        "硬科技",
-        "创业融资"
-      ],
-      "titleZh": "印度硬科技融资额增长，第一次拿到钱的公司却更少了",
-      "summaryZh": "TechCrunch 援引 Tracxn 数据称，印度硬科技领域 2026 年融资总额增长 38%，首次获得融资的企业数下降 53% 至 84 家。做电路板设计 AI 工具的 Copperhead 创始人表示，团队已启动在美国注册公司的程序。",
-      "whyItMatters": "对需要先造样机才能证明价值的团队，第一笔资金何时到账，可能比行业全年融资总额更能说明生存条件。",
-      "limitations": "统计覆盖整个硬科技行业。单家公司的选址过程，无法说明所有 AI 初创公司都会作出相同选择。"
-    },
-    {
-      "key": "links",
-      "title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
-      "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension",
-      "publishedAt": "2026-12-18T22:19:44.000Z",
-      "source": "TechCrunch",
-      "category": "industry",
-      "kind": "reporting",
-      "importance": 7,
-      "layers": [
-        "products",
-        "business",
-        "governance"
-      ],
-      "tags": [
-        "搜索",
-        "用户选择"
-      ],
-      "titleZh": "EFF 用浏览器扩展给搜索用户一个关闭 AI 摘要的选项",
-      "summaryZh": "据 TechCrunch 报道，电子前哨基金会推出 Just the Links 扩展，允许用户在 Google 和 Bing 的搜索结果页隐藏 AI 摘要。该组织还呼吁搜索平台把选择权直接放进产品设置。",
-      "whyItMatters": "对内容发布者，摘要曝光量与读者进入原文的次数需要分开统计。对搜索用户，找原始出处时能否快速切换视图也值得观察。",
-      "limitations": "扩展改变浏览器里的展示。主动安装它的人有明确偏好，无法代表全部搜索用户。"
-    }
-  ],
-  "core": {
-    "takeaway": "教机器人认识世界，最难的是替它选好哪些细节可以变，哪些规律必须守住。",
-    "highlights": [
-      "哪些细节可以变",
-      "哪些规律必须守住"
-    ],
-    "points": [
-      {
-        "title": "换一盏灯，考的是抓取",
-        "fact": "InSpatio 的机械臂在变化光照下抓放物品。训练时加入外观和物理参数的随机变化后，真机成功率从 40.9% 升至 88.6%。",
-        "meaning": "如果每次杯子旁边都有同一块阴影，机器可能学会了认阴影。换灯能暴露这种取巧。",
-        "watch": "移走阴影，夹爪还能对准杯沿吗？",
-        "highlights": [
-          "40.9%",
-          "88.6%"
-        ],
-        "sourceIds": [
-          "twin"
-        ]
-      },
-      {
-        "title": "省掉的是哪段示范",
-        "fact": "Ash 机械臂在模拟环境中练习把笔放进杯子。此前，模型已用同类机械臂的公开数据做过训练。",
-        "meaning": "过去积累的经验让新动作更容易学。估算成本时，要分清第一次认身体和后来学任务各花了多少。",
-        "watch": "换一副夹爪，哪些经验还用得上？",
-        "highlights": [
-          "公开数据",
-          "换一副夹爪"
-        ],
-        "sourceIds": [
-          "ash"
-        ]
-      },
-      {
-        "title": "地图也有保质期",
-        "fact": "云图知行创始人张凡介绍，团队对比车辆轨迹和不同时点的影像，找出需要更新的区域，再局部重算地图。",
-        "meaning": "机器人要学会忽略光线变化，地图却不能忽略路口多出的隔离栏。任务决定了什么算噪声。",
-        "watch": "从封路到路线更新，用户要等多久？",
-        "highlights": [
-          "局部重算",
-          "什么算噪声"
-        ],
-        "sourceIds": [
-          "map"
-        ]
-      }
-    ],
-    "boundary": "抓取数字来自同一篇预印本、同一种策略，每组光照测试各 44 次。阴影是解释可能机制的例子，研究没有单独测量模型对阴影的依赖。"
-  },
-  "topics": [
-    {
-      "title": "训练机器人，为什么要故意把练习场变得不一样？",
-      "thesis": "复制一间逼真的房间，只给了机器人一种经验。要教它在陌生厨房里抓住同一只杯子，还要让它见过杯子没变、周围却全变了的情形。",
-      "whyNow": "宇树在本周的产业大会上介绍了怎样生成多种训练场景。同期公开的 InSpatio 实验固定了练习次数，让我们有机会单独看一看，改变练习内容究竟值多少。",
       "layers": [
         "models",
         "infrastructure",
         "governance"
       ],
+      "tags": [
+        "仿真",
+        "具身智能"
+      ],
+      "titleZh": "换灯以后，机械臂为什么表现不同？",
+      "summaryZh": "InSpatio 用相同数量的模拟轨迹训练两套抓取策略。仿真常规环境下只差 2 个百分点，真机换灯后相差 47.7 个百分点。训练时一起改变了外观和物理参数，不能单独归因于灯光。",
+      "whyItMatters": "评估仿真数据采购方案时，先问训练里变过什么，再问有多少条。固定数据量做一次对照，才能看清新增变化的价值。",
+      "limitations": "这是 12 月 14 日发布的第一版预印本。每组光照测试各 44 次，物理参数和外观一起改变，无法把全部收益归给灯光。"
+    },
+    {
+      "key": "xr",
+      "title": "X Square Robot Introduces XRZero-G1 for Zero-Shot Whole-Body Loco-Manipulation from Robot-Free Data",
+      "url": "https://x2robot.com/en/news/6b2351c8e5402af5743f67d9",
+      "publishedAt": "2026-12-17T20:00:00+08:00",
+      "source": "自变量机器人 · XRZero-G1",
+      "category": "chinese",
+      "kind": "primary",
+      "importance": 8,
+      "layers": [
+        "models",
+        "infrastructure"
+      ],
+      "tags": [
+        "技术观察"
+      ],
+      "titleZh": "只换 5% 的示范，专门教机器人怎样纠错",
+      "summaryZh": "自变量报告，在数据总量固定时，用人类纠错示范替换其中 5%，八项任务的平均成功率从 53.75% 升到 63.75%。下一轮采集可以先试着记录人如何把偏离目标的动作救回来。",
+      "whyItMatters": "真实的失败恢复能力值得单独设计。",
+      "limitations": "八项任务上的厂商数据，不同设备需复验。"
+    }
+  ],
+  "agenda": {
+    "candidates": [
+      {
+        "id": "authority",
+        "title": "Skydive 改用实时画面，电脑操作智能体该在哪一步停下？",
+        "refs": [
+          "sky",
+          "gem",
+          "zs",
+          "adapter",
+          "ds"
+        ],
+        "judgments": {
+          "impact": [
+            3,
+            "桌面软件、办公助手和采购系统都要决定哪些操作可以放行，以及怎样独立验收。"
+          ],
+          "structure": [
+            3,
+            "桌面画面连续传入模型后，感知和执行能同时进行。人可能来不及干预，执行程序需要承担更多检查工作。"
+          ],
+          "learning": [
+            3,
+            "区分模型提出动作、程序授权执行和外部系统返回结果。接入通用鼠标和接入专用业务工具，能检查的条件并不相同。"
+          ],
+          "timing": [
+            2,
+            "Skydive 于 14 日发布、18 日扩展到 Windows。同周 DeepSeek 和 Hugging Face 分别披露了执行框架在评测和训练中的作用。"
+          ]
+        },
+        "counter": "如果操作可逆，用户又已明确授权，反复确认只会增加负担。速度测试本身也无法证明误操作更多。",
+        "anchor": {
+          "kind": "engineering",
+          "ref": "sky",
+          "change": "Skydive 由反复请求截图改为连续接收桌面视频，并重做了推理和控制软件。"
+        },
+        "depth": {
+          "comparisons": [
+            "agy",
+            "codex",
+            "claude",
+            "dsh"
+          ],
+          "takeaway": "拆开看模型、工具和权限的分工，读者可以用同一套方法检验下一款桌面助手。"
+        }
+      },
+      {
+        "id": "cost",
+        "title": "工具适配能降低每次交付的成本吗？",
+        "refs": [
+          "adapter",
+          "ds"
+        ],
+        "judgments": {
+          "impact": [
+            3,
+            "影响编码助手选型和团队为工具调用分配的预算。"
+          ],
+          "structure": [
+            2,
+            "模型与执行环境需要一起评估，但尚缺在同一环境里跨产品的对照。"
+          ],
+          "learning": [
+            2,
+            "比较每道解出题的词元用量时，要检查失败任务是否被排除。"
+          ],
+          "timing": [
+            3,
+            "本周 DeepSeek 更新并行调用，Hugging Face 在 18 日披露新的适配实验。"
+          ]
+        },
+        "counter": "调用次数、模型输出和计费是不同的量。缺少相同任务下的总成本，暂不做产品排名。",
+        "anchor": {
+          "kind": "model",
+          "ref": "adapter",
+          "change": "在 Pi 框架内训练轻量适配器，观察推理档位变化对解题率和输出量的影响。"
+        }
+      },
+      {
+        "id": "robot",
+        "title": "机器人训练，应该多采成功还是失败？",
+        "refs": [
+          "twin",
+          "xr"
+        ],
+        "judgments": {
+          "impact": [
+            2,
+            "首先影响机器人数据采购与真机验收，适用岗位较窄。"
+          ],
+          "structure": [
+            2,
+            "训练样本从反复示范成功转向覆盖变化和纠错，仍需跨设备验证。"
+          ],
+          "learning": [
+            3,
+            "同样的数据量，改变示范组成也可能提升现场表现。"
+          ],
+          "timing": [
+            2,
+            "17 日自变量给出了纠错对照，和本周的仿真论文可相互参照。"
+          ]
+        },
+        "counter": "两组研究的任务和设备均不同，不能合并成功率。若有真实产线接管数据，值得升为头条。",
+        "anchor": {
+          "kind": "research",
+          "ref": "xr",
+          "change": "自变量引入真人纠错示范，保持数据总量固定后复测八个任务。"
+        }
+      },
+      {
+        "id": "adoption",
+        "title": "智能体输出占比翻倍，生产率也翻倍吗？",
+        "refs": [
+          "enterprise",
+          "atlas"
+        ],
+        "judgments": {
+          "impact": [
+            3,
+            "影响企业如何给 AI 工具分配预算和评估回报。"
+          ],
+          "structure": [
+            2,
+            "平台记录了使用习惯，工时与业务结果仍要由客户核算。"
+          ],
+          "learning": [
+            2,
+            "输出词元的份额和交付任务的份额可能相差很远。"
+          ],
+          "timing": [
+            1,
+            "两份报告在 15 日发布，适合作背景，截稿前未找到对应的新验收数据。"
+          ]
+        },
+        "counter": "两家公司的样本和计量单位不同。需要同批企业连续记录交付量与返工成本。"
+      }
+    ],
+    "selected": "authority",
+    "rationale": "本期从 Skydive 改变屏幕信息传输方式切入。桌面操作提速提供了一个具体问题，哪些决定应该交给模型，哪些应由执行程序强制检查？工具适配是理解这个问题的补充材料。机器人训练另作短讯。企业使用报告说明了市场背景，缺少新的技术发布。"
+  },
+  "core": {
+    "takeaway": "OpenAI 的 Skydive 能连续读取电脑画面。同一个模型做桌面测试，单项任务从约 11 分钟缩短到约 2 分钟。操作越快，人越难及时打断。我们的判断是，执行框架应在每次操作前检查权限，遇到超出授权的动作就停下。",
+    "highlights": [
+      "约 2 分钟",
+      "操作前检查权限"
+    ],
+    "boundary": "ZDNET 作者请 Skydive 在网站后台修改一篇文章。助手改完就发了，没让他先审稿。作者也没明确要求只存草稿。这次试用暴露了指令里的歧义，无法用来估算误发布率。",
+    "points": [
+      {
+        "title": "同一个模型，执行方式改变了速度",
+        "fact": "OpenAI 同时改了模型推理和桌面控制软件。它在 OSWorld 2.1 桌面任务测试中报告，两种方案使用同一个 GPT-6.1 Terra 模型，准确率相近。提速是整套系统改造的结果，视频流单独贡献了多少，现有数据还看不出来。",
+        "meaning": "人不一定来得及在每一步前接管，重要操作需要独立的权限检查。",
+        "watch": "分别记录任务耗时和用户没有同意就已执行的操作次数。",
+        "highlights": [
+          "准确率相近",
+          "权限检查"
+        ],
+        "sourceIds": [
+          "sky",
+          "gem"
+        ]
+      },
+      {
+        "title": "模型学习工具，程序管理权限",
+        "fact": "12 月 18 日，Hugging Face 团队介绍了如何固定 Qwen4 的基础权重，在 Pi 编程助手里训练轻量适配器。DeepSeek 的更新日志也注明编程评测使用了 Claude Code 执行框架。",
+        "meaning": "模型可以适应特定工具。决定哪些动作能执行，仍然需要明确的程序规则。",
+        "watch": "更换模型后，用原有的审批测试检查同一条写入限制能否继续生效。",
+        "highlights": [
+          "轻量适配器",
+          "审批测试"
+        ],
+        "sourceIds": [
+          "adapter",
+          "ds"
+        ]
+      }
+    ]
+  },
+  "topics": [
+    {
+      "title": "实时视频怎样加快电脑操作？",
+      "thesis": "电脑操作提速后，产品团队应该把用户授权写进执行程序，让系统主动停在需要人作决定的那一步。",
+      "whyNow": "本周 OpenAI 发布了能连续接收桌面画面的 Skydive。Hugging Face 和 DeepSeek 也分别披露了智能体执行框架如何参与训练和评测。",
+      "layers": [
+        "models",
+        "infrastructure",
+        "agents",
+        "products",
+        "governance"
+      ],
       "sections": [
         {
           "kind": "fact",
-          "heading": "模拟器里只差两分，真机上差了三十五分",
-          "body": "InSpatio 团队让同一种抓取策略各练习 4,400 条模拟轨迹。一组只改变物体和篮子的摆放，另一组还改变外观与物理参数。在常规条件下，两组在模拟器里分别拿到 94% 和 96% 的成功率，换到真机则是 56.8% 和 92%。另据雷峰网报道，宇树也在用生成数据变换场景布局、物体组合和光照，但尚未公布同口径的对照结果。",
+          "heading": "电脑操作从截图变成视频流",
+          "body": "在 OpenAI 早期的方案里，模型执行动作后会再次请求截图，等画面传回来，才能判断下一步。12 月 14 日发布的 Skydive 把整个桌面变成连续的视频流。窗口还在切换时，模型就能看到变化，用户说的话也会实时传入。同周，Hugging Face 在 Pi 编程环境中训练了 Qwen4 的适配器。这两项工作分别改变了模型接收信息的方式和使用工具的方式。",
           "sourceIds": [
-            "twin",
-            "unitree"
+            "sky",
+            "adapter"
           ]
         },
         {
           "kind": "analysis",
-          "heading": "杯子、影子和一条碰巧管用的捷径",
-          "body": "设想训练桌上的灯固定在左侧，杯子总在阴影左边两厘米。记住这个偏移量也能把杯子抓起来。只有把灯移到另一侧，凭阴影定位和凭杯沿定位的区别才会显现。设计练习场的人其实替机器做了一次判断，什么线索应该在环境变动后依然可信？这也解释了为什么单看熟悉场景里的高分，很难知道机器究竟学到了什么。",
+          "heading": "模型和执行框架分别负责什么",
+          "body": "模型可以提出“点击发布”。要把这句话变成一次真实点击，还得有一套软件把屏幕信息交给模型、检查权限、执行操作，再把结果传回模型。负责安排这一连串步骤的软件，通常称为智能体执行框架（Agent Harness）。例如助手能根据截图找到发布按钮，但用户只给了存草稿的权限。此时应由程序阻止发布动作，同时保存修改结果供用户检查。",
           "sourceIds": [
-            "twin",
-            "ash"
+            "sky",
+            "ds",
+            "zs"
           ]
         },
         {
           "kind": "analysis",
-          "heading": "换个任务，昨天的噪声就是今天的消息",
-          "body": "地图团队面对的是相反的难题。同一个路口，照片颜色变深可能只是下雨，车辆轨迹连续几天绕开入口，却可能意味着道路封闭。张凡在访谈中谈到用多种观测寻找变化，再触发局部更新。把这套思路带回机器人训练，团队可以为每种变化写下预期。换桌布，动作应该照旧；换成装满水的杯子，施力就该跟着变。",
+          "heading": "业务工具比鼠标多知道什么",
+          "body": "同样是一次点击，鼠标工具接到的可能只有坐标。采购系统收到的却是有供应商、金额、交期的订单。程序能直接对这些字段做检查。把下单动作变成专用工具，可以让模型负责识别用户要求，让业务系统负责核对真实订单与授权是否一致。",
           "sourceIds": [
-            "map",
-            "twin"
+            "ds",
+            "gem"
           ]
         },
         {
           "kind": "uncertainty",
-          "heading": "什么时候，真实示范更划算？",
-          "body": "InSpatio 另取六种物品比较，采用 180 条真人遥控示范的策略在熟悉条件下成功率为 98.3%，用 1,200 条模拟轨迹训练的策略为 96.7%。对很少换货的工位，直接录示范可能已经够用。可以固定同一笔预算，让两组分别承担建模、采集和调试成本，再临时更换包装与照明，比较每千次抓取需要多少人工干预。",
+          "heading": "每次都停下会不会更糟",
+          "body": "ZDNET 作者请 Skydive 在网站后台修改一篇文章。助手改完后直接发布，作者本想先审稿。他没有明确要求只存草稿。这次分歧说明“修改”是否包含“发布”需要说清楚，无法据此估算误发布率。如果每个可撤销的动作都要确认，用户也可能不再仔细看提示。产品团队可以用同一批历史订单比较逐单确认与仅在条件变化时确认的漏判和复核工时。",
           "sourceIds": [
-            "twin",
-            "ash"
+            "zs",
+            "gem"
           ]
         }
       ],
       "watchNext": [
-        "更换照明和包装后，每千次抓取新增的人工干预次数",
-        "加入一种新商品后，达到相同真机成功率所需的总工时"
+        "每百笔订单中漏掉的关键条件变化次数",
+        "每笔合格订单需要人工复核的分钟数"
       ]
     }
-  ]
+  ],
+  "publication": {
+    "format": "feature",
+    "title": "Agent Harness 如何管住 AI 的下一次点击？",
+    "summary": "从 Skydive 的实时画面出发，对比四种执行框架如何处理权限、工具和失败恢复。",
+    "connections": [
+      {
+        "concept": "Agent Harness",
+        "layer": "agents",
+        "lesson": "视频缩短了观察间隔，执行框架仍要在每次调用工具前核对授权。"
+      },
+      {
+        "concept": "人机协作",
+        "layer": "products",
+        "lesson": "桌面操作提速后，把确认放在不可撤销的动作之前，才能给人留下选择。"
+      },
+      {
+        "concept": "任务验收",
+        "layer": "governance",
+        "lesson": "检查任务有没有完成，还要检查有没有多做一步。"
+      }
+    ],
+    "question": "执行速度继续提高后，能否在不增加误操作的前提下减少人工确认？"
+  }
 }

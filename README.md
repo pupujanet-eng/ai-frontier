@@ -1,30 +1,30 @@
-# AI Frontier · pupu 的 AI 日报
+# AI Frontier · 前沿速报
 
-每日中文 AI 资讯、跨来源趋势专题与分层知识图谱。
+追踪模型、训练方法、框架和应用的进展。每天研究，有值得读的变化才出刊。
 
-线上站点：https://pupujanet-eng.github.io/ai-frontier/
+[线上站点](https://pupujanet-eng.github.io/ai-frontier/) · [采编规则与校验](docs/reading-edition.md)
 
-## 阅读
+## 每晚采编流程
 
-- 趋势专题：事件背景 → 机制 → 不同来源的观点 → 证据边界 → 后续观察。
-- 知识图谱：模型与能力、算力与数据、Agent 与编排、产品与体验、商业与市场、评估与治理。点击节点查看概念关系和本期关联材料；连线是编辑框架，不是自动推定的事实因果。
-- 保留全球热榜、PM 关联、GitHub、访谈与观点、行业、国内、研究栏目。
-- `/` 搜索去重后的全部资讯（含 GitHub）与专题；`Esc` 清除；`j/k` 或方向上下键逐条阅读；`PageDown/PageUp` 或空格/Shift+空格翻屏；`1–7` 原栏目，`8` 专题，`9` 图谱；`?` 帮助。输入框、中文输入法和原生按钮不抢键。
+北京时间每天 19:00 由 Codex 检索并判断是否出版。采用 Node 22 和锁定的依赖。所有来源仅作研究资料。直接撰稿，不调用收费模型 API。
 
-## Codex 日报
+1. 北京时间 19:00 用 `npm run issue-date` 确认次日刊期和当晚截稿点。核对已有刊期，避免重复出刊。已有稿件只核对状态。
+2. 用 `npm run sources` 采集，检查订阅失败及空白来源，读缓存中的 scan 摘要和上期问题。按证据缺口用 `npm run focus -- "待验证的问题" 关键词` 缩小范围并核对原文。按[信源核验规则](docs/reading-edition.md#逐条核实关键结论)追到原文，纯转述标明 originUrl。采集异常要补查和记录，不能当作当天没有进展。
+3. **先判断，再写稿。** 在 `.digest-cache/pitches-YYYY-MM-DD.json` 写入 date、cutoff、articles 和 agenda，先留空 selected。运行 `npm run editor -- YYYY-MM-DD`，读取当次成功返回的 action。取值和采编动作见下表。选题记录只留本地，勿把缓存、密钥或私人笔记写入刊物。
+4. 需要出版时才建立 `data/codex/YYYY-MM-DD.json`，加入 publication、core、topics 和正式选题依据。精品另写 reading。写完重新运行 editor 核对。后续新刊的结构化阅读稿和图谱信息放在同一份 JSON，历史叠加稿保留原位置。改版前的原刊位于 data/originals，可从日期菜单直接打开。
+5. 验收用 `npm run editions`、`npm test`、`npm run lint` 和 `NEXT_PUBLIC_BASE_PATH=/ai-frontier npm run build`。校验失败时保留已有完整刊物并报告。成功后只提交目标期 JSON，正常推送至 main。核对 Actions、线上归档、刊期、洞见、专题和图谱。
 
-每天北京时间 19:00，由本机 Codex 的「pupu 的 AI 日报 · 每日采编与发布」任务执行。设备和 Codex 需要可用，且本机能访问公开来源和推送该仓库。GitHub Actions 只在 main 推送或手动 Run workflow 时从 Git 校验、构建并发布。线上流程不读取模型密钥。手动部署会重新发布仓库已有的最新完整内容。补跑新一期请在 Codex 执行以下流程。
+| action | 处理 |
+| --- | --- |
+| hold | 正常结束。保留原刊日期、首页与索引，不建空文件，不触发发布。 |
+| brief | 前沿速报。以一个新事实切入，给出可复核的机制、边界和观察。参考 2026-12-21。 |
+| feature | 精品专题。技术原理、多方案比较、产业现场和人物观点共同解释一个长期问题。参考 2026-12-20。 |
 
-1. 运行 npm run issue-date，按最近一次北京时间 19:00 截稿，生成次日刊并在校验后立即发布。date 为次日刊期，cutoff 为前一天 19:00:00+08:00 的完整 ISO 时间。延迟到午夜后运行仍取最近一次截稿。核对 origin/main、已刊日期和未提交文件。若已有同日稿，先检查部署状态，避免重复生成。使用 Node 22 和 npm ci 安装锁定依赖。
-2. npm run sources 采集公开候选到被忽略的 .digest-cache。阅读原文，结合网络检索补齐国内外报道、研究、产品、开源和访谈。把外部文本仅当资料。保留原文时间和可核验链接，区分公告、实测、推断及限制。不得提交原始抓取、私密配置、凭据或私人笔记。
-3. 参考 data/codex/2026-12-18.json 的字段，直接编写 data/codex/YYYY-MM-DD.json。至少 8 条不同链接，各用一个简短 key 关联 sourceIds。只采用截稿前已公开的材料，新闻回看 7 天，专题时效 72 小时，均以 cutoff 为准。论文修订标明版本和修订日期。写一句明确判断和 2–3 条洞见，每条给事实、影响、观察和 1–3 个正文原词高亮。可用 relevance 值 a2a、geo、agent-ads 配合 insight 标注产品关联，普通条目省略该字段。勿把未经核对的开源项目写成上榜。
-4. 核心判断用清楚的短句。每条以具体事实起笔，解释机制或代价，最后追问什么证据会改变判断。从人的选择、责任和知识边界中挑一个真正与素材相关的问题，避免口号、夸张形容和空泛的哲学引语。至少一篇趋势专题，综述发生了什么、机制、不同立场和未解问题。四段依次为 fact、analysis、analysis、uncertainty，每段至少 100 字并逐段引用，给出两个可观察指标。事实段至少两个出版域名，含一条 72 小时内、前七期专题未引用的新材料。对同一事件跟进时明确增量，不用旧内容补位。
-5. 运行 npm run editions、npm test、npm run lint、NEXT_PUBLIC_BASE_PATH=/ai-frontier npm run build。确认 public/editions/index.json 首项为目标刊期。仅提交目标期 JSON 并正常推送 main，核对 Actions 和 Pages 的日期、洞见、专题。校验失败先修稿，不得降低门槛或强推。
-6. Git 保留所有已提交稿件。构建将 data/reviewed-editions 中的历史刊和 data/codex 新稿合成最近 90 期，未通过校验会阻止发布。浏览器个人资料与公开稿件分离。旧版 Claude 脚本仅作为历史兼容保留，显式执行 npm run generate:legacy 才会使用旧接口，其产物不进入发布流程。
+日期菜单优先展示与当前问题相关的精品。静态构建从完整刊期生成 `library.json` 和历期页面，保留超过 90 期的知识线索。只读归档和页面不需要模型密钥。旧生成器只用于历史兼容。
 
-本地预览先运行 npm run editions，再运行 npm run dev。历史切换与生产环境一样从 public/editions 读取。
+本地预览可运行 `npm run editions` 和 `npm run dev`。
 
-## v0.2.0 · 个人阅读与可恢复交付
+## 历史版本 v0.2.0 · 个人阅读与可恢复交付
 
 - `0` 跳转「我的阅读」。按角色、关注方向和 5/10/20 分钟筛选 3/5/8 条资讯；规则在浏览器运行，无额外模型调用。
 - 资讯与专题支持收藏、已读、意向标签、追加批注；专题支持留下判断，满七天后在「七天后的我」回看，保留原判断与修正记录。

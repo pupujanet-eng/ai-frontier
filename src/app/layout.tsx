@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import "./editorial.css";
 
 export const metadata: Metadata = {
-  title: "AI Frontier — 每日AI前沿速览",
-  description: "每日精选全球AI前沿：GitHub热项、顶尖研究、行业动态、大佬观点。自动聚合更新，无广告。",
+  title: "AI Frontier · 前沿速报",
+  description: "从技术原理到产品现场，读懂国内创业团队、AI 市场与前沿人物的判断。",
 };
 
 export default function RootLayout({
@@ -12,11 +12,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="zh-CN"
-      className="h-full antialiased"
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="zh-CN">
+      <body>{children}</body>
     </html>
   );
 }

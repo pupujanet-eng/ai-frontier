@@ -2,18 +2,8 @@ import { createHash } from "node:crypto";
 import type { DigestItem, KnowledgeLayer, TrendTopic, SourceKind } from "../src/types";
 import { KNOWLEDGE_LAYERS } from "../src/lib/knowledge";
 
-export function canonicalUrl(value: string): string {
-  try {
-    const url = new URL(value);
-    if (!["https:", "http:"].includes(url.protocol)) return "";
-    url.hash = "";
-    [...url.searchParams.keys()].forEach((key) => {
-      if (/^(utm_|fbclid|gclid)/i.test(key)) url.searchParams.delete(key);
-    });
-    url.searchParams.sort();
-    return url.toString().replace(/\/$/, "");
-  } catch { return ""; }
-}
+import { canonicalUrl } from "../src/lib/source-url";
+export { canonicalUrl };
 export const sourceId = (url: string) => createHash("sha256").update(canonicalUrl(url)).digest("hex").slice(0, 16);
 export function parseJson(text: string): unknown {
   // Never salvage partial objects: it can silently pair an article with another article's summary.

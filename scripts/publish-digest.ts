@@ -1,3 +1,4 @@
+import { verifyPublication } from "../src/lib/library";
 import { evidenceEnd } from "../src/lib/issue-time";
 import { promises as fs } from "node:fs";
 import path from "node:path";
@@ -13,14 +14,27 @@ export function assertCompleteEdition(digest: DailyDigest, expectedDate = digest
   if (!digest.coreInsight || digest.coreInsight.date !== digest.date) throw new Error("Missing this edition's core insight");
   validateCoreInsight(digest.coreInsight, digest.coreInsight.sources, digest.date, digest.coreInsight.origin, digest.cutoff);
   if (!digest.topics?.length) throw new Error("Missing this edition's trend topics");
+  if (digest.publication) verifyPublication(digest.publication);
+  const brief=digest.publication?.format==="brief";
+  if (brief && (digest.topics.length!==1 || digest.reading)) throw Error("Brief needs one focused topic");
+  if (digest.publication?.format==="feature" && !digest.reading?.technology)
+    throw Error("Feature needs technical analysis");
   const ids = new Set<string>();
   for (const topic of digest.topics) {
     if (topic.updatedAt.slice(0, 10) !== digest.date || topic.origin !== "generated" || ids.has(topic.id)) throw new Error("Trend topics must be unique, generated for this edition");
     ids.add(topic.id);
-    const issues = topicIssues(topic);
-    if (issues.length) throw new Error(`Incomplete topic ${topic.title}: ${issues.join("; ")}`);
-    if (topic.sections.length !== 4 || !["fact", "analysis", "analysis", "uncertainty"].every((kind, i) => topic.sections[i].kind === kind)
-      || topic.sections.some((s) => !completeSentence(s.body, 100)) || topic.watchNext.length < 2 || topic.watchNext.some((s) => s.trim().length < 8)) throw new Error("Topic needs four complete sections and two watch metrics");
+    if (brief) {
+      const kinds=topic.sections.map(s=>s.kind).join(",");
+      if (!["fact,analysis,uncertainty","fact,analysis,analysis,uncertainty"].includes(kinds) ||
+          !completeSentence(topic.thesis,15) || !completeSentence(topic.whyNow,20) ||
+          topic.sections.some(s=>!completeSentence(s.body,35)) || !topic.watchNext.length ||
+          topic.watchNext.some(w=>w.trim().length<8)) throw Error("Incomplete brief");
+    } else {
+      const issues = topicIssues(topic);
+      if (issues.length) throw new Error(`Incomplete topic ${topic.title}: ${issues.join("; ")}`);
+      if (topic.sections.length !== 4 || !["fact", "analysis", "analysis", "uncertainty"].every((kind, i) => topic.sections[i].kind === kind)
+        || topic.sections.some((s) => !completeSentence(s.body, 100)) || topic.watchNext.length < 2 || topic.watchNext.some((s) => s.trim().length < 8)) throw new Error("Topic needs four complete sections and two watch metrics");
+    }
     validatedTopics([topic], topic.sources.map((s) => ({...s,content:"",category:"industry"})), digest.date);
     const cutoff = evidenceEnd(digest.date,digest.cutoff);
     if (!topic.sources.some((s) => s.publishedAt && cutoff - Date.parse(s.publishedAt) >= 0 && cutoff - Date.parse(s.publishedAt) <= 3 * 86400000)) throw new Error("Topic needs evidence from the past 72 hours");
@@ -29,7 +43,11 @@ export function assertCompleteEdition(digest: DailyDigest, expectedDate = digest
   }
   if (!digest.topicGeneration || digest.topicGeneration.published !== digest.topics.length || !["complete", "partial"].includes(digest.topicGeneration.status)) throw new Error("Topic generation report does not match published content");
   const articles = [...digest.research, ...digest.industry, ...digest.thoughtLeaders, ...digest.chinese, ...digest.githubNew, ...digest.githubHot];
-  if (new Set(articles.map((i) => i.id)).size < 8) throw new Error("Edition needs at least eight verified articles");
+  if (brief) {
+    const facts=digest.topics[0].sections[0].sourceIds;
+    if (new Set(articles.map(i=>i.url)).size<2 || !articles.some(i=>facts.includes(i.id) && i.sourceKind==="primary"))
+      throw Error("Brief needs independent evidence and a primary source");
+  } else if (new Set(articles.map((i) => i.id)).size < 8) throw new Error("Edition needs at least eight verified articles");
 }
 
 export async function publishDigest(digest: DailyDigest, dir: string, date: string): Promise<void> {
