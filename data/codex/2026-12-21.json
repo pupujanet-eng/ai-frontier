@@ -1,0 +1,319 @@
+{
+  "date": "2026-12-21",
+  "cutoff": "2026-12-20T19:00:00+08:00",
+  "articles": [
+    {
+      "key": "ui",
+      "title": "How we built Intelligent UI in ChatGPT",
+      "url": "https://openai.com/index/how-we-built-intelligent-ui/",
+      "publishedAt": "2026-12-18",
+      "source": "OpenAI",
+      "category": "industry",
+      "kind": "primary",
+      "importance": 10,
+      "layers": [
+        "models",
+        "infrastructure",
+        "products"
+      ],
+      "tags": [
+        "生成式界面",
+        "流式渲染"
+      ],
+      "titleZh": "ChatGPT 的生成式界面，怎样让用户边看回答边动手试？",
+      "summaryZh": "OpenAI 工程师披露了 Intelligent UI 的实现。模型用 Markdown 写正文，用 JSX 这种描述界面的语法组合图表和控件，再用 JavaScript 定义点击或拖动后会发生什么。模型可以先写好一个滑块所需的逻辑，用户就能在下文生成时试用它。",
+      "whyItMatters": "测量回答速度时，值得多记一个时间点，用户从提问到第一次能动手验证想法，等了多久？",
+      "limitations": "这次公开的是工程设计。文中没有给出各类任务的平均提速或错误率。"
+    },
+    {
+      "key": "sheet",
+      "title": "刚刚，MiniMax发布金融AI「终极考卷」，40位专家联手共创",
+      "url": "https://www.qbitai.com/2026/12/517972.html",
+      "publishedAt": "2026-12-18T13:33:17Z",
+      "source": "量子位",
+      "category": "chinese",
+      "kind": "reporting",
+      "importance": 9,
+      "layers": [
+        "agents",
+        "products",
+        "governance"
+      ],
+      "tags": [
+        "MiniMax",
+        "电子表格"
+      ],
+      "titleZh": "MiniMax 金融评测暴露了一个常见错误，改了假设，表里的数字却没动",
+      "summaryZh": "量子位在解读 MiniMax 的金融任务评测时提到，智能体有时会把计算结果直接填进 Excel 单元格，省掉本该连接输入和结果的公式。第一眼看，表格各项数字都齐全。换一个业务假设，旧数字就失去了依据。",
+      "whyItMatters": "验收自动报表时，保留一组模型没见过的输入，交付后由复核人改一遍，检查表格和文字结论是否一起更新。",
+      "limitations": "报道描述了具体失败方式，无法据此推算日常办公表格的出错比例。"
+    },
+    {
+      "key": "choices",
+      "title": "AI 助理帮我们做了很多，但让我们更自由了吗？｜2026 明日产品榜单年度对话",
+      "url": "https://www.ifanr.com/1702586",
+      "publishedAt": "2026-12-18T20:16:11+08:00",
+      "source": "爱范儿",
+      "category": "thought-leader",
+      "kind": "primary",
+      "importance": 9,
+      "layers": [
+        "agents",
+        "products",
+        "governance"
+      ],
+      "tags": [
+        "李继刚",
+        "人机协作"
+      ],
+      "titleZh": "李继刚谈 AI 助理，谁决定竞品分析该比什么？",
+      "summaryZh": "在爱范儿的年度对话里，李继刚举了一个例子。请助手写竞品分析，按功能、价格或商业模式去比，会得到三份很不一样的报告。他希望界面能让人看清助手如何理解任务，以及它替人做了哪些选择。",
+      "whyItMatters": "在竞品表上方写明本次比较的标准，让读者能换一个标准再看排名。这个动作比展开全部执行记录更贴近决策。",
+      "limitations": "这是受访者的设计主张。哪些选择值得打断用户，还要分任务验证。"
+    },
+    {
+      "key": "fle",
+      "title": "Finance Last Exam (v1.0)",
+      "url": "https://github.com/MiniMax-AI/Finance-Last-Exam",
+      "publishedAt": "2026-12-18T15:52:44+08:00",
+      "source": "MiniMax AI",
+      "category": "github-new",
+      "kind": "primary",
+      "importance": 9,
+      "layers": [
+        "agents",
+        "governance",
+        "business"
+      ],
+      "tags": [
+        "开源评测",
+        "金融智能体"
+      ],
+      "titleZh": "MiniMax 开放五组金融任务，同一份工作用两种方式交代",
+      "summaryZh": "Finance Last Exam 的完整评测含 28 项任务和 1,346 条检查标准。每项任务都有简短委托和详细指引两个版本。三位模型裁判独立评分，触犯硬性要求时，该裁判给这项任务零分，最后再汇总。团队公开了五个场景的两套任务。",
+      "whyItMatters": "团队可以用同一份材料试两遍。如果补上专家的检查步骤后分数明显提高，就有理由把这些步骤写进产品。",
+      "limitations": "公开的十套任务对应五个场景。完整榜单覆盖范围更大，复测这部分不能还原总榜。"
+    },
+    {
+      "key": "switch",
+      "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
+      "url": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+      "publishedAt": "2026-12-17T17:52:43Z",
+      "source": "IBM Granite",
+      "category": "research",
+      "kind": "primary",
+      "importance": 8,
+      "layers": [
+        "models",
+        "agents",
+        "infrastructure"
+      ],
+      "tags": [
+        "模型路由",
+        "置信度校准"
+      ],
+      "titleZh": "Granite Switch 4.1.2 给助手加了一道判断，问题说清楚了吗？",
+      "summaryZh": "IBM 更新了负责选择的模型模块。训练同时奖励两件事，把正确选项排在前面，以及让模型报出的把握程度更接近实际正确率。团队也把澄清问题、判断材料能否支持回答等功能做成其他助手可调用的工具。",
+      "whyItMatters": "遇到缺失信息时，可以先判断它是否足以改变结果，再决定追问用户还是沿用默认值。上线前要分别统计漏问和多问。",
+      "limitations": "公开评测的选项和企业实际遇到的问题有差异。模型报出的概率要用本地样本重新检验。"
+    },
+    {
+      "key": "rad",
+      "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
+      "url": "https://huggingface.co/blog/ibm-research/rad-tfm",
+      "publishedAt": "2026-12-15T15:13:08Z",
+      "source": "IBM Research",
+      "category": "research",
+      "kind": "primary",
+      "importance": 8,
+      "layers": [
+        "models",
+        "infrastructure"
+      ],
+      "tags": [
+        "表格模型",
+        "合成数据"
+      ],
+      "titleZh": "表格里哪些格子空着，也会影响模型预测",
+      "summaryZh": "IBM 的 RAD-TFM 方法先用合成数据找出表格预测模型容易出错的数据分布，再有针对性地生成训练样本。研究团队发现，模型 Kumo 对某些缺失值组合中包含的信息利用不足，补充训练后有所改善。",
+      "whyItMatters": "供应商没填交期，可能是尚未确认，也可能是该商品无需生产。录入时保留空白原因，后续才能检验哪类缺失真的有用。",
+      "limitations": "缺失模式会随采集流程变化。更换表单后，过去有效的预测规律可能消失。"
+    },
+    {
+      "key": "finance",
+      "title": "Try the new Google Finance app on iOS for real-time market data and instant insights.",
+      "url": "https://blog.google/products-and-platforms/products/search/google-finance-ios-app/",
+      "publishedAt": "2026-12-17T17:00:00Z",
+      "source": "Google",
+      "category": "industry",
+      "kind": "primary",
+      "importance": 8,
+      "layers": [
+        "products",
+        "business"
+      ],
+      "tags": [
+        "Google Finance",
+        "移动端"
+      ],
+      "titleZh": "Google Finance 登陆 iOS，用户可以对着持仓和行情追问",
+      "summaryZh": "Google 将新版 Finance 应用推向全球 iOS 用户。用户可以查看交互图表中的关键事件，在网页和手机之间同步投资组合，也可以让 AI 比较股票、解释市场背景并提供相关网页链接。",
+      "whyItMatters": "这里有一条值得借鉴的分工。产品长期维护数据与图表，用户碰到具体疑问时再请模型补充解释。",
+      "limitations": "公告说明了功能范围。图表上某个事件和价格变动同时出现，因果关系仍需另查。"
+    },
+    {
+      "key": "lovable",
+      "title": "Lovable now lets you vibe-code native iOS and Android apps",
+      "url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
+      "publishedAt": "2026-12-17T18:09:35Z",
+      "source": "TechCrunch",
+      "category": "industry",
+      "kind": "reporting",
+      "importance": 7,
+      "layers": [
+        "products",
+        "business",
+        "agents"
+      ],
+      "tags": [
+        "Lovable",
+        "原生应用"
+      ],
+      "titleZh": "Lovable 支持生成原生应用，开发流程延伸到真机测试和商店送审",
+      "summaryZh": "据 TechCrunch 报道，Lovable 用户可以把已有网页应用转成 iOS 和 Android 应用，也可以从头搭建。平台把真机测试、商店要求提示和提交步骤放进开发流程，用户还能把审核反馈交回助手修改。",
+      "whyItMatters": "一次性的计算器留在对话里就够了。需要多人反复使用的工具，还要有人管理版本、修复缺陷、处理分发。",
+      "limitations": "送审支持来自厂商说明，实际上架通过率和持续维护成本尚待观察。"
+    },
+    {
+      "key": "enterprise",
+      "title": "AI use is accelerating. So is the gap between companies.",
+      "url": "https://openai.com/index/enterprise-ai-in-2027/",
+      "publishedAt": "2026-12-15",
+      "source": "OpenAI",
+      "category": "industry",
+      "kind": "primary",
+      "importance": 7,
+      "layers": [
+        "agents",
+        "business"
+      ],
+      "tags": [
+        "企业应用",
+        "使用成本"
+      ],
+      "titleZh": "OpenAI 企业用户的输出量中，智能体产品占比升至 76%",
+      "summaryZh": "OpenAI 统计了企业客户收到的模型输出，用 token 这种模型处理文本等内容的计量单位衡量。截至 11 月底，ChatGPT Work、Codex 和 Dots 等智能体产品的输出占比在半年内从 38% 升至 76%。",
+      "whyItMatters": "一份报告经过多轮生成和返工，同样会推高用量。采购团队更值得追踪的是，每份最终通过验收的报告花了多少成本。",
+      "limitations": "数据仅覆盖 OpenAI 统计范围。输出占比不能换算成用户占比、任务完成率或节省的工时。"
+    }
+  ],
+  "core": {
+    "takeaway": "AI 做了一张采购比价表，改一下订货量，哪家更便宜？生成式界面最值得做的，是让人看清哪些条件会改变结论，并能亲手试一次。",
+    "highlights": [
+      "改一下订货量",
+      "哪些条件会改变结论"
+    ],
+    "points": [
+      {
+        "title": "滑块什么时候能用，取决于模型先写哪段代码",
+        "fact": "OpenAI 披露，ChatGPT 可以在生成滑块之前，先写好拖动它时要执行的代码。用户能一边调参数，一边等剩下的回答生成。",
+        "meaning": "如果已有数据和公式足够，改一次数量就可以在本地重算。用户想试三种方案，也能少等几轮对话。",
+        "watch": "同一道比价题，用文字追问和直接调数各做一次，哪种方式更快找到价格反转点？",
+        "highlights": [
+          "先写好拖动它时要执行的代码",
+          "本地重算"
+        ],
+        "sourceIds": [
+          "ui"
+        ]
+      },
+      {
+        "title": "表格第一次算对了，换个输入还能算对吗？",
+        "fact": "量子位在解读 MiniMax 金融评测时提到，智能体有时会把计算结果直接填进表格。改了业务假设，依赖它的数字却留在原地。",
+        "meaning": "产品验收要检查每项输入会影响哪些结果。总价、排名和推荐理由只更新了两项，用户就可能照着旧建议下单。",
+        "watch": "把订单量从分界点下方改到上方，表格和推荐语能否同时选对供应商？",
+        "highlights": [
+          "把计算结果直接填进表格",
+          "总价、排名和推荐理由"
+        ],
+        "sourceIds": [
+          "sheet",
+          "fle"
+        ]
+      },
+      {
+        "title": "AI 选了比较标准，也就替人定义了问题",
+        "fact": "李继刚在爱范儿的访谈中指出，用户请 AI 做竞品分析，助手还得决定按功能、价格还是商业模式来比。",
+        "meaning": "采购也一样。若系统默认按最低总价排序，无法按时到货的供应商仍可能排第一。交期能不能让步，得由采购人决定。",
+        "watch": "给一半用户显示默认排序依据，观察他们能否更早发现漏掉的交付条件。",
+        "highlights": [
+          "按功能、价格还是商业模式",
+          "交期能不能让步"
+        ],
+        "sourceIds": [
+          "choices"
+        ]
+      }
+    ],
+    "boundary": "采购案例是为解释机制设计的算例。OpenAI 披露了界面如何运行，MiniMax 测的是金融交付，两者都没有验证采购决策能否因此改善。"
+  },
+  "topics": [
+    {
+      "title": "从 ChatGPT 的生成式界面看，AI 该把哪些假设交给用户改？",
+      "thesis": "最值得做成控件的，是那些用户拿不准、稍微改动就可能推翻建议的条件。",
+      "whyNow": "12 月 18 日，OpenAI 公开了 ChatGPT 如何边生成回答边让人操作。同日，MiniMax 的金融评测揭示了另一道难题，用户改了条件，交付物里的结论能否跟着变？",
+      "layers": [
+        "models",
+        "infrastructure",
+        "agents",
+        "products",
+        "business",
+        "governance"
+      ],
+      "sections": [
+        {
+          "heading": "先看两个城市的天气，再看一张会失效的表格",
+          "kind": "fact",
+          "body": "OpenAI 团队举了个例子。过去 ChatGPT 的天气卡片一次只展示一座城市。用户想比较两地天气，助手只能连发两张卡片。现在模型可以按问题临时组合界面。另一个例子来自量子位对 MiniMax 金融评测的报道。智能体交出一张看似完整的表格，部分单元格却只填了结果，用户改动假设后，表格无法按公式重算。",
+          "sourceIds": [
+            "ui",
+            "sheet",
+            "fle"
+          ]
+        },
+        {
+          "heading": "模型决定怎么排，客户端负责让控件动起来",
+          "kind": "analysis",
+          "body": "每次都让模型写完整网页，连间距和样式都得逐项生成，手机还要加载网页。ChatGPT 把常用样式预先放进基础组件。模型只需挑选和组合组件，写明哪些值会变、用户操作后执行什么。服务端把这些描述编译成客户端能读的指令，手机再用原生组件显示。这样，改变已有数字可以在本地计算。询问供应商今天还有多少库存，就得重新查数据。",
+          "sourceIds": [
+            "ui",
+            "finance"
+          ]
+        },
+        {
+          "heading": "买到第 501 件，甲厂的报价开始占优",
+          "kind": "analysis",
+          "body": "假设甲厂每件 10 元，另收 500 元运费，乙厂每件 11 元，包邮。买 499 件，乙厂便宜 1 元。买 500 件，两家都是 5,500 元。买 501 件，甲厂便宜 1 元。可以让用户先调数量，看两条总价曲线在哪里相交。用李继刚的观点再追问一步，谁决定了只比到手价？如果甲厂要十天才能交货，工厂七天后就得开工，界面首先该让采购人确认最晚到货日。",
+          "sourceIds": [
+            "choices",
+            "ui"
+          ]
+        },
+        {
+          "heading": "哪些选择值得打断用户？",
+          "kind": "uncertainty",
+          "body": "每次询价都弹出一整页表单，也会拖慢采购。可以先在历史订单上试一个办法。固定其他条件，逐项改变运费、数量和交期，找出哪些变化会让首选供应商落选。先请用户确认这些条件，其余假设保留在明细里。如果用户花了更多时间填写，仍频繁选到无法履约的供应商，就该重新检查库存和交期的数据来源。",
+          "sourceIds": [
+            "choices",
+            "switch",
+            "fle"
+          ]
+        }
+      ],
+      "watchNext": [
+        "用相同报价分别测试 499、500 和 501 件，统计总价、并列状态与推荐语全部正确的比例。",
+        "用同一批历史订单对比两种界面，记录选中无法按期交货供应商的比例，以及完成选择的中位用时。"
+      ]
+    }
+  ]
+}
