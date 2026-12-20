@@ -17,6 +17,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      manifest: ${{ steps.manifest.outputs.manifest }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,6 +35,21 @@ jobs:
         env:
           NEXT_PUBLIC_BASE_PATH: /ai-frontier
         run: npm run build
+      - name: Record expected Pages content
+        id: manifest
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import hashlib, json
+          from pathlib import Path
+          root = Path("out")
+          entries = json.loads((root / "editions/library.json").read_text())
+          dates = [entries[0]["date"]] + [e["date"] for e in entries if e["format"] == "feature"][:1]
+          paths = ["index.html", "editions/index.json", "editions/library.json"]
+          for date in set(dates):
+              paths += [f"editions/{date}.json", f"archive/{date}/index.html"]
+          manifest = {p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in paths}
+          print("manifest=" + json.dumps(manifest))
+          PY
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload site
@@ -49,3 +66,35 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Verify published homepage, archive and featured edition
+        env:
+          MANIFEST: ${{ needs.build.outputs.manifest }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, time, urllib.request
+          pending = json.loads(os.environ["MANIFEST"])
+          if not pending:
+              raise SystemExit("Missing build manifest")
+          base = "https://pupujanet-eng.github.io/ai-frontier/"
+          deadline = time.monotonic() + 150
+          while pending and time.monotonic() < deadline:
+              for path in list(pending):
+                  url = base + path.removesuffix("index.html") + "?revision=" + os.environ["GITHUB_SHA"]
+                  try:
+                      with urllib.request.urlopen(url, timeout=12) as response:
+                          actual = hashlib.sha256(response.read()).hexdigest()
+                      if actual == pending[path]:
+                          print("Verified", path)
+                          del pending[path]
+                      else:
+                          print("Waiting for new content", path)
+                          break
+                  except OSError as error:
+                      print("Retrying", path, error)
+                      break
+              if pending:
+                  time.sleep(8)
+          if pending:
+              raise SystemExit("Pages content not verified: " + ", ".join(pending))
+          PY
