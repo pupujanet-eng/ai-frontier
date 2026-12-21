@@ -113,3 +113,23 @@ test("a new relay cannot make old originals fresh or be the technical anchor",()
   original.originUrl="https://another.example/press";
   assert.match(plan(d).reason,/缺一手材料/);
 });
+
+test("reading shortcuts prefer features and explain curated backlist choices",()=>{
+  const entries=buildLibrary([feature,brief].map(d=>compileCopy(d,d.date,new Date(d.cutoff!))),{});
+  const [current,star]=entries;
+  const related={...current,date:"2026-12-17",recommendation:"用一段实例讲清用户确认的时机。"};
+  const other={...related,date:"2026-12-18",connections:[]};
+  const unmarked={...related,date:"2026-12-19",recommendation:undefined};
+  assert.deepEqual(recommend([unmarked,other,star,related,current],current),[star,related,other]);
+});
+test("technical background cannot provide current evidence or attach to the wrong section",()=>{
+  const d=compileCopy(brief,brief.date,new Date(brief.cutoff!));
+  const doc=d.publication!.background![0];
+  assert.ok(!d.topics![0].sources.some(s=>s.url===doc.url));
+  assert.equal(buildLibrary([d],{})[0].background![0].source,doc.source);
+  for (const patch of [{heading:"不存在的段落"},{date:brief.date},{url:"javascript:alert(1)"}]){
+    const invalid=structuredClone(d);
+    Object.assign(invalid.publication!.background![0],patch);
+    assert.throws(()=>buildLibrary([invalid],{}),/background/);
+  }
+});

@@ -145,7 +145,7 @@ function Classic({ digest,entry }: { digest: DailyDigest;entry:Entry }) {
       </div><BriefArt/>
     </header>}
     <div id={brief?"points":"insight"} className={brief?"signals"+(core.points.length===2?" pair":""):"classic"}>
-      {brief ? <div className="eyebrow">关键信息</div> : <>
+      {brief ? <div className="eyebrow">本期要点</div> : <>
         <div className="eyebrow">本期洞见</div>
         <h1><Highlight text={core.takeaway} phrases={core.highlights}/></h1>
       </>}
@@ -153,8 +153,8 @@ function Classic({ digest,entry }: { digest: DailyDigest;entry:Entry }) {
         <h3>{p.title}</h3>
         <p><Highlight text={p.fact+p.meaning} phrases={p.highlights}/></p>
         <p className="question"><strong>验证</strong><Highlight text={p.watch} phrases={p.highlights}/></p>
-        {core.sources.filter(s => p.sourceIds.includes(s.id)).map(s =>
-          <a className="source" key={s.id} href={s.url}>{s.source} ↗</a>)}
+        <div>{core.sources.filter(s => p.sourceIds.includes(s.id)).map(s =>
+          <a className="source" key={s.id} href={s.url}>{s.source} ↗</a>)}</div>
       </article>)}
       <p className="note">{core.boundary}</p>
     </div>
@@ -163,6 +163,8 @@ function Classic({ digest,entry }: { digest: DailyDigest;entry:Entry }) {
         <h2>{t.title}</h2><p className="lead">{t.thesis}</p><p>{t.whyNow}</p>
         {t.sections.map(s => <div key={s.heading}>
           <h3>{s.heading}</h3><p>{s.body}</p>
+          {t===digest.topics?.[0] && entry.background?.filter(doc=>doc.heading===s.heading).map(doc=>
+            <a className="source" key={doc.url} href={doc.url}>{doc.source} · 背景资料 {doc.date} ↗</a>)}
           {t.sources.filter(r => s.sourceIds.includes(r.id)).map(r =>
             <a key={r.id} className="source" href={r.url}>{r.source} ↗</a>)}
         </div>)}
@@ -197,10 +199,12 @@ export async function Newspaper({date,original=false}: {date?: string;original?:
       <DatePicker {...props}/>
     </div>
     <nav aria-label="刊内目录">
-      <a href="#insight">本期洞见</a><a href="#trend">{current.format==="brief"?"趋势观察":"趋势专题"}</a>
-      {story && <><a href="#products">国内产品</a><a href="#market">市场现场</a><a href="#voices">人物观点</a></>}
-      {!original && <a href="#atlas">知识图谱</a>}
-      <a className="past" href="#archive">往期精选</a>
+      <a href="#insight"><span>本期</span>洞见</a><a href="#trend"><span>趋势</span>{current.format==="brief"?"观察":"专题"}</a>
+      {story && <><a href="#products"><span>国内</span>产品</a><a href="#market">市场<span>现场</span></a><a href="#voices">人物<span>观点</span></a></>}
+      {!original && <a href="#atlas"><span>知识</span>图谱</a>}
+      <button className="past" popoverTarget="issues" aria-label="值得一读，查看推荐和全部往期">
+        <span aria-hidden="true">★</span> 值得一读 <span aria-hidden="true">⌄</span>
+      </button>
     </nav>
     {original && current.originalTitle && <div className="version-link">
       <a href={issueLink(active)}>原刊存档 · 返回当前版本 →</a>
@@ -208,7 +212,7 @@ export async function Newspaper({date,original=false}: {date?: string;original?:
     {digest.editionNote && <p className="note">{digest.editionNote}</p>}
     {story ? <Story issue={story}/> : <Classic digest={digest} entry={current}/>}
     {pick && <a className="related" href={issueLink(pick)}>
-      <span className="eyebrow">★ 精选回读</span><b>{pick.title}</b><span>→</span>
+      <span className="eyebrow">★ 推荐阅读</span><b>{pick.title}</b><span>→</span>
     </a>}
     {!original && <Atlas {...props}/>}
     {briefs.length > 0 && <section id="briefs">

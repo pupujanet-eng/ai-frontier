@@ -1,3 +1,4 @@
+import { safeURL } from "./reader-data";
 import type { DailyDigest, KnowledgeLayer } from "../types";
 import { KNOWLEDGE_LAYERS } from "./knowledge";
 
@@ -6,6 +7,8 @@ export type Publication = {
   format:"brief"|"feature";
   title:string; summary:string; coverTitle?:string; subject?:string;
   connections:Connection[]; question:string;
+  background?:{heading:string; source:string; url:string; date:string}[];
+  recommendation?:string;
 };
 export type Entry = Omit<Publication,"format"> & {date:string; originalTitle?:string; format:Publication["format"]|"archive"};
 export const labels = {brief:"前沿速报",feature:"精品专题",archive:"往期"} as const;
@@ -15,6 +18,11 @@ export function verifyPublication(meta:Publication) {
   if (!["brief","feature"].includes(meta.format) || !text(meta.title,5) || !text(meta.summary,12) ||
       !text(meta.question,8) || !Array.isArray(meta.connections) || !meta.connections.length)
     throw Error("Incomplete publication metadata");
+  for (const doc of meta.background ?? []) {
+    if (!safeURL(doc.url) || !text(doc.source,2) || !text(doc.heading,2) ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(doc.date) || !Number.isFinite(Date.parse(doc.date)) ||
+        new Date(doc.date).toISOString().slice(0,10)!==doc.date) throw Error("Invalid background reference");
+  }
   const concepts=new Set<string>();
   for (const c of meta.connections) {
     if (!text(c.concept,2) || !text(c.lesson,10) || !KNOWLEDGE_LAYERS.some(l=>l.id===c.layer) ||
@@ -29,21 +37,26 @@ export function buildLibrary(editions:DailyDigest[], notes:Record<string,Partial
   return editions.map(d=>{
     if (d.publication) {
       verifyPublication(d.publication);
+      for (const doc of d.publication.background ?? []) {
+        if (doc.date >= (d.cutoff ?? d.date).slice(0,10) ||
+            !d.topics?.[0]?.sections.some(section=>section.heading===doc.heading && section.kind==="analysis"))
+          throw Error("Unmatched or late background reference");
+      }
       return {...d.publication,date:d.date};
     }
     const note=notes[d.date];
     const topic=d.topics![0];
     return {date:d.date,format:"archive" as const,title:note?.title ?? topic.title,
       summary:note?.summary ?? topic.thesis,question:note?.question ?? topic.watchNext[0],
-      connections:note?.connections ?? []};
+      recommendation:note?.recommendation,connections:note?.connections ?? []};
   }).sort((a,b)=>b.date.localeCompare(a.date));
 }
 
 export function recommend(entries:Entry[], current:Entry) {
   const topics=new Set(current.connections.map(c=>c.concept));
   const overlap=(e:Entry)=>e.connections.filter(c=>topics.has(c.concept)).length;
-  return entries.filter(e=>e.format==="feature" && e.date!==current.date)
-    .sort((a,b)=>overlap(b)-overlap(a)||b.date.localeCompare(a.date)).slice(0,3);
+  return entries.filter(e=>(e.format==="feature" || e.recommendation?.trim()) && e.date!==current.date)
+    .sort((a,b)=>Number(b.format==="feature")-Number(a.format==="feature") || overlap(b)-overlap(a) || b.date.localeCompare(a.date)).slice(0,3);
 }
 
 export function threads(entries:Entry[], current:Entry) {

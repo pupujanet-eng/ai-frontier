@@ -10,10 +10,10 @@ export function Picks({current,entries}:ShelfProps) {
   const picks=recommend(entries,current);
   if (!picks.length) return null;
   return <div className="picks">
-    <div className="eyebrow">★ 编辑精选</div>
+    <div className="eyebrow">★ 值得一读</div>
     {picks.map(entry=><a href={issueLink(entry)} key={entry.date}>
       <time dateTime={entry.date}>{entry.date.slice(5).replace("-"," / ")}</time>
-      <div><b>{entry.title}</b><p>{entry.summary}</p></div>
+      <div><b>{entry.title}</b><p>{entry.recommendation ?? entry.summary}</p></div>
     </a>)}
   </div>;
 }
