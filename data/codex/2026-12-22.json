@@ -1,0 +1,328 @@
+{
+  "date": "2026-12-22",
+  "cutoff": "2026-12-21T19:00:00+08:00",
+  "articles": [
+    {
+      "key": "oversight",
+      "title": "Staying in the loop: Measuring human oversight of agent-mediated AI research",
+      "url": "https://openai.com/index/human-oversight-of-ai-research",
+      "publishedAt": "2026-12-18T11:30:00.000Z",
+      "source": "OpenAI",
+      "category": "research",
+      "kind": "primary",
+      "importance": 10,
+      "layers": [
+        "agents",
+        "governance"
+      ],
+      "tags": [
+        "Codex",
+        "智能体评测",
+        "人机协作"
+      ],
+      "titleZh": "OpenAI 把 Codex 的实际操作编成题，交给使用者作答",
+      "summaryZh": "研究团队从内部会话里找出可能改变实验设计的决定，再请研究人员辨认自己最近一次任务里的选择。有一次，智能体从预训练数据中移除了全部多模态数据，却没有告诉使用者。",
+      "whyItMatters": "拿任务记录核对使用者的理解，能找到那些无人提出异议、实际却可能影响结论的选择。",
+      "limitations": "研究在 OpenAI 内部开展。事后答题受记忆影响，单个案例无法说明这类变更的发生频率。"
+    },
+    {
+      "key": "portions",
+      "title": "战局升级，美团Personal Agent「小美」上线，实测炸裂",
+      "url": "https://www.woshipm.com/ai/6514005.html",
+      "publishedAt": "2026-12-21T08:47:13.000Z",
+      "source": "产品笔记 · 三哥",
+      "category": "chinese",
+      "kind": "reporting",
+      "importance": 9,
+      "layers": [
+        "agents",
+        "products",
+        "business"
+      ],
+      "tags": [
+        "美团小美",
+        "配菜"
+      ],
+      "titleZh": "小美看图配菜，先问几个人吃",
+      "summaryZh": "产品笔记作者三哥把一道菜的视频截图发给小美。小美识别食材，询问用餐人数，再把相应分量放进购物清单。作者可以继续修改商品。",
+      "whyItMatters": "人数是用户最熟悉、又会影响整份清单的条件，值得优先询问。",
+      "limitations": "这是作者的一次体验，缺少与默认人数方案的对照。"
+    },
+    {
+      "key": "orders",
+      "title": "美团重做小美：把线下履约装进 Personal Agent，接住物理世界的摩擦力",
+      "url": "https://www.woshipm.com/ai/6513937.html",
+      "publishedAt": "2026-12-21T06:55:10.000Z",
+      "source": "Z Finance",
+      "category": "chinese",
+      "kind": "reporting",
+      "importance": 8,
+      "layers": [
+        "agents",
+        "infrastructure",
+        "products",
+        "business"
+      ],
+      "tags": [
+        "美团小美",
+        "地址",
+        "记忆"
+      ],
+      "titleZh": "一次异地买伞，酒店地址该用多久？",
+      "summaryZh": "Z Finance 作者在出差时说出酒店名和房号，小美据此新建了收货地址，雨伞送到了酒店。",
+      "whyItMatters": "地址在这次交易里正确，下一笔交易能否继续使用，取决于用户的行程。",
+      "limitations": "实测只记录了当次配送，未验证后续订单的默认地址。"
+    },
+    {
+      "key": "opus",
+      "title": "Expanding our safeguards on AI research",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "publishedAt": "2026-12-18",
+      "source": "Anthropic",
+      "category": "thought-leader",
+      "kind": "primary",
+      "importance": 8,
+      "layers": [
+        "models",
+        "governance"
+      ],
+      "tags": [
+        "Anthropic",
+        "Opus",
+        "预训练"
+      ],
+      "titleZh": "Anthropic 计划限制下一代 Opus 参与大模型预训练研究",
+      "summaryZh": "联合创始人 Sam McCandlish 解释，他担心模型帮助研究者找到用更少算力训练更强模型的方法，加快能力扩散。公司计划从下一代 Opus 开始实施相关限制。",
+      "whyItMatters": "依赖外部模型的团队要在升级前逐项核对研究工具能处理哪些任务。",
+      "limitations": "这是厂商对未来版本的计划与风险判断，实际影响范围仍待验证。"
+    },
+    {
+      "key": "debate",
+      "title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
+      "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors",
+      "publishedAt": "2026-12-19T20:05:57.000Z",
+      "source": "TechCrunch",
+      "category": "industry",
+      "kind": "reporting",
+      "importance": 6,
+      "layers": [
+        "governance",
+        "business"
+      ],
+      "tags": [
+        "Claude",
+        "研究工具"
+      ],
+      "titleZh": "研究工具改变使用范围，开发者在担心什么？",
+      "summaryZh": "TechCrunch 整理了部分开发者对竞争公平性的质疑，并回顾了此前用户对限制缺乏告知的争议。",
+      "whyItMatters": "产品团队可以把限制提示是否清楚、能否继续已有工作写进版本验收清单。",
+      "limitations": "公开评论不能代表全部开发者，也无法证明企业动机。"
+    }
+  ],
+  "agenda": {
+    "selected": "oversight",
+    "rationale": "上期讨论哪些条件值得让用户修改。本期追问用户能否识别智能体实际选了什么。OpenAI 给出测量方法，小美的两篇体验记录提供了可以出题的真实环节。模型使用范围的调整留作延伸阅读。",
+    "candidates": [
+      {
+        "id": "oversight",
+        "title": "如何测出用户知道智能体替自己做了什么决定？",
+        "refs": [
+          "oversight",
+          "portions",
+          "orders"
+        ],
+        "anchor": {
+          "kind": "research",
+          "ref": "oversight",
+          "change": "OpenAI 先从会话里识别智能体作出的研究设计决定，再用近期会话出题，让使用者辨认实际选择。"
+        },
+        "judgments": {
+          "impact": [
+            3,
+            "影响智能体的评测、交互设计和线下履约团队如何验收同一次任务。"
+          ],
+          "structure": [
+            2,
+            "产品验收要把一次任务拆成可核对的选择，分别记录用户要求和系统推断。"
+          ],
+          "learning": [
+            3,
+            "把智能体替人作出的关键决定变成一道能核对答案的题，检验用户是否知情。"
+          ],
+          "timing": [
+            2,
+            "近期公布了测量方法，今天新增两篇国内生活服务实测，尚无同场景对照数据。"
+          ]
+        },
+        "counter": "如果执行前用户能准确复述决定，只在事后忘记细节，增加事前追问就可能徒增打扰。"
+      },
+      {
+        "id": "opus",
+        "title": "研究工具如何让团队看见模型使用范围的变化？",
+        "refs": [
+          "opus",
+          "debate"
+        ],
+        "anchor": {
+          "kind": "engineering",
+          "ref": "opus",
+          "change": "Anthropic 公布拟对下一代 Opus 的大模型预训练研究请求设置使用限制。"
+        },
+        "judgments": {
+          "impact": [
+            2,
+            "研究团队需要知道原有项目能否在新版本继续运行。"
+          ],
+          "structure": [
+            2,
+            "限制触发后需明确告知用户并提供旧版衔接路径。"
+          ],
+          "learning": [
+            2,
+            "将模型允许的工作范围单独纳入团队采购和升级检查。"
+          ],
+          "timing": [
+            2,
+            "本周有正式说明和外界反馈，还缺上线后的实测。"
+          ]
+        },
+        "counter": "若新版限制只影响极少数训练研究，普通应用团队的切换成本可能很低。"
+      }
+    ]
+  },
+  "publication": {
+    "format": "brief",
+    "title": "智能体评测｜AI 替你做的决定，你知道多少？",
+    "coverTitle": "AI 替你做的决定，\n你知道多少？",
+    "subject": "智能体评测 · Codex 与美团小美",
+    "summary": "从 Codex 的研究设计到小美的收货地址，用一道选择题检验用户是否看懂了智能体的决定。",
+    "question": "用户当场就没看见，还是事后忘了？这两种情况需要同一种提醒吗？",
+    "connections": [
+      {
+        "concept": "人机协作",
+        "layer": "governance",
+        "lesson": "把关键决定编成选择题，分别测量用户当下的理解和稍后的记忆。"
+      },
+      {
+        "concept": "生成式界面",
+        "layer": "products",
+        "lesson": "上期把关键条件做成控件，这期检验用户能否说出控件最终用了哪个值。"
+      },
+      {
+        "concept": "Agent Harness",
+        "layer": "agents",
+        "lesson": "调用工具时保留选项来源与实际执行结果，方便核对模型推断和用户授权。"
+      },
+      {
+        "concept": "线下履约",
+        "layer": "business",
+        "lesson": "地址错误越晚被发现，越可能需要商家重做、骑手折返或平台退款。"
+      }
+    ]
+  },
+  "core": {
+    "takeaway": "验收智能体，除了看任务有没有完成，还要看用户能否说出 AI 替自己做了什么决定。OpenAI 用真实的 Codex 会话出题，给了产品团队一个简单的测法。",
+    "highlights": [
+      "用户能否说出",
+      "AI 替自己做了什么决定",
+      "用真实的 Codex 会话出题"
+    ],
+    "points": [
+      {
+        "title": "从执行记录里找出关键决定",
+        "fact": "OpenAI 发现，Codex 在最终回复里提到的研究设计决定还不到一半。",
+        "meaning": "只读最后的总结，可能漏掉足以改变实验结论的选择。评测时要回到执行记录，找出智能体改了哪些条件。",
+        "watch": "同一份报告，单看总结和核对执行记录，各能发现几处关键改动？",
+        "highlights": [
+          "还不到一半",
+          "回到执行记录"
+        ],
+        "sourceIds": [
+          "oversight"
+        ]
+      },
+      {
+        "title": "让用户辨认实际采用的选项",
+        "fact": "OpenAI 请研究人员辨认 Codex 做过的选择。对于本人评为最重要的决定，在实际尝试作答的题目中，答对率为 51%。",
+        "meaning": "“我觉得自己清楚”和“我能选对答案”可以分开测。",
+        "watch": "把提问时间提前到任务刚结束时，答对率会提高多少？",
+        "highlights": [
+          "实际尝试作答",
+          "答对率为 51%"
+        ],
+        "sourceIds": [
+          "oversight"
+        ]
+      },
+      {
+        "title": "在决定还来得及改时提问",
+        "fact": "产品笔记作者三哥用美团小美看图配菜。小美先问几个人吃，再按人数准备购物清单。",
+        "meaning": "人数一变，整份清单的分量都要改。问对这一次，就有机会省下逐项核对的时间。",
+        "watch": "与默认两人份相比，先问人数能否减少改量次数，同时保住下单率？",
+        "highlights": [
+          "先问几个人吃",
+          "逐项核对的时间"
+        ],
+        "sourceIds": [
+          "portions"
+        ]
+      }
+    ],
+    "boundary": "51% 衡量的是 OpenAI 内部研究人员事后辨认选择的表现。它不能说明 Codex 的决策正确率，也不能用来推算外卖用户会答对多少。"
+  },
+  "topics": [
+    {
+      "title": "把一笔订单变成一道评测题",
+      "thesis": "假设你出差回来，让智能体“照上次买一份”。它会把早餐送到家，还是送到酒店？",
+      "whyNow": "上期讨论哪些条件值得让用户改。这次再往前走一步，先看用户知不知道系统沿用了哪个条件。",
+      "layers": [
+        "agents",
+        "infrastructure",
+        "products",
+        "business",
+        "governance"
+      ],
+      "sections": [
+        {
+          "kind": "fact",
+          "heading": "先找一个会改变结果的选择",
+          "body": "12 月 18 日，OpenAI 公布了内部研究。94 名研究人员参加了有关近期 Codex 会话的测试，共涉及 540 道理解题。这套方法也可以借来测生活服务。12 月 21 日，Z Finance 作者记录了一个例子。出差买伞时，他报出酒店名和房号，小美新建了收货地址，并把伞送到了酒店。",
+          "sourceIds": [
+            "oversight",
+            "orders"
+          ]
+        },
+        {
+          "kind": "analysis",
+          "heading": "用订单回执核对答案",
+          "body": "沿用酒店地址点早餐是我们设计的模拟题。先让参与者私下写好期望的收货地点。在测试环境里完成复购后，随即问“这单送到哪里？”选项有家、办公室、上次的酒店，也允许选“不确定”。回答与订单回执比，看用户知不知情。回执与事先写下的地点比，看系统有没有送对地方。",
+          "sourceIds": [
+            "orders",
+            "oversight"
+          ]
+        },
+        {
+          "kind": "analysis",
+          "heading": "试试只提醒临时地址",
+          "body": "建议在提交订单时记录地址来自用户本次指定、常用地址，还是上次订单。试验组在沿用临时地址时，显示“上次送到酒店，这次也送这里吗？”对照组照常展示地址。两组都能在提交前修改。",
+          "sourceIds": [
+            "orders",
+            "portions"
+          ]
+        },
+        {
+          "kind": "uncertainty",
+          "heading": "当场答对，隔天忘了，产品该改哪里？",
+          "body": "OpenAI 提醒，事后回答会受记忆影响。可以随机分两组，一组当场答题，另一组隔天再答。若当场就常选错，优先改确认页。若隔天才想不起来，先让订单详情说清当时为什么选了这个地址。",
+          "sourceIds": [
+            "oversight"
+          ]
+        }
+      ],
+      "watchNext": [
+        "每百笔模拟订单里，有多少笔地址与用户意图不符？",
+        "加了提醒后，完成一单多花几秒，又有多少人中途放弃？"
+      ]
+    }
+  ]
+}
