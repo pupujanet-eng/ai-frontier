@@ -271,3 +271,40 @@ nav .past span:last-child { font:700 16px/1 system-ui; vertical-align:2px }
 @media (max-width:900px) {
   .approaches article:last-child { padding-bottom:0 }
 }
+
+/* A worked example next to the decisions it illustrates. */
+.worked-example { display:grid; grid-template-columns:40% 1fr; align-items:center; gap:5%; margin:22px 0 16px }
+.worked-example ol { padding:0; list-style:none; counter-reset:role }
+.worked-example li { padding:13px 0 13px 40px; position:relative; counter-increment:role }
+.worked-example li+li { border-top:1px solid var(--line) }
+.worked-example li::before { content:counter(role,decimal-leading-zero); position:absolute; left:0; top:16px; font:700 16px var(--mono); color:var(--red) }
+.worked-example li h3 { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 14px; margin:0 0 5px; font-size:18px }
+.worked-example h3 span { color:var(--muted); font-size:var(--meta); font-weight:500; letter-spacing:0 }
+.worked-example p { font-size:15px }
+.price-example { margin:0; border:1px solid var(--line); padding:0 }
+.price-example svg { display:block; width:100%; height:auto }
+.price-example input { display:block; margin:0 auto; width:calc(90% + 16px); height:32px; accent-color:var(--red); cursor:ew-resize }
+.price-example figcaption { display:flex; align-items:center; gap:8px; color:var(--muted); padding:0 4% 8px; font-size:var(--meta); font-weight:500 }
+.price-example figcaption span:first-child { margin-right:auto; color:var(--red) }
+.price-example button { padding:4px 0 }
+.price-example button:hover,.technical-notes summary:hover { color:var(--red); text-decoration:underline }
+.technical-notes { border-top:1px solid var(--line) }
+.technical-notes summary { display:flex; align-items:center; justify-content:space-between; padding-top:14px; font-size:15px; font-weight:650 }
+.technical-notes[open] summary { padding-bottom:16px }
+@media(max-width:870px) {
+  .worked-example { grid-template-columns:44% 1fr; gap:3% }
+  .worked-example li { padding-left:30px }
+}
+@media(max-width:730px) {
+  .worked-example { display:block; margin:16px 0 0 }
+  .price-example { max-width:410px; margin:0 auto 5px }
+  .worked-example li { padding-top:11px; padding-bottom:11px }
+  .worked-example li::before { top:14px; font-size:14px }
+  .worked-example li h3 { font-size:17px; margin:0 0 3px }
+  .worked-example p { font-size:14px }
+}
+@media print {
+  .technical-notes::details-content { content-visibility:visible }
+  .technical-notes summary,.price-example input,.price-example figcaption { display:none }
+  .worked-example { break-inside:avoid }
+}

@@ -9,7 +9,8 @@ export type Publication = {
   title:string; summary:string; coverTitle?:string; subject?:string;
   connections:Connection[]; question:string;
   background?:{heading:string; source:string; url:string; date:string}[];
-  approaches?: { product:string; perspective:string; goal:string; mechanism:string; tradeoff:string; url:string }[];
+  approaches?: { product:string; perspective:string; goal:string; mechanism:string; tradeoff:string; url:string; example?:{action:string; explanation:string} }[];
+  illustration?:"order-pricing";
   recommendation?:string;
 };
 export type Entry = Omit<Publication,"format"> & {date:string; originalTitle?:string; format:Publication["format"]|"archive"};
@@ -34,6 +35,9 @@ export function verifyPublication(meta:Publication) {
           !text(row.goal,12) || !text(row.mechanism,15) || !text(row.tradeoff,10)))
       throw Error("Invalid comparison rows");
   }
+  if (meta.illustration!==undefined && (meta.illustration!=="order-pricing" || !meta.approaches ||
+      meta.approaches.some(row=>!row.example || !text(row.example.action,2) || !text(row.example.explanation,8))))
+    throw Error("Incomplete comparison illustration");
   const concepts=new Set<string>();
   for (const c of meta.connections) {
     if (!text(c.concept,2) || !text(c.lesson,10) || !KNOWLEDGE_LAYERS.some(l=>l.id===c.layer) ||

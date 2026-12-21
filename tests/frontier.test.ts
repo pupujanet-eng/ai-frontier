@@ -47,6 +47,7 @@ test("a high score alone cannot designate a feature",()=>{
 });
 test("a brief can use two cited sources and three sections, with the same core checks",()=>{
   const d=structuredClone(brief);
+  delete d.publication!.illustration;
   delete d.publication!.approaches;
   delete d.publication!.background;
   d.articles=d.articles.slice(0,2);
@@ -78,6 +79,13 @@ test("comparison briefs match each approach to a primary source or dated backgro
   const older=structuredClone(issue);
   older.publication!.approaches!.shift();
   assert.throws(()=>buildLibrary([older],{}),/comparison evidence/);
+});
+test("illustrated briefs require a short explanation for every row and allow a text-only fallback",()=>{
+  const meta=structuredClone(brief.publication!);
+  delete meta.approaches![0].example;
+  assert.throws(()=>verifyPublication(meta),/comparison illustration/);
+  delete meta.illustration;
+  assert.doesNotThrow(()=>verifyPublication(meta));
 });
 test("catalogue preserves shared threads and never promotes an issue based on recency",()=>{
   const issues=[feature,brief].map(d=>compileCopy(d,d.date,new Date(d.cutoff!)));

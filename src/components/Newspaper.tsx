@@ -7,6 +7,7 @@ import type { Reading } from "@/lib/reading";
 import type { DailyDigest } from "@/types";
 import { PointerArt } from "./PointerArt";
 import { DatePicker, Shelf, Format, Atlas, issueLink } from "./Library";
+import { PriceExample } from "./PriceExample";
 import { BriefArt } from "./BriefArt";
 import { recommend, type Entry } from "@/lib/library";
 import { CoverArt } from "./CoverArt";
@@ -137,6 +138,7 @@ function Classic({ digest,entry }: { digest: DailyDigest;entry:Entry }) {
   const core = digest.coreInsight!;
   const brief=entry.format==="brief";
   const rows=brief ? entry.approaches : undefined;
+  const illustrated=rows && entry.illustration==="order-pricing";
   const comparisonSection=rows && digest.topics?.[0]?.sections.find(s=>s.kind==="analysis");
   const inTable=(url:string)=>rows?.some(row=>canonicalUrl(row.url)===canonicalUrl(url));
   const points=<div id={brief?"points":"insight"} className={brief?"signals"+(core.points.length===2?" pair":""):"classic"}>
@@ -173,26 +175,44 @@ function Classic({ digest,entry }: { digest: DailyDigest;entry:Entry }) {
       })}
     </div> : points}
     <section id="trend"><div className="eyebrow">{brief?"趋势观察":"趋势专题"}</div>
-      {digest.topics?.map(t => <article key={t.id}>
-        <h2>{t.title}</h2><p className="lead">{t.thesis}</p><p>{t.whyNow}</p>
-        {t.sections.map(s => <div key={s.heading}>
-          <h3>{s.heading}</h3><p>{s.body}</p>
-          {rows && s===comparisonSection && <div className="technology routes">
-            <table aria-label="技术实现与产品取舍">
-              <thead><tr><th>产品与协议</th><th>技术实现</th><th>产品取舍</th></tr></thead>
-              <tbody>{rows.map(row=><tr key={row.product}>
-                <th scope="row">{row.product}<a className="source" href={row.url}>技术原文 ↗</a></th>
-                <td>{row.mechanism}</td><td>{row.tradeoff}</td>
-              </tr>)}</tbody>
-            </table>
-          </div>}
-          {t===digest.topics?.[0] && entry.background?.filter(doc=>doc.heading===s.heading && !inTable(doc.url)).map(doc=>
-            <a className="source" key={doc.url} href={doc.url}>{doc.source} · 背景资料 {doc.date} ↗</a>)}
-          {t.sources.filter(r => s.sourceIds.includes(r.id) && !(s===comparisonSection && inTable(r.url))).map(r =>
-            <a key={r.id} className="source" href={r.url}>{r.source} ↗</a>)}
-        </div>)}
-        <p className="note"><strong>后续观察</strong>{t.watchNext.join(" / ")}</p>
-      </article>)}
+      {digest.topics?.map((t,i) => {
+        const content=<>
+          <p>{t.whyNow}</p>
+          {t.sections.map(s => <div key={s.heading}>
+            <h3>{s.heading}</h3><p>{s.body}</p>
+            {rows && s===comparisonSection && <div className="technology routes">
+              <table aria-label="技术实现与产品取舍">
+                <thead><tr><th>产品与协议</th><th>技术实现</th><th>产品取舍</th></tr></thead>
+                <tbody>{rows.map(row=><tr key={row.product}>
+                  <th scope="row">{row.product}<a className="source" href={row.url}>技术原文 ↗</a></th>
+                  <td>{row.mechanism}</td><td>{row.tradeoff}</td>
+                </tr>)}</tbody>
+              </table>
+            </div>}
+            {t===digest.topics?.[0] && entry.background?.filter(doc=>doc.heading===s.heading && !inTable(doc.url)).map(doc=>
+              <a className="source" key={doc.url} href={doc.url}>{doc.source} · 背景资料 {doc.date} ↗</a>)}
+            {t.sources.filter(r => s.sourceIds.includes(r.id) && !(s===comparisonSection && inTable(r.url))).map(r =>
+              <a key={r.id} className="source" href={r.url}>{r.source} ↗</a>)}
+          </div>)}
+          <p className="note"><strong>后续观察</strong>{t.watchNext.join(" / ")}</p>
+        </>;
+        return <article key={t.id}>
+          <h2>{t.title}</h2><p className="lead">{t.thesis}</p>
+          {illustrated && i===0 ? <>
+            <div className="worked-example">
+              <PriceExample/>
+              <ol>{rows.map(row=><li key={row.product}>
+                <h3>{row.example!.action}<span>{row.product}</span></h3>
+                <p>{row.example!.explanation}</p>
+              </li>)}</ol>
+            </div>
+            <details className="technical-notes">
+              <summary>技术实现、产品取舍与资料来源</summary>
+              {content}
+            </details>
+          </> : content}
+        </article>;
+      })}
     </section>
     {rows && points}
   </>;

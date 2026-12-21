@@ -248,7 +248,7 @@
   "topics": [
     {
       "title": "同样一个滑块，背后有三种分工",
-      "thesis": "一个滑块能由模型当场写出来，也能由应用提供。至于明天再打开时，昨天的设置还在不在，取决于谁保存了这次工作。",
+      "thesis": "拖动滑块，看看哪家更便宜。这个比价示例把三种设计放在了一起。",
       "whyNow": "12 月 18 日，OpenAI 公开了 Intelligent UI 的工程设计。对照 Google 的 A2UI 协议和 MiniMax 的小应用，可以把界面如何生成、动作如何执行、数据如何保留分开来看。",
       "layers": [
         "models",
@@ -448,7 +448,11 @@
         "goal": "用户想试几种假设。ChatGPT 可以在回答里放一个滑块，让用户边读边试，省去反复描述每次变化的麻烦。",
         "mechanism": "模型用 JSX 描述界面布局，用 JavaScript 写出拖动滑块时要执行的计算。服务器把代码编译好，客户端在隔离环境里运行，再用设备原生控件显示结果。",
         "tradeoff": "临时计算很灵活。模型写出的公式仍需核对，尤其是结果要用于正式决策时。",
-        "url": "https://openai.com/index/how-we-built-intelligent-ui/"
+        "url": "https://openai.com/index/how-we-built-intelligent-ui/",
+        "example": {
+          "action": "算总价",
+          "explanation": "模型写出计价公式。订货量一变，设备就能重算两家的总价。"
+        }
       },
       {
         "product": "Google · A2UI",
@@ -456,7 +460,11 @@
         "goal": "企业已经有日期选择器、表单和校验规则。A2UI 提供一套开放协议，让不同智能体都能按应用约定的方式组织界面。",
         "mechanism": "智能体发来一份结构化的界面说明（JSON），列出要用的组件和显示的值。客户端从预先批准的目录中选取组件，按约定处理操作。",
         "tradeoff": "产品团队能统一样式和允许的动作。遇到目录之外的新需求，需要扩展组件或函数。",
-        "url": "https://developers.googleblog.com/en/introducing-a2ui-an-open-project-for-agent-driven-interfaces/"
+        "url": "https://developers.googleblog.com/en/introducing-a2ui-an-open-project-for-agent-driven-interfaces/",
+        "example": {
+          "action": "画滑块",
+          "explanation": "智能体提出需要一个滑块，采购系统调用自己的组件，沿用已有的数量限制。"
+        }
       },
       {
         "product": "MiniMax Code · Mini App",
@@ -464,8 +472,13 @@
         "goal": "每周都要更新的看板需要保留上次的工作。Mini App 把页面、数据和智能体放进一个持续运行的小应用，用户可以随时回来接着做。",
         "mechanism": "前端显示页面，Node.js 后端取数和保存结果。后端通过 MCP 这个工具调用协议把功能提供给智能体，页面也能请求智能体协助。",
         "tradeoff": "适合反复使用的任务。团队还要管理数据更新、访问权限和版本回退。",
-        "url": "https://www.minimax.io/blog/minimax-code-mini-app-1792650729"
+        "url": "https://www.minimax.io/blog/minimax-code-mini-app-1792650729",
+        "example": {
+          "action": "记进度",
+          "explanation": "小应用可以保存订货量。下次打开时，先查最新报价，再给出推荐。"
+        }
       }
-    ]
+    ],
+    "illustration": "order-pricing"
   }
 }
