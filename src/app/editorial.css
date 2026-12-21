@@ -262,3 +262,12 @@ nav .past span:last-child { font:700 16px/1 system-ui; vertical-align:2px }
 @media(max-width:400px) {
   nav:has([href="#products"]) .past span:last-child { display:none }
 }
+
+.approaches { padding-bottom:24px }
+.approaches .medium { font-weight:650; color:var(--red) }
+.approaches .source { margin-top:auto; padding-top:10px }
+.technology.routes { margin:14px 0 0; padding:0; border:0 }
+.technology.routes table { margin-bottom:0 }
+@media (max-width:900px) {
+  .approaches article:last-child { padding-bottom:0 }
+}

@@ -1,3 +1,4 @@
+import { canonicalUrl } from "./source-url";
 import { safeURL } from "./reader-data";
 import type { DailyDigest, KnowledgeLayer } from "../types";
 import { KNOWLEDGE_LAYERS } from "./knowledge";
@@ -8,6 +9,7 @@ export type Publication = {
   title:string; summary:string; coverTitle?:string; subject?:string;
   connections:Connection[]; question:string;
   background?:{heading:string; source:string; url:string; date:string}[];
+  approaches?: { product:string; perspective:string; goal:string; mechanism:string; tradeoff:string; url:string }[];
   recommendation?:string;
 };
 export type Entry = Omit<Publication,"format"> & {date:string; originalTitle?:string; format:Publication["format"]|"archive"};
@@ -22,6 +24,15 @@ export function verifyPublication(meta:Publication) {
     if (!safeURL(doc.url) || !text(doc.source,2) || !text(doc.heading,2) ||
         !/^\d{4}-\d{2}-\d{2}$/.test(doc.date) || !Number.isFinite(Date.parse(doc.date)) ||
         new Date(doc.date).toISOString().slice(0,10)!==doc.date) throw Error("Invalid background reference");
+  }
+  if (meta.approaches) {
+    const rows=meta.approaches;
+    if (meta.format!=="brief" || !Array.isArray(rows) || rows.length<2 || rows.length>3 ||
+        new Set(rows.map(row=>row.product)).size!==rows.length ||
+        new Set(rows.map(row=>canonicalUrl(row.url))).size!==rows.length ||
+        rows.some(row=>!safeURL(row.url) || !text(row.product,2) || !text(row.perspective,4) ||
+          !text(row.goal,12) || !text(row.mechanism,15) || !text(row.tradeoff,10)))
+      throw Error("Invalid comparison rows");
   }
   const concepts=new Set<string>();
   for (const c of meta.connections) {
@@ -41,6 +52,13 @@ export function buildLibrary(editions:DailyDigest[], notes:Record<string,Partial
         if (doc.date >= (d.cutoff ?? d.date).slice(0,10) ||
             !d.topics?.[0]?.sections.some(section=>section.heading===doc.heading && section.kind==="analysis"))
           throw Error("Unmatched or late background reference");
+      }
+      if (d.publication.approaches) {
+        const primary=new Set(d.topics![0].sources.filter(s=>s.kind==="primary").map(s=>canonicalUrl(s.url)));
+        const evidence=new Set([...primary,...(d.publication.background ?? []).map(doc=>canonicalUrl(doc.url))]);
+        const links=d.publication.approaches.map(row=>canonicalUrl(row.url));
+        if (!links.some(link=>primary.has(link)) || links.some(link=>!evidence.has(link)))
+          throw Error("Missing comparison evidence");
       }
       return {...d.publication,date:d.date};
     }

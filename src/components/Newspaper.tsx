@@ -136,16 +136,11 @@ function Story({ issue }: { issue: Reading }) {
 function Classic({ digest,entry }: { digest: DailyDigest;entry:Entry }) {
   const core = digest.coreInsight!;
   const brief=entry.format==="brief";
-  return <>
-    {brief && <header id="insight" className="cover">
-      <div><div className="eyebrow"><Format entry={entry}/><span>·</span> {entry.subject ?? "本期洞见"}</div>
-        <h1>{entry.coverTitle ?? entry.title}</h1>
-        <p className="lead"><Highlight text={core.takeaway} phrases={core.highlights}/></p>
-        <div>{core.sources.slice(0,2).map(s=><a className="source" href={s.url} key={s.id}>{s.source} ↗</a>)}</div>
-      </div><BriefArt/>
-    </header>}
-    <div id={brief?"points":"insight"} className={brief?"signals"+(core.points.length===2?" pair":""):"classic"}>
-      {brief ? <div className="eyebrow">本期要点</div> : <>
+  const rows=brief ? entry.approaches : undefined;
+  const comparisonSection=rows && digest.topics?.[0]?.sections.find(s=>s.kind==="analysis");
+  const inTable=(url:string)=>rows?.some(row=>canonicalUrl(row.url)===canonicalUrl(url));
+  const points=<div id={brief?"points":"insight"} className={brief?"signals"+(core.points.length===2?" pair":""):"classic"}>
+      {brief ? <div className="eyebrow">{rows?"产品判断":"本期要点"}</div> : <>
         <div className="eyebrow">本期洞见</div>
         <h1><Highlight text={core.takeaway} phrases={core.highlights}/></h1>
       </>}
@@ -157,20 +152,49 @@ function Classic({ digest,entry }: { digest: DailyDigest;entry:Entry }) {
           <a className="source" key={s.id} href={s.url}>{s.source} ↗</a>)}</div>
       </article>)}
       <p className="note">{core.boundary}</p>
-    </div>
+    </div>;
+  return <>
+    {brief && <header id="insight" className="cover">
+      <div><div className="eyebrow"><Format entry={entry}/><span>·</span> {entry.subject ?? "本期洞见"}</div>
+        <h1>{entry.coverTitle ?? entry.title}</h1>
+        <p className="lead"><Highlight text={core.takeaway} phrases={core.highlights}/></p>
+        {!rows && <div>{core.sources.slice(0,2).map(s=><a className="source" href={s.url} key={s.id}>{s.source} ↗</a>)}</div>}
+      </div><BriefArt/>
+    </header>}
+    {rows ? <div className={"signals approaches"+(rows.length===2?" pair":"")}>
+      <div className="eyebrow">设计视角</div>
+      {rows.map(row=>{
+        const doc=entry.background?.find(b=>canonicalUrl(b.url)===canonicalUrl(row.url));
+        return <article key={row.product}>
+          <div className="medium">{row.product}</div>
+          <h3>{row.perspective}</h3><p>{row.goal}</p>
+          <a className="source" href={row.url}>{doc?"背景资料 · "+doc.date:"本期技术原文"} ↗</a>
+        </article>;
+      })}
+    </div> : points}
     <section id="trend"><div className="eyebrow">{brief?"趋势观察":"趋势专题"}</div>
       {digest.topics?.map(t => <article key={t.id}>
         <h2>{t.title}</h2><p className="lead">{t.thesis}</p><p>{t.whyNow}</p>
         {t.sections.map(s => <div key={s.heading}>
           <h3>{s.heading}</h3><p>{s.body}</p>
-          {t===digest.topics?.[0] && entry.background?.filter(doc=>doc.heading===s.heading).map(doc=>
+          {rows && s===comparisonSection && <div className="technology routes">
+            <table aria-label="技术实现与产品取舍">
+              <thead><tr><th>产品与协议</th><th>技术实现</th><th>产品取舍</th></tr></thead>
+              <tbody>{rows.map(row=><tr key={row.product}>
+                <th scope="row">{row.product}<a className="source" href={row.url}>技术原文 ↗</a></th>
+                <td>{row.mechanism}</td><td>{row.tradeoff}</td>
+              </tr>)}</tbody>
+            </table>
+          </div>}
+          {t===digest.topics?.[0] && entry.background?.filter(doc=>doc.heading===s.heading && !inTable(doc.url)).map(doc=>
             <a className="source" key={doc.url} href={doc.url}>{doc.source} · 背景资料 {doc.date} ↗</a>)}
-          {t.sources.filter(r => s.sourceIds.includes(r.id)).map(r =>
+          {t.sources.filter(r => s.sourceIds.includes(r.id) && !(s===comparisonSection && inTable(r.url))).map(r =>
             <a key={r.id} className="source" href={r.url}>{r.source} ↗</a>)}
         </div>)}
         <p className="note"><strong>后续观察</strong>{t.watchNext.join(" / ")}</p>
       </article>)}
     </section>
+    {rows && points}
   </>;
 }
 

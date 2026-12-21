@@ -47,6 +47,8 @@ test("a high score alone cannot designate a feature",()=>{
 });
 test("a brief can use two cited sources and three sections, with the same core checks",()=>{
   const d=structuredClone(brief);
+  delete d.publication!.approaches;
+  delete d.publication!.background;
   d.articles=d.articles.slice(0,2);
   d.agenda!.candidates.length=1;
   d.agenda!.candidates[0].refs=["ui","sheet"];
@@ -63,6 +65,19 @@ test("a brief can use two cited sources and three sections, with the same core c
   d.core.highlights=brief.core.highlights;
   section[2].body="";
   assert.throws(compile);
+});
+test("comparison briefs match each approach to a primary source or dated background",()=>{
+  const issue=compileCopy(brief,brief.date,new Date(brief.cutoff!));
+  const rows=issue.publication!.approaches!;
+  assert.equal(rows.length,3);
+  assert.deepEqual(buildLibrary([issue],{})[0].approaches,rows);
+  const tampered=structuredClone(issue);
+  tampered.publication!.approaches![1].url="https://example.com/not-cited";
+  assert.throws(()=>buildLibrary([tampered],{}),/comparison evidence/);
+  assert.throws(()=>verifyPublication({...issue.publication!,approaches:rows.slice(0,1)}),/comparison rows/);
+  const older=structuredClone(issue);
+  older.publication!.approaches!.shift();
+  assert.throws(()=>buildLibrary([older],{}),/comparison evidence/);
 });
 test("catalogue preserves shared threads and never promotes an issue based on recency",()=>{
   const issues=[feature,brief].map(d=>compileCopy(d,d.date,new Date(d.cutoff!)));
