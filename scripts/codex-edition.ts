@@ -1,3 +1,4 @@
+import {verifyIssue} from "./desk";
 import { buildLibrary, type Publication } from "../src/lib/library";
 import { checkLead, evidenceHistory, type Agenda } from "./editor";
 import { compileReading, type ReadingDraft } from "../src/lib/reading";
@@ -60,7 +61,16 @@ export function compileCopy(copy: Copy, date: string, now = new Date()): DailyDi
   const by = (category:DigestItem["category"])=>stories.filter(i=>i.category===category);
   const publication=copy.publication && {...copy.publication};
   if(publication && copy.agenda?.review){
-    publication.front=copy.agenda.review.events.map(e=>({label:e.label,name:e.name,ids:resolve([e.ref,...e.also??[]])}));
+    verifyIssue(copy);
+    const {desk,events}=copy.agenda.review;
+    publication.front=events.map(e=>({label:e.label,name:e.name,news:e.news,ids:resolve([e.ref,...e.also??[]])}));
+    publication.evidence=Object.fromEntries(Object.entries(desk!.proof).map(([key,p])=>{
+      const origin=copy.articles.find(a=>a.key===key)?.originUrl;
+      if(origin && !canonicalUrl(origin))throw Error("Invalid primary link");
+      return [resolve([key])[0],{...p,origin:origin && canonicalUrl(origin)}];
+    }));
+    publication.market="gap" in desk!.market ? undefined : {...desk!.market,ref:resolve([desk!.market.ref])[0]};
+    publication.connections=publication.connections.map(c=>({...c,ref:resolve([c.ref!])[0]}));
     const {chart,voice}=publication;
     if(!copy.reading && (!publication.comment?.trim() || publication.comment.length>145))
       throw Error("Keep one concise editorial judgment");

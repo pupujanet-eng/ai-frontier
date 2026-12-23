@@ -1,3 +1,4 @@
+import type {Desk,News} from "./desk";
 import type { FeedItem } from "./fetch-feeds";
 import { canonicalUrl, sourceId } from "./content-utils";
 
@@ -19,7 +20,8 @@ export function releaseQueue(items:FeedItem[], cutoff:string, previous:Set<strin
   }).sort((a,b)=>a.url.localeCompare(b.url));
 }
 export type Review = {
-  events:{name:string; label:string; ref:string; also?:string[]}[];
+  events:{name:string; label:string; ref:string; also?:string[]; news?:News}[];
+  desk?:Desk;
   skipped:Record<string,string>;
   checks:string[];
   shortfall?:string;
@@ -44,7 +46,7 @@ export function verifyReview(review:Review, articles:{key:string;url:string;orig
       used.add(url);
     }
   }
-  if (review.events.length>5 || (publish && (!review.events.length ||
+  if (review.events.length>6 || (publish && (!review.events.length ||
       (review.events.length<3 && (review.shortfall?.trim().length??0)<12))))
     throw Error("Explain a sparse front page or group related releases");
   for(const row of queue) if(!used.has(canonicalUrl(row.url)) && !(review.skipped[row.id]?.trim().length>=8))

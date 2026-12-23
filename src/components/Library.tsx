@@ -59,13 +59,14 @@ export function Atlas({entries,current}:ShelfProps) {
       const layer=KNOWLEDGE_LAYERS.find(l=>l.id===latest.step.layer);
       return <details className="thread" key={concept} open={i===0}>
         <summary><b>{concept}</b><span>{layer?.label}</span><small>{steps.length} 期</small></summary>
+        {latest.step.change && <p className="thread-change">{latest.step.change}</p>}
         <ol>{steps.map(({issue,step})=><li key={issue.date}>
           <time dateTime={issue.date}>{issue.date.slice(5).replace("-"," / ")}</time>
-          <div><a href={issue.date===current.date?"#trend":issueLink(issue)+"#trend"}>
+          <div><a href={(issue.date===current.date?"":issueLink(issue))+(step.ref?"#news-"+step.ref:"#trend")}>
             {issue.format==="feature" && <span className="star">★ </span>}{issue.title} {issue.date===current.date?" · 本期":""}
           </a><p>{step.lesson}</p></div>
         </li>)}</ol>
-        <p className="question"><strong>继续追问</strong>{latest.issue.question}</p>
+        {latest.step.question && <p className="question"><strong>继续追问</strong>{latest.step.question}</p>}
       </details>;
     })}
   </section>;

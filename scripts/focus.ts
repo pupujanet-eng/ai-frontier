@@ -1,3 +1,5 @@
+import {weekly} from "./desk";
+import type {Copy} from "./codex-edition";
 import { releaseQueue } from "./coverage";
 import type { FeedHealth } from "../src/types";
 import { promises as fs } from "node:fs";
@@ -8,11 +10,13 @@ import type { FeedItem } from "./fetch-feeds";
 
 export async function writeBrief(cache: {date:string; cutoff:string; items:FeedItem[]; health?:FeedHealth[]; desk?: {models:{leads:{url:string}[]}[]}}, angle?: Angle) {
   const {date, cutoff, items} = cache;
+  const history:Copy[]=[];
   const previous = new Set<string>();
   const openQuestions: Context["openQuestions"] = [];
   const files = (await fs.readdir("data/codex")).filter(f=>f.endsWith(".json") && f.slice(0,10)<date).sort().slice(-7).reverse();
   for (const file of files) {
     const past = JSON.parse(await fs.readFile("data/codex/"+file,"utf8"));
+    history.push(past);
     const overlay = await fs.readFile("data/reading/"+file,"utf8")
       .catch(error=>{ if(error.code!=="ENOENT") throw error; });
     const reading = overlay ? JSON.parse(overlay) : past.reading;
@@ -40,6 +44,20 @@ export async function writeBrief(cache: {date:string; cutoff:string; items:FeedI
       if(!prior || JSON.parse(prior).action!=="hold")
         console.warn("前一刊期缺少成稿或保留上期记录，请核对运行状态",yesterday);
     }
+    const report=weekly(date,cutoff,history,items,previous);
+    await fs.writeFile(".digest-cache/weekly-"+date+".json",JSON.stringify(report,null,2));
+    const assignment=["# "+date+" · 值班清单","", "截稿 "+cutoff,
+      "先读 docs/daily-desk.md。按 releases、weekly、scan 的顺序阅读，标题只用于发现线索。",
+      "最近七个日历日，完整标注 "+report.taggedIssues+" / "+report.priorIssues+" 期。旧刊只统计人工核对的头条。",
+      ...report.rows.map(r=>"- "+r.beat+"　新刊事件 "+r.count+"　旧刊头条 "+r.legacyLeads+"　待查标题 "+r.leads.length),
+      "","优先核对商业、使用和实体证据，缺口写入 desk.searches。没有充分证据时可保留上期。",
+      "上期未解问题",...history.slice(0,2).flatMap(p=>{
+        const questions=p.publication?.connections.flatMap(c=>c.question?[c.concept+" · "+c.question]:[]);
+        return questions?.length ? questions : [p.publication?.question??p.topics[0].watchNext[0]];
+      }),
+      "","用 data/codex/2026-12-23.json 对照字段。编辑前后分别运行 npm run editor -- "+date];
+    await fs.writeFile(".digest-cache/assignment-"+date+".md",assignment.join("\n")+"\n");
+    console.log("先读 docs/daily-desk.md 与 weekly-"+date+".json。近七天已标注刊期",report.taggedIssues+"/"+report.priorIssues,"优先补查",report.rows.filter(r=>!r.count&&!r.legacyLeads).map(r=>r.beat).join("、"));
     const queue=releaseQueue(items,cutoff,previous);
     const gaps=(cache.health??[]).filter(h=>h.status==="error" || !h.items ||
       (items.some(i=>i.source===h.source && i.kind==="primary") &&

@@ -1,9 +1,10 @@
+import type {News,Proof} from "../../scripts/desk";
 import { canonicalUrl } from "./source-url";
 import { safeURL } from "./reader-data";
 import type { DailyDigest, KnowledgeLayer } from "../types";
 import { KNOWLEDGE_LAYERS } from "./knowledge";
 
-export type Connection = { concept:string; layer:KnowledgeLayer; lesson:string };
+export type Connection = { concept:string; layer:KnowledgeLayer; lesson:string; change?:string; question?:string; ref?:string };
 export type Publication = {
   format:"brief"|"feature";
   title:string; summary:string; coverTitle?:string; subject?:string;
@@ -11,7 +12,9 @@ export type Publication = {
   background?:{heading:string; source:string; url:string; date:string}[];
   approaches?: { product:string; perspective:string; goal:string; mechanism:string; tradeoff:string; url:string; example?:{action:string; explanation:string} }[];
   illustration?:"order-pricing";
-  front?:{label:string;name:string;ids:string[]}[];
+  front?:{label:string;name:string;ids:string[];news?:News}[];
+  evidence?:Record<string,Proof & {origin?:string}>;
+  market?:{ref:string;fact:string;limit:string};
   comment?:string;
   chart?:{credit:string;title:string;unit:string;condition:string;source:string;rows:{label:string;value:number}[]};
   voice?:{name:string;role:string;summary:string;source:string};
@@ -87,7 +90,7 @@ export function recommend(entries:Entry[], current:Entry) {
 
 export function threads(entries:Entry[], current:Entry) {
   const groups=new Map<string,{issue:Entry;step:Connection}[]>();
-  for (const issue of entries) for (const step of issue.connections) {
+  for (const issue of entries.filter(e=>e.date<=current.date)) for (const step of issue.connections) {
     const chain=groups.get(step.concept) ?? [];
     chain.push({issue,step});
     groups.set(step.concept,chain);

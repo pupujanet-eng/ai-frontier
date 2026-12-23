@@ -34,12 +34,15 @@ test("a lead needs a named release and a material technical change",()=>{
   d.agenda!.candidates[0].judgments.advance![0]=1;
   assert.equal(decide(d.agenda!,d.articles,Date.parse(cutoff)).lead?.id,"kimi");
 });
-test("the issue opens five distinct stories, a source-bound chart and a first-hand voice",()=>{
+test("the issue opens six distinct stories, a source-bound chart and a first-hand voice",()=>{
   const d=sample();
   d.articles.reverse();
   d.core.points[0].watch="";
+  assert.equal(compile(d).publication?.chart,undefined);
+  d.publication!.chart={credit:"InferenceX",title:"单位成本产出",condition:"同款 GPU",unit:"相对公开基线",source:"bench",
+    rows:[{label:"公开基线",value:1},{label:"优化",value:1.99}]};
   const issue=compile(d);
-  assert.equal(issue.publication!.front?.length,5);
+  assert.equal(issue.publication!.front?.length,6);
   assert.equal(issue.publication!.front![0].ids.length,3);
   assert.ok(issue.thoughtLeaders.some(i=>i.id===issue.publication!.voice?.source));
   d.publication!.chart!.rows[1].value=1.9;

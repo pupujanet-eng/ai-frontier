@@ -1,4 +1,5 @@
-import {FrontPage,Headlines} from "./FrontPage";
+import {MarketNote,NewsDesk} from "./NewsDesk";
+import {FrontPage} from "./FrontPage";
 import { readFile } from "node:fs/promises";
 import { displayDigest, editionItems } from "@/lib/edition-display";
 import { emphasisParts } from "@/lib/core-insight";
@@ -41,6 +42,7 @@ function Story({ issue,digest }: { issue: Reading;digest:DailyDigest }) {
       {label ?? item.source} ↗</a>;
   }
   return <>
+    {digest.publication?.front && <NewsDesk digest={digest}/>}
     <header className="cover" id="insight">
       <div>
         <div className="eyebrow">★ 精品专题 <span>·</span> {cover.subject}</div>
@@ -51,7 +53,7 @@ function Story({ issue,digest }: { issue: Reading;digest:DailyDigest }) {
       {cover.art === "arm" && <CoverArt/>}
       {cover.art === "pointer" && <PointerArt/>}
     </header>
-    <Headlines digest={digest}/>
+    <MarketNote digest={digest}/>
     <Section id="trend" number="01" name="趋势专题" title={feature.title}>
       <div className={chart || feature.comparison ? "evidence" : ""}>
         <div>
@@ -251,11 +253,12 @@ export async function Newspaper({date,original=false}: {date?: string;original?:
       <DatePicker {...props}/>
     </div>
     <nav aria-label="刊内目录">
-      <a href="#insight">{front?"头条":<><span>本期</span>洞见</>}</a>
-      {front && front.length>1 && <a href="#headlines">进展</a>}
+      {front && <a href="#headlines">速览</a>}
+      <a href="#insight"><span>本期</span>洞见</a>
+      {front && digest.publication?.market && <a href="#market-note">市场</a>}
       <a href="#trend">{front?"深读":<><span>趋势</span>{current.format==="brief"?"观察":"专题"}</>}</a>
-      {front && !story && digest.publication?.voice && <a href="#voices">人物</a>}
-      {story && <><a href="#products"><span>国内</span>产品</a><a href="#market">市场<span>现场</span></a><a href="#voices">人物<span>观点</span></a></>}
+      {front && (story || digest.publication?.voice) && <a href="#voices">人物</a>}
+      {story && !front && <><a href="#products"><span>国内</span>产品</a><a href="#market">市场<span>现场</span></a><a href="#voices">人物<span>观点</span></a></>}
       {!original && <a href="#atlas"><span>知识</span>图谱</a>}
       <button className="past" popoverTarget="issues" aria-label="值得一读，查看推荐和全部往期">
         <span aria-hidden="true">★</span> 值得一读 <span aria-hidden="true">⌄</span>

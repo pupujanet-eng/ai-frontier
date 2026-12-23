@@ -1,3 +1,4 @@
+import {verifyDesk,verifyIssue} from "./desk";
 import { verifyReview, type Review } from "./coverage";
 import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { evidenceEnd, eveningIssue } from "../src/lib/issue-time";
@@ -138,6 +139,7 @@ export function checkLead(copy:Copy, reading:ReadingDraft|undefined, used=new Se
   if(copy.date>="2026-12-23" || copy.agenda.review) {
     const review=copy.agenda.review!;
     verifyReview(review,copy.articles,[],true);
+    verifyIssue(copy);
     const top=review.events[0];
     if(top.ref!==lead.anchor?.ref || !copy.core.takeaway.includes(top.name) ||
        !(reading?.cover.title ?? copy.publication.coverTitle ?? copy.publication.title).includes(top.name))
@@ -204,15 +206,19 @@ async function main() {
   const weights=copy.agenda.review ? newAxes : axes;
   if(date>="2026-12-23"){
     const snapshot=JSON.parse(await readFile(".digest-cache/releases-"+date+".json","utf8"));
+    const week=JSON.parse(await readFile(".digest-cache/weekly-"+date+".json","utf8"));
+    if(week.date!==date || week.cutoff!==copy.cutoff || week.rows?.length!==6)throw Error("Rebuild weekly coverage");
     if(snapshot.cutoff!==copy.cutoff || snapshot.date!==date || !snapshot.inputs)throw Error("Run sources for this cutoff");
     verifyReview(copy.agenda.review!,copy.articles,snapshot.queue,action!=="hold");
+    verifyDesk(copy.agenda.review!,copy.articles,action!=="hold");
     if(action!=="hold" && !copy.agenda.review!.events.some(e=>e.ref===result.lead?.anchor?.ref))
       throw Error("Include the selected event in the front page plan");
     if(snapshot.gaps.length && !copy.agenda.review!.checks.some(c=>c.length>=12))
       throw Error("Document the missing feed checks");
     if(copy.publication)checkLead(copy,copy.reading,used);
   }
-  const plan={date,action,reason,lead:result.lead?.id,previous:earlier.at(-1)?.slice(0,10)};
+  const audit=copy.agenda.review?.desk;
+  const plan={date,action,reason,coverage:audit?.searches,lead:result.lead?.id,previous:earlier.at(-1)?.slice(0,10)};
   const choice = ranked.find(p=>p.id===copy.agenda!.selected);
   if (action!=="hold" && copy.agenda.selected && (!choice || choice.limits.length || choice.score<ranked[0].score))
     throw Error("Selected headline failed editorial review");
@@ -224,6 +230,12 @@ async function main() {
     lines.push("| "+[p.title,...weights.map(([key])=>p.judgments[key]![0]),p.score,status].join(" | ")+" |");
   }
   lines.push("",copy.agenda.rationale ?? "");
+  if(audit){
+    lines.push("","## 领域查漏与市场证据","",...audit.searches,
+      ...(audit.market && "gap" in audit.market ? ["市场留白　"+audit.market.gap] : []));
+    for(const [key,p] of Object.entries(audit.proof??{}))
+      lines.push("- "+key+" · "+p.role+" · "+p.group+"　"+p.note);
+  }
   for (const p of ranked) {
     lines.push("","## "+p.title,"");
     lines.push("- **信源核验**　核对关键结论的原始出处和独立依据。厂商自测注明测试条件，采访观点归于发言人。");

@@ -20,8 +20,8 @@
         "GPT-Ada",
         "Voyager"
       ],
-      "titleZh": "OpenAI 通过 Voyager 向合作伙伴提供 GPT-Ada",
-      "summaryZh": "OpenAI 将 GPT-Ada 首先交给少数企业和研究机构。它能调用真实 GPU 做实验，改写运算代码，也能从规格说明出发设计处理器。",
+      "titleZh": "GPT-Ada 改写 GPU 代码，特定测试中单位成本产出接近翻倍",
+      "summaryZh": "OpenAI 通过 Voyager 向少数企业和研究机构开放 GPT-Ada。在同款 AMD 芯片上运行 Kimi K3.1 Pro，保持每人生成速度不变，同样成本能生成的文字量达到公开基线的 1.99 倍。",
       "whyItMatters": "把能测试、能反馈的工程环境交给智能体，模型可以连续试验多种实现。",
       "limitations": "Voyager 限定合作伙伴。处理器演示在仿真环境中完成。"
     },
@@ -87,8 +87,8 @@
         "Claude",
         "3D"
       ],
-      "titleZh": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6",
-      "summaryZh": "两款模型延续各自 5.5 版的单价。Anthropic 将空间理解能力用在 3D Builds 里，用户可以用文字生成三维模型，再逐轮修改。",
+      "titleZh": "Claude 5.6 支持反复修改 3D 模型，标准单价不变",
+      "summaryZh": "Claude 的 3D Builds 可以按文字要求生成、修改和导出三维模型。免费用户默认可用 Sonnet 5.6。每百万个输入和输出 token 的标准价格，Sonnet 分别为 2 和 10 美元，Opus 为 4 和 20 美元。",
       "whyItMatters": "三维编辑任务提供了比单张图片更具体的空间推理检验。",
       "limitations": "能力提升来自厂商披露，未与其他工具做同任务对照。"
     },
@@ -109,8 +109,8 @@
         "Kimi",
         "Flash"
       ],
-      "titleZh": "月之暗面推出首款 Kimi K3.2 Flash",
-      "summaryZh": "保留 100 万 token 上下文，可直接读图和视频。Kimi 网页、App、Work 和 Code 先行开放。发布时，团队把 API 与开放权重列入未来几周的计划。",
+      "titleZh": "Kimi K3.2 Flash 开放图文和视频输入，API 尚待上线",
+      "summaryZh": "发布时可在 Kimi 网页、App、Work 和 Code 试用，上下文窗口为 100 万 token。月之暗面计划随后几周开放 API 和模型权重。团队建议高难度任务继续使用 K3.1 Pro。",
       "whyItMatters": "开发者需要分清应用试用和接口接入的时间。",
       "limitations": "团队表示高难度任务上 K3.1 Pro 仍有优势。"
     },
@@ -153,8 +153,8 @@
         "逆矩阵",
         "世界模型"
       ],
-      "titleZh": "逆矩阵公布 PhysisSilicon 功率器件仿真结果",
-      "summaryZh": "逆矩阵用世界模型预估哪些器件结构值得仿真。团队报告，在满足 30 伏耐压时，首轮约 20 小时把衡量导电损耗的比导通电阻从 9.30 降至 4.50 mΩ·mm²。样片表现待验证。",
+      "titleZh": "逆矩阵用 PhysisSilicon 筛选功率器件设计，首轮仿真约 20 小时",
+      "summaryZh": "团队用世界模型预测哪些结构值得仔细模拟。在满足 30 伏耐压的前提下，首轮把衡量导电损耗的比导通电阻从 9.30 降至 4.50 mΩ·mm²。样片还需实测。",
       "whyItMatters": "模型帮助工程师决定先仿真哪组设计参数。",
       "limitations": "仿真结果不能换算为量产进度。"
     },
@@ -175,8 +175,8 @@
         "LiquidAI",
         "端侧"
       ],
-      "titleZh": "Liquid AI 用 DFlash2 加快手机端文字生成",
-      "summaryZh": "小模型先起草多条候选，主模型一起核对。厂商在三星 Galaxy S26 Ultra 上用 4 位 LFM3-1.7B 单请求测试，生成速度从每秒 40 个 token 提至 178 个。",
+      "titleZh": "DFlash2 加速手机端文字生成，单机测试从 40 增至 178 token/秒",
+      "summaryZh": "Liquid AI 在 Galaxy S26 Ultra 上测试 4 位 LFM3-1.7B。小模型同时起草几个候选，主模型并行核对。每个 token 是一小段文字。这里测单次请求的生成速度，未计入读取长文的时间。",
       "whyItMatters": "端侧芯片能并行验证时，小模型的额外计算可能换来更低的等待成本。",
       "limitations": "这组数据测生成阶段，全程耗时还包括读取输入。"
     },
@@ -201,6 +201,28 @@
       "summaryZh": "在地平线技术生态大会上，苏治中把机器人的工作分成长期规划、连续动作和高频控制。",
       "whyItMatters": "端侧算力需求取决于每一步能等多久。",
       "limitations": "演讲中的案例与数字来自团队自身。"
+    },
+    {
+      "key": "hebbia",
+      "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
+      "url": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
+      "publishedAt": "2026-12-21",
+      "source": "OpenAI · Hebbia",
+      "category": "industry",
+      "kind": "primary",
+      "importance": 7,
+      "layers": [
+        "agents",
+        "business"
+      ],
+      "tags": [
+        "Hebbia",
+        "GPT-6.3 Astra"
+      ],
+      "titleZh": "Hebbia 用 GPT-6.3 核对财务条款，部分分析从约九步减到五步",
+      "summaryZh": "并购团队要核对借款人离合同约定的负债上限还有多远。Hebbia 先找出合同修订条款和财报数字，GPT-6.3 Astra 再按最新定义计算，附上原文供人核对。",
+      "whyItMatters": "跨文件核对时，先确认最新条款才能选对计算口径。",
+      "limitations": "客户自测未披露每一步的耗时。"
     }
   ],
   "agenda": {
@@ -213,13 +235,21 @@
           "also": [
             "bench",
             "physics"
-          ]
+          ],
+          "news": {
+            "beat": "算力",
+            "status": "限合作方"
+          }
         },
         {
           "name": "Claude",
           "label": "模型更新",
           "ref": "claude",
-          "also": []
+          "also": [],
+          "news": {
+            "beat": "模型研究",
+            "status": "模型已开放"
+          }
         },
         {
           "name": "Kimi K3.2 Flash",
@@ -227,25 +257,45 @@
           "ref": "kimi",
           "also": [
             "trial"
-          ]
+          ],
+          "news": {
+            "beat": "产品使用",
+            "status": "应用先行"
+          }
+        },
+        {
+          "name": "Hebbia",
+          "label": "企业应用",
+          "ref": "hebbia",
+          "news": {
+            "beat": "商业竞争",
+            "status": "客户自测"
+          }
         },
         {
           "name": "PhysisSilicon",
           "label": "芯片设计",
           "ref": "physis",
-          "also": []
+          "also": [],
+          "news": {
+            "beat": "实体产业",
+            "status": "仿真阶段"
+          }
         },
         {
           "name": "DFlash2",
           "label": "端侧推理",
           "ref": "edge",
-          "also": []
+          "also": [],
+          "news": {
+            "beat": "算力",
+            "status": "单机实测"
+          }
         }
       ],
       "skipped": {
         "f4ae65540302e79d": "年度使用技巧回顾，无新技术发布",
         "45befbe68c0dbf79": "已合并为 Claude 原文",
-        "8d12fe1fc95325c9": "单一客户案例，缺少可比工作负载",
         "7bcfd617ed679f32": "独立安全产品范围待进一步评估，留作跟踪",
         "7686e777aa8296aa": "同属 Voyager 早期演示，集中读推理实测",
         "5ddd5270ceb6f815": "个人年度经历，缺少模型增量",
@@ -270,10 +320,74 @@
         "检查 OpenAI、Anthropic、Kimi 官方发布，月之暗面模型仓库检查失败，改读技术博客。",
         "补查 SemiAnalysis 基准原文、Google DeepMind 新闻、DeepSeek 日志及智谱模型卡。仓库更新日期不能证明今天发布。",
         "八个订阅源失败，未能完整复原当时的论文、媒体与访谈列表。"
-      ]
+      ],
+      "desk": {
+        "proof": {
+          "ada": {
+            "role": "官方发布",
+            "group": "agentx",
+            "note": "OpenAI 说明合作方范围、智能体如何改代码，以及怎样在真实设备上做实验。"
+          },
+          "bench": {
+            "role": "第三方验证",
+            "group": "agentx",
+            "note": "SemiAnalysis 验证同一组实验。这里采用同款芯片的预览结果，尚缺独立复现。"
+          },
+          "physics": {
+            "role": "论文预印本",
+            "group": "physics",
+            "note": "OpenAI 另介绍了两项物理研究，均处于预印本阶段，与 GPU 测试分开看。"
+          },
+          "kimi": {
+            "role": "官方发布",
+            "group": "kimi",
+            "note": "开放范围以发布当日的产品公告为准。"
+          },
+          "trial": {
+            "role": "媒体实测",
+            "group": "trial",
+            "note": "爱范儿试用了 Kimi Code 的三维创作任务，只能代表所选案例。"
+          },
+          "claude": {
+            "role": "官方发布",
+            "group": "claude",
+            "note": "定价来自标准 API 报价。模型开放范围与具体功能的账号权限需分别确认。"
+          },
+          "hebbia": {
+            "role": "客户案例",
+            "group": "hebbia",
+            "note": "Hebbia 比较自家流程中的部分任务，结果由其供应商 OpenAI 发布。"
+          },
+          "physis": {
+            "role": "媒体报道",
+            "group": "physis",
+            "note": "雷峰网转述逆矩阵仿真数据。技术报告给出器件参数与首轮结果。"
+          },
+          "edge": {
+            "role": "厂商自测",
+            "group": "lfm3",
+            "note": "单一设备、单请求、特定量化版本，其他手机的速度需另测。"
+          },
+          "su": {
+            "role": "演讲实录",
+            "group": "su",
+            "note": "雷峰网刊载的地平线技术生态大会发言，以下为观点转述。"
+          }
+        },
+        "searches": [
+          "复核 OpenAI 客户原文。Hebbia 记录了操作步骤，未给出人工复核时间和付费规模。",
+          "复查月之暗面、Anthropic 的接入方式与价格，并区分供应商和媒体使用案例。",
+          "对照逆矩阵技术报告与元戎示范运营报道，缺少运营范围与收入数据，保留前者。"
+        ],
+        "market": {
+          "ref": "hebbia",
+          "fact": "一位资产管理人想知道，借款人离合同约定的负债上限还有多远。Hebbia 先找出修改过的条款，再用最新财报重算。该公司称，在部分财务分析中，换用 GPT-6.3 Astra 后，流程从约九步减到五步。",
+          "limit": "步骤减少能让团队少做几轮查询。要判断采购这套工具是否划算，还缺两项数据，人工复核耗时和每份合格报告的总成本。"
+        }
+      }
     },
     "selected": "ada",
-    "rationale": "GPT-Ada 同时公布了模型接入方式和外部可查的推理结果。优先用同一硬件上的公开对照解释软件价值。其他模型更新、器件仿真与端侧推理保留独立位置。",
+    "rationale": "GPT-Ada 既有接入范围，又有同款硬件下的成本对照。选作头条，和逆矩阵对照真实设备与仿真的证据差距。Hebbia 提供用户侧流程证据，独立刊出，保留取样限制。",
     "candidates": [
       {
         "id": "ada",
@@ -387,99 +501,92 @@
   },
   "publication": {
     "format": "brief",
-    "title": "GPT-Ada 改写 GPU 代码，同款芯片的推理成本效率接近翻倍",
-    "coverTitle": "GPT-Ada 改写 GPU 代码，\n推理成本效率接近翻倍",
-    "subject": "OpenAI Voyager · 推理效率",
-    "summary": "在同一款 AMD 芯片上，GPT-Ada 改写推理代码，特定负载下每单位成本的吞吐量接近翻倍。",
-    "question": "公开推理框架跟进之后，这次软件优化还能保留多少优势？",
+    "title": "GPT-Ada 改写 GPU 代码，AI 开始参与算力优化",
+    "coverTitle": "GPT-Ada 改写代码，AI 也开始挑选实验方案",
+    "subject": "AI 与工程实验",
+    "summary": "GPT-Ada 在真实 GPU 上测试软件，逆矩阵用模型挑选值得仿真的器件结构。两组实验都在缩短设计和验证之间的距离。",
+    "question": "同样的优化换一种模型和请求长度，单位成本还能降低多少？",
     "connections": [
-      {
-        "concept": "推理成本",
-        "layer": "infrastructure",
-        "lesson": "固定芯片和单用户速度，再比较同样预算能服务多少请求。"
-      },
       {
         "concept": "Agent Harness",
         "layer": "agents",
-        "lesson": "智能体接入真实 GPU，调度试验、测量速度、保留有效修改。"
+        "lesson": "工程师把 GPU 和质量要求交给智能体，让它改代码、分配多张卡的工作，再实测下一版。",
+        "change": "从让智能体看清电脑屏幕、执行操作，到让它自己跑实验，执行框架多了一项职责，得能把每次改动和实测结果对应起来。",
+        "question": "同一套执行框架换到另一种 GPU 上，哪些实验步骤可以复用？",
+        "ref": "ada"
+      },
+      {
+        "concept": "推理成本",
+        "layer": "infrastructure",
+        "lesson": "对服务商，固定单人速度后看总产出。对手机用户，要把读取输入和生成文字的时间分开。",
+        "change": "同样说推理更快，云端多服务了多少人和手机少等了几秒，需要两套指标。",
+        "question": "换成长文输入后，手机上的生成加速能让整次等待缩短多少？",
+        "ref": "edge"
       },
       {
         "concept": "人机协作",
         "layer": "governance",
-        "lesson": "工程师规定质量底线，智能体搜索方案，外部基准复核特定负载。"
+        "lesson": "模型可以跨文件计算，审核人仍需要定位最新修订的条款并复核引用。",
+        "change": "上期关心人能否察觉智能体替自己做了决定。这次把问题落到合同上，审核人能否追到计算所依据的那一版条款？",
+        "question": "出现多次修订时，系统能否标出已经失效的定义？",
+        "ref": "hebbia"
       },
       {
         "concept": "世界模型",
-        "layer": "business",
-        "lesson": "逆矩阵把模型预测用于分配仿真预算，制造环节仍需样片验证。"
+        "layer": "models",
+        "lesson": "预测器给候选结构排序，仿真检查电阻和耐压，实际制造还要对照样片。",
+        "change": "世界模型也能用来预估器件性能，把昂贵的仿真时间留给更可能有效的设计。",
+        "question": "第一批样片在真实温度下能保留多少仿真收益？",
+        "ref": "physis"
       }
     ],
-    "chart": {
-      "title": "同一款 GPU，软件能改变多少？",
-      "unit": "单位总成本的吞吐量 · 公开基线为 1",
-      "condition": "Kimi K3.1 Pro · MI355X · 150 token/秒/人",
-      "source": "bench",
-      "rows": [
-        {
-          "label": "公开最佳实现",
-          "value": 1
-        },
-        {
-          "label": "GPT-Ada 优化",
-          "value": 1.99
-        }
-      ],
-      "credit": "SemiAnalysis · InferenceX 预览 · 2026.12.21"
-    },
     "voice": {
       "name": "苏治中",
       "role": "地平线研究院副院长",
       "source": "su",
-      "summary": "在地平线技术生态大会上，他用机器人先拉毛巾、再够玩偶的例子，解释规划与执行的分工。决定先拉什么、生成抓取动作、实时控制电机，这三件事需要的响应速度各不相同。"
+      "summary": "在地平线技术生态大会上，苏治中举了个例子。机器人要拿到够不着的玩偶，可以先拉动玩偶下面的毛巾。这涉及三种时间尺度。规划器能花些时间选办法，手臂要连续调整轨迹，电机控制则要更快。评估机器人用的 AI，得先问它负责哪一步。"
     },
-    "comment": "推理服务商多了一个选择。扩容前，先用自己的请求测一轮优化过的软件。能否省下一批 GPU，取决于最忙时段的延迟和吞吐量能否同时达标。"
+    "comment": "当 AI 能快速提出多种改法，挑出真正有效的方案就成了瓶颈。能让模型反复使用真实设备、拿到可靠测量结果的团队，更有机会把实验优势变成成本优势。"
   },
   "core": {
-    "takeaway": "OpenAI 通过 Voyager 向少数合作伙伴提供 GPT-Ada。它改写了运行 Kimi K3.1 Pro 的代码。在同一款 AMD 芯片、相同单用户生成速度下，外部预览测试显示，单位成本的吞吐量达到原来的 1.99 倍。",
+    "takeaway": "OpenAI 让 GPT-Ada 在真实 GPU 上试跑不同版本的代码。逆矩阵让模型预测哪些器件结构值得仿真。两支团队都把一部分实验交给 AI，先试什么、哪些方案值得继续，都能根据测试结果调整。",
     "highlights": [
-      "少数合作伙伴",
-      "同一款 AMD 芯片",
-      "1.99 倍"
+      "真实 GPU",
+      "值得仿真",
+      "根据测试结果调整"
     ],
     "points": [
       {
-        "title": "把实验交给能操作 GPU 的智能体",
-        "fact": "OpenAI 让多个智能体并行改写计算代码，再把候选版本放到真实 GPU 上跑。",
-        "meaning": "工程师给定质量要求，模型可以自己试验怎样安排运算。",
-        "watch": "换一个负载，软件收益还剩多少？",
+        "title": "软件可以直接跑一遍",
+        "fact": "工程师要求保持模型质量。GPT-Ada 调度多个智能体，并行修改计算内核，也就是 GPU 反复执行的小程序。",
+        "meaning": "把不同版本放到同一套设备上跑，才知道哪种改法更划算。",
         "highlights": [
-          "放到真实 GPU 上跑"
+          "并行修改计算内核"
         ],
         "sourceIds": [
-          "ada"
+          "ada",
+          "bench"
         ]
       },
       {
-        "title": "平台能接待更多人，单个用户未必更快",
-        "fact": "SemiAnalysis 固定每位用户每秒生成 150 个 token，再比较每单位成本能交付的总量。",
-        "meaning": "个人看到答案的速度相同，服务商却可能用相同预算接待更多人。",
-        "watch": "高峰期能同时服务多少人？",
+        "title": "芯片先在计算机里模拟",
+        "fact": "逆矩阵用模型预估不同器件结构的表现，再挑出最值得精细仿真的方案。",
+        "meaning": "团队能较早排除不合适的结构，省下逐个模拟的时间。",
         "highlights": [
-          "每秒生成 150 个 token",
-          "接待更多人"
+          "预估不同器件结构的表现"
         ],
         "sourceIds": [
-          "bench"
+          "physis"
         ]
       }
     ],
-    "boundary": "上述数字来自 InferenceX 的预览测试，只适用于给定的模型、硬件和负载。"
+    "boundary": "真实 GPU 验证了软件在特定负载下的表现。器件仿真还要过制造和样片测试两关。"
   },
   "topics": [
     {
-      "title": "GPT-Ada 的三组结果，各自说明了什么？",
-      "thesis": "同款芯片跑 Kimi，单位成本的吞吐量接近翻倍。OpenAI 自报，Codex 中另一款模型在相近延迟下的吞吐量提高了 30% 以上。新设计的处理器则在仿真中启动了 Linux。",
-      "whyNow": "这三项成果同时公布。理解它们的区别，最简单的办法是看每次实验把什么条件固定了下来。",
+      "title": "GPT-Ada 的 1.99 倍，到底是谁受益？",
+      "thesis": "如果每个人看到文字出现的速度相同，平台能用同样的预算服务更多人。用户能否少付钱，还得看服务商定价。",
+      "whyNow": "同一批发布里有三种证据，分别衡量成本、运行效率和硬件功能。",
       "layers": [
         "models",
         "infrastructure",
@@ -490,8 +597,8 @@
       "sections": [
         {
           "kind": "fact",
-          "heading": "先把每位用户看到的生成速度固定下来",
-          "body": "SemiAnalysis 的 InferenceX 预览测试固定 Kimi K3.1 Pro、AMD MI355X 和每人每秒 150 个 token 的生成速度。把同款芯片当时最佳公开实现记为 1，GPT-Ada 优化版每单位总拥有成本的吞吐量为 1.99。",
+          "heading": "同一款显卡，比较单位成本的产出",
+          "body": "锁定 AMD MI355X、Kimi K3.1 Pro 和每人每秒 150 个 token（模型生成的文字片段）。以这款卡当时最佳公开方案为 1，优化后的单位总成本产出为 1.99。SemiAnalysis 验证了这组预览数据。",
           "sourceIds": [
             "ada",
             "bench"
@@ -499,15 +606,7 @@
         },
         {
           "kind": "analysis",
-          "heading": "智能体怎样找到更快的实现",
-          "body": "GPU 反复执行许多小程序，工程师称它们为计算内核。智能体一边改这些程序，一边调整多张 GPU 之间的工作分配。不同方案并行实测，减少了工程师逐个改写、等待、比较的工作。",
-          "sourceIds": [
-            "ada"
-          ]
-        },
-        {
-          "kind": "analysis",
-          "heading": "Codex 服务里测的是另一件事",
+          "heading": "换到 Codex，比较相近延迟下的总产出",
           "body": "OpenAI 自报，在相近响应延迟下，一组使用 GPT-Ada 的智能体优化的软件让 Codex 中 GPT-6.3 Astra 的吞吐量提高了 30% 以上。这里换了模型，测的是整体吞吐量，分母里没有成本，不能和 1.99 倍直接比较。",
           "sourceIds": [
             "ada"
@@ -515,7 +614,7 @@
         },
         {
           "kind": "uncertainty",
-          "heading": "芯片能启动 Linux，离量产还有多远",
+          "heading": "仿真里启动 Linux，验证处理器能否工作",
           "body": "GPT-Ada 还根据规格设计了一个 RISC-V 处理器核心，让它在仿真器里启动 Linux。仿真可以检查指令能否正确执行。芯片制成后能跑多快、用多少电、成品率多高，还需要真实样片。",
           "sourceIds": [
             "ada"
@@ -523,7 +622,7 @@
         }
       ],
       "watchNext": [
-        "如果公开推理框架也采用了相似的优化，模型团队能保持多久的成本优势？"
+        "同样的优化换一种模型和请求长度，单位成本还能降低多少？"
       ]
     }
   ]
