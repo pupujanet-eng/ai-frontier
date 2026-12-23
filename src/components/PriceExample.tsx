@@ -1,47 +1,17 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 
-async function renderPng(chart: SVGSVGElement) {
-  const image = new Image();
-  const svg = new XMLSerializer().serializeToString(chart);
-  image.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-  await image.decode();
-  const canvas = document.createElement("canvas");
-  canvas.width = chart.viewBox.baseVal.width * 3;
-  canvas.height = chart.viewBox.baseVal.height * 3;
-  canvas.getContext("2d")!.drawImage(image, 0, 0, canvas.width, canvas.height);
-  return new Promise<Blob>((resolve, reject) =>
-    canvas.toBlob(blob => blob ? resolve(blob) : reject(new Error("PNG export failed"))));
-}
+import { useChartExport } from "./useChartExport";
 
 export function PriceExample() {
   const [quantity,setQuantity] = useState(550);
-  const [message,setMessage] = useState("");
-  const chart = useRef<SVGSVGElement>(null);
+  const {message,setMessage,chart,exportChart}=useChartExport(String(quantity));
   const a = quantity * 10 + 500, b = quantity * 11;
   const saving = Math.abs(a-b);
   const outcome = saving ? (a<b?"甲":"乙")+"厂便宜 "+saving+" 元" : "两家同价";
   const ink="#142e29", red="#bd4427", paper="#faf8f1";
   const x = 200 + (quantity-500)*1.8;
-  async function exportChart(copy:boolean) {
-    try {
-      if (copy) {
-        await navigator.clipboard.write([new ClipboardItem({"image/png":renderPng(chart.current!)})]);
-        setMessage("已复制");
-      } else {
-        const url=URL.createObjectURL(await renderPng(chart.current!));
-        const link=document.createElement("a");
-        link.href=url;
-        link.download="ai-frontier-"+quantity+".png";
-        link.click();
-        setTimeout(()=>URL.revokeObjectURL(url),30000);
-        setMessage("");
-      }
-    } catch {
-      setMessage(copy?"请下载图片":"导出失败");
-    }
-  }
   return <figure className="price-example">
     <svg viewBox="0 0 400 226" width="400" height="226" ref={chart} role="img"
       aria-label={`比价示例，${quantity} 件，甲厂 ${a} 元，乙厂 ${b} 元，${outcome}。少于 500 件选乙厂，多于 500 件选甲厂。`}

@@ -1,3 +1,5 @@
+import {MarketNote,NewsDesk} from "./NewsDesk";
+import {FrontPage} from "./FrontPage";
 import { readFile } from "node:fs/promises";
 import { displayDigest, editionItems } from "@/lib/edition-display";
 import { emphasisParts } from "@/lib/core-insight";
@@ -30,7 +32,7 @@ function Section({ id, number, name, title, children }: {
   </section>;
 }
 
-function Story({ issue }: { issue: Reading }) {
+function Story({ issue,digest }: { issue: Reading;digest:DailyDigest }) {
   const { cover, feature, products, market, voices, references, technology } = issue;
   const docs = new Map(issue.background?.map(d=>[d.key,d]));
   const chart = feature.chart;
@@ -40,6 +42,7 @@ function Story({ issue }: { issue: Reading }) {
       {label ?? item.source} ↗</a>;
   }
   return <>
+    {digest.publication?.front && <NewsDesk digest={digest}/>}
     <header className="cover" id="insight">
       <div>
         <div className="eyebrow">★ 精品专题 <span>·</span> {cover.subject}</div>
@@ -50,6 +53,7 @@ function Story({ issue }: { issue: Reading }) {
       {cover.art === "arm" && <CoverArt/>}
       {cover.art === "pointer" && <PointerArt/>}
     </header>
+    <MarketNote digest={digest}/>
     <Section id="trend" number="01" name="趋势专题" title={feature.title}>
       <div className={chart || feature.comparison ? "evidence" : ""}>
         <div>
@@ -229,7 +233,13 @@ export async function Newspaper({date,original=false}: {date?: string;original?:
   const covered = story ? [story.cover.ref, story.feature.ref, ...(story.feature.related ?? []),
     ...story.products.map(p=>p.ref), ...story.voices.map(v=>v.ref)] : [];
   const used = new Set(covered.flatMap(key=>story?.references[key] ? [canonicalUrl(story.references[key].url)] : []));
-  const briefs = editionItems(digest).filter(item => !used.has(canonicalUrl(item.url)));
+  const front=original ? undefined : digest.publication?.front;
+  const visible=new Set(front?.flatMap(e=>e.ids));
+  if(front && !story){
+    if(digest.publication?.voice) visible.add(digest.publication.voice.source);
+    for(const s of digest.topics![0].sources)visible.add(s.id);
+  }
+  const briefs = editionItems(digest).filter(item => !visible.has(item.id) && !used.has(canonicalUrl(item.url)));
   const entries:Entry[]=JSON.parse(await readFile("public/editions/library.json","utf8"));
   const active=entries.find(e=>e.date===selected);
   if (!active || (original && !active.originalTitle)) throw Error("Missing library entry");
@@ -243,8 +253,12 @@ export async function Newspaper({date,original=false}: {date?: string;original?:
       <DatePicker {...props}/>
     </div>
     <nav aria-label="刊内目录">
-      <a href="#insight"><span>本期</span>洞见</a><a href="#trend"><span>趋势</span>{current.format==="brief"?"观察":"专题"}</a>
-      {story && <><a href="#products"><span>国内</span>产品</a><a href="#market">市场<span>现场</span></a><a href="#voices">人物<span>观点</span></a></>}
+      {front && <a href="#headlines">速览</a>}
+      <a href="#insight"><span>本期</span>洞见</a>
+      {front && digest.publication?.market && <a href="#market-note">市场</a>}
+      <a href="#trend">{front?"深读":<><span>趋势</span>{current.format==="brief"?"观察":"专题"}</>}</a>
+      {front && (story || digest.publication?.voice) && <a href="#voices">人物</a>}
+      {story && !front && <><a href="#products"><span>国内</span>产品</a><a href="#market">市场<span>现场</span></a><a href="#voices">人物<span>观点</span></a></>}
       {!original && <a href="#atlas"><span>知识</span>图谱</a>}
       <button className="past" popoverTarget="issues" aria-label="值得一读，查看推荐和全部往期">
         <span aria-hidden="true">★</span> 值得一读 <span aria-hidden="true">⌄</span>
@@ -254,7 +268,7 @@ export async function Newspaper({date,original=false}: {date?: string;original?:
       <a href={issueLink(active)}>原刊存档 · 返回当前版本 →</a>
     </div>}
     {digest.editionNote && <p className="note">{digest.editionNote}</p>}
-    {story ? <Story issue={story}/> : <Classic digest={digest} entry={current}/>}
+    {story ? <Story issue={story} digest={digest}/> : front ? <FrontPage digest={digest}/> : <Classic digest={digest} entry={current}/>}
     {pick && <a className="related" href={issueLink(pick)}>
       <span className="eyebrow">★ 推荐阅读</span><b>{pick.title}</b><span>→</span>
     </a>}
