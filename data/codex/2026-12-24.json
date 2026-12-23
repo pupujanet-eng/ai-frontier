@@ -1,0 +1,439 @@
+{
+  "date": "2026-12-24",
+  "cutoff": "2026-12-23T19:00:00+08:00",
+  "articles": [
+    {
+      "key": "kimi",
+      "source": "月之暗面",
+      "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+      "publishedAt": "2026-12-22",
+      "kind": "primary",
+      "title": "Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work",
+      "category": "chinese",
+      "importance": 10,
+      "layers": [
+        "models",
+        "agents"
+      ],
+      "tags": [
+        "Kimi K3.2 Flash",
+        "月之暗面"
+      ],
+      "titleZh": "月之暗面发布 Kimi K3.2 Flash，建议分工处理并行任务",
+      "summaryZh": "Flash 支持图像、视频输入和百万 token 上下文。月之暗面建议由 Pro 规划、审查，让 Flash 并行查代码和跑测试。",
+      "whyItMatters": "推理强度和任务分配都能改变完成一项工作的用量。",
+      "limitations": "团队提示最高档可能过度推理，复杂任务上 Pro 仍有优势。"
+    },
+    {
+      "key": "aak",
+      "source": "Artificial Analysis",
+      "url": "https://artificialanalysis.ai/articles/kimi-k3-2-flash",
+      "publishedAt": "2026-12-21",
+      "kind": "primary",
+      "title": "Kimi K3.2 Flash scores 43 on the Artificial Analysis Intelligence Index, showing performance levels equivalent to GPT-6.3 Astra on agentic knowledge work",
+      "category": "research",
+      "importance": 10,
+      "layers": [
+        "models",
+        "business"
+      ],
+      "tags": [
+        "Artificial Analysis",
+        "推理成本"
+      ],
+      "titleZh": "Kimi 两款模型综合得分相同，Flash 的每题输出量约为 Pro 的 3.4 倍",
+      "summaryZh": "Artificial Analysis 的 v5.1 智能指数中，两款模型均得 43 分，Flash 和 Pro 每题分别输出约 27.7 万和 8.1 万 token。",
+      "whyItMatters": "模型报价和完成一道题的实际用量需要一起看。",
+      "limitations": "综合指数混合多种任务，单项能力仍有差异。"
+    },
+    {
+      "key": "price",
+      "source": "Kimi 定价说明",
+      "url": "https://www.kimi.com/resources/kimi-k3-2-flash-pricing",
+      "publishedAt": "2026-12-22",
+      "kind": "primary",
+      "title": "Kimi K3.2 Flash 价格指南：会员方案与 API 费用",
+      "category": "chinese",
+      "importance": 9,
+      "layers": [
+        "products",
+        "business"
+      ],
+      "tags": [
+        "API",
+        "计费"
+      ],
+      "titleZh": "Kimi 公布 Flash 接口报价，每百万输出 token 8 元",
+      "summaryZh": "公告列出未缓存输入每百万 token 2 元，输出 8 元，缓存命中输入 0.04 元。",
+      "whyItMatters": "核算工具调用还要包括文档、对话历史和缓存写入。",
+      "limitations": "截至本期截稿，公开接口仍在计划中，会员和 API 分开计费。"
+    },
+    {
+      "key": "try",
+      "source": "爱范儿",
+      "url": "https://www.ifanr.com/1703628",
+      "publishedAt": "2026-12-22T10:01:37.000Z",
+      "kind": "reporting",
+      "title": "实测 Kimi 首款 Flash 模型，养一只鹈鹕的钱，现在可以开一家动物园了",
+      "category": "chinese",
+      "importance": 7,
+      "layers": [
+        "products",
+        "agents"
+      ],
+      "tags": [
+        "爱范儿",
+        "Kimi Code"
+      ],
+      "titleZh": "爱范儿用 Kimi Code 测试长任务，观察到最高档可能耗时两小时以上",
+      "summaryZh": "作者展示了使用 High 档完成的三维创作任务，也报告了 Max 档长时间推理的情况。",
+      "whyItMatters": "延迟和可交付质量需要随推理档位一起记录。",
+      "limitations": "选取的项目没有构成严格配对的速度对照。"
+    },
+    {
+      "key": "claude",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "publishedAt": "2026-12-21",
+      "kind": "primary",
+      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "category": "industry",
+      "importance": 9,
+      "layers": [
+        "models",
+        "products"
+      ],
+      "tags": [
+        "Claude",
+        "Anthropic"
+      ],
+      "titleZh": "Claude Opus 5.6 与 Sonnet 5.6 延续上代标准单价",
+      "summaryZh": "Anthropic 发布两款模型，强调空间理解与代码能力，并将空间理解用于可多轮修改的三维模型生成。",
+      "whyItMatters": "相同标价下，推理设置和实际用量仍会改变用户支出。",
+      "limitations": "各类快速模式、平台和套餐需分别核价。"
+    },
+    {
+      "key": "aac",
+      "source": "Artificial Analysis · Claude",
+      "url": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+      "publishedAt": "2026-12-21",
+      "kind": "primary",
+      "title": "Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task of Fable 5.2",
+      "category": "research",
+      "importance": 9,
+      "layers": [
+        "models",
+        "business"
+      ],
+      "tags": [
+        "Claude",
+        "推理强度"
+      ],
+      "titleZh": "外部评测给出 Claude 五档推理强度下的成本",
+      "summaryZh": "Artificial Analysis 报告 Opus 5.6 低档得 59 分，每题 1.42 美元。Opus 5.5 最高档得 55 分，每题 12.22 美元。",
+      "whyItMatters": "先找到达到质量要求的档位，才能比较不同版本的费用。",
+      "limitations": "这是跨版本、跨档位的比较，不能归因为单一设置变化。"
+    },
+    {
+      "key": "ada",
+      "source": "OpenAI",
+      "url": "https://openai.com/index/voyager",
+      "publishedAt": "2026-12-21T14:00:00.000Z",
+      "kind": "primary",
+      "title": "Introducing OpenAI Voyager",
+      "category": "industry",
+      "importance": 9,
+      "layers": [
+        "agents",
+        "infrastructure"
+      ],
+      "tags": [
+        "GPT-Ada",
+        "Voyager"
+      ],
+      "titleZh": "GPT-Ada 在真实 GPU 上改写和测试推理代码",
+      "summaryZh": "OpenAI 通过 Voyager 向部分合作机构提供 GPT-Ada。多个智能体并行改写 GPU 上运行的计算程序，调整多卡分工。",
+      "whyItMatters": "同一批硬件的有效产出可以随推理软件变化。",
+      "limitations": "是否向终端用户让利取决于服务商的定价。"
+    },
+    {
+      "key": "gpu",
+      "source": "SemiAnalysis · InferenceX",
+      "url": "https://inferencex.semianalysis.com/news/2026-12-21-kimi-k31-pro-mi355x-gpt-ada",
+      "publishedAt": "2026-12-21",
+      "kind": "primary",
+      "title": "Kimi K3.1 Pro OpenAI GPT-Ada: MI355X 2.09x higher perf per TCO than GB300 NVL72 at 571 tok/s/user interactivity",
+      "category": "research",
+      "importance": 8,
+      "layers": [
+        "infrastructure",
+        "business"
+      ],
+      "tags": [
+        "InferenceX",
+        "GPU"
+      ],
+      "titleZh": "同款 AMD 芯片上，GPT-Ada 优化版的单位成本产出为公开基线的 1.99 倍",
+      "summaryZh": "InferenceX 的预览数据给出了运行 Kimi K3.1 Pro 时，每人每秒 150 个 token 的同卡比较。",
+      "whyItMatters": "固定交互速度后才能对照单位总拥有成本能处理多少请求。",
+      "limitations": "这组结果由 SemiAnalysis 验证，与 OpenAI 所述实验同源，未涵盖全部负载。"
+    }
+  ],
+  "agenda": {
+    "selected": "kimi",
+    "rationale": "Kimi K3.2 Flash 有公开单价与独立用量评测，能直接算清单价和任务费用的差距。Claude 与 GPT-Ada 分别提供推理档位和服务端效率的对照，不跨平台排成本榜。",
+    "candidates": [
+      {
+        "id": "kimi",
+        "title": "Kimi K3.2 Flash 单价低，做完一项任务究竟省多少？",
+        "refs": [
+          "kimi",
+          "aak",
+          "price",
+          "try",
+          "claude",
+          "aac",
+          "ada",
+          "gpu"
+        ],
+        "anchor": {
+          "kind": "model",
+          "ref": "kimi",
+          "change": "Kimi 发布首款 Flash，支持分档推理与并行子任务，外部评测给出同系列两款模型每题输出量。"
+        },
+        "judgments": {
+          "impact": [
+            3,
+            "影响国内团队的大批量处理、智能体编排和模型采购预算。"
+          ],
+          "structure": [
+            3,
+            "模型可按角色拆分，费用由各次调用、推理长度和失败重跑共同决定。"
+          ],
+          "learning": [
+            3,
+            "把公开输出单价乘同套评测的输出量，能解释为什么单位降价与任务降本幅度相差很大。"
+          ],
+          "timing": [
+            3,
+            "月之暗面、Anthropic 和 OpenAI 在本周分别给出了单价、模型表现或算力效率的新材料。"
+          ]
+        },
+        "counter": "若真实短任务很少推理且无需重跑，单价降幅就可能接近输出费用的降幅。"
+      },
+      {
+        "id": "ada",
+        "title": "GPT-Ada 让同款 GPU 能多交付多少算力？",
+        "refs": [
+          "ada",
+          "gpu"
+        ],
+        "anchor": {
+          "kind": "model",
+          "ref": "ada",
+          "change": "GPT-Ada 编写计算内核并在多卡上重新调度，第三方验证特定测试点。"
+        },
+        "judgments": {
+          "impact": [
+            3,
+            "影响推理服务商的软件优化和硬件采购取舍。"
+          ],
+          "structure": [
+            2,
+            "有真实反馈的工程试验可交由多个智能体并行执行。"
+          ],
+          "learning": [
+            3,
+            "把单人速度固定后再区分平台吞吐与客户价格，能避免误读基准。"
+          ],
+          "timing": [
+            2,
+            "当前可核对的测试仍限特定负载与合作伙伴。"
+          ]
+        },
+        "counter": "如果换成更长输入后优势消失，硬件节约就很难推广。"
+      },
+      {
+        "id": "claude",
+        "title": "Claude 5.6 的推理档位怎样影响任务费用？",
+        "refs": [
+          "claude",
+          "aac"
+        ],
+        "anchor": {
+          "kind": "model",
+          "ref": "claude",
+          "change": "Opus 5.6 保持上代标准单价，评测机构给出不同推理档位的成本。"
+        },
+        "judgments": {
+          "impact": [
+            2,
+            "影响使用 Claude 的团队设置默认推理强度。"
+          ],
+          "structure": [
+            2,
+            "推理预算会影响模型用量与最终交付时间。"
+          ],
+          "learning": [
+            2,
+            "同一模型不同档位需按任务得分重新对照成本。"
+          ],
+          "timing": [
+            3,
+            "新版本和外部评测都在本周发布，数据可以互相核对。"
+          ]
+        },
+        "counter": "如果业务任务只在最高推理强度下合格，低档的成本优势就会缩小。"
+      }
+    ]
+  },
+  "publication": {
+    "format": "brief",
+    "title": "Kimi K3.2 Flash 输出单价比 Pro 低 88%，每题能省多少？",
+    "coverTitle": "Kimi Flash 输出单价比 Pro 低 88%，\n每题能省多少？",
+    "subject": "推理成本 · Kimi、Claude 与 GPT-Ada",
+    "summary": "按公开报价和同套评测用量估算，Kimi Flash 每题输出费比标准版 Pro 低约六成。再看 Claude 的推理档位与 GPT-Ada 的硬件效率。",
+    "question": "在同一批真实任务上，算上返工、工具和人工复核，哪种模型组合每份合格结果的成本最低？",
+    "connections": [
+      {
+        "concept": "推理成本",
+        "layer": "business",
+        "lesson": "每百万 token 的价格要乘以真实用量，再算输入、工具和失败重试，才能比较每份合格结果的成本。"
+      },
+      {
+        "concept": "Agent Harness",
+        "layer": "agents",
+        "lesson": "把代码检索和测试交给并行助手，保留规划与审查。每个助手重复读取的上下文也要计入总账。"
+      },
+      {
+        "concept": "模型评测",
+        "layer": "governance",
+        "lesson": "同一个综合分数可能来自不同单项成绩。对照推理档位时，保留任务通过率和完成时间。"
+      },
+      {
+        "concept": "算力效率",
+        "layer": "infrastructure",
+        "lesson": "固定单人生成速度、模型和硬件，比较单位总成本的产出。平台是否降价还要再看客户报价。"
+      }
+    ],
+    "background": [
+      {
+        "heading": "把标价换算成每题输出费",
+        "source": "Kimi K3.1 Pro 标准版价格表",
+        "url": "https://www.kimi.com/resources/kimi-k3-1-pro-pricing",
+        "date": "2026-12-08"
+      }
+    ]
+  },
+  "core": {
+    "takeaway": "Kimi K3.2 Flash 每百万输出 token（模型生成的文字片段）报价 8 元，K3.1 Pro 标准版为 68 元。Artificial Analysis 测得，Flash 每题输出量约为 Pro 的 3.4 倍。按这组用量估算，每题输出费约省六成。",
+    "highlights": [
+      "8 元",
+      "每题输出量约为 Pro 的 3.4 倍",
+      "每题输出费约省六成"
+    ],
+    "points": [
+      {
+        "title": "Kimi 的单价和用量往两个方向走",
+        "fact": "两款 Kimi 的综合得分都是 43。Flash 在最高推理档每题生成约 27.7 万 token，Pro 约为 8.1 万。",
+        "meaning": "月之暗面建议日常先用 Low 或 High 档，最难的任务再用 Max。",
+        "watch": "同一批任务切换档位后，多写的内容能多解决几道题？",
+        "highlights": [
+          "综合得分都是 43",
+          "27.7 万",
+          "8.1 万"
+        ],
+        "sourceIds": [
+          "kimi",
+          "aak",
+          "price"
+        ]
+      },
+      {
+        "title": "Claude 换代后，低档也值得重测",
+        "fact": "Anthropic 维持 Opus 标准单价。外部评测中，5.6 低档得 59 分，每题 1.42 美元，5.5 最高档得 55 分，每题 12.22 美元。",
+        "meaning": "团队沿用旧版的最高档设置，可能会多花一笔推理费。",
+        "watch": "新版低档能否通过旧版最常失败的那批任务？",
+        "highlights": [
+          "维持 Opus 标准单价",
+          "5.6 低档",
+          "5.5 最高档"
+        ],
+        "sourceIds": [
+          "claude",
+          "aac"
+        ]
+      },
+      {
+        "title": "GPT-Ada 提高了服务商的产出",
+        "fact": "OpenAI 用 GPT-Ada 优化运行 Kimi K3.1 Pro 的代码。在同款 AMD 芯片上，单位成本的吞吐量达到公开基线的 1.99 倍。",
+        "meaning": "服务商能用同样预算处理更多请求。客户能省多少，要看新的报价。",
+        "watch": "在高峰时段维持相同响应速度，平台还需要多少台服务器？",
+        "highlights": [
+          "同款 AMD 芯片",
+          "1.99 倍"
+        ],
+        "sourceIds": [
+          "ada",
+          "gpu"
+        ]
+      }
+    ],
+    "boundary": "Kimi 的数字只估算输出费，Claude 引用评测机构的每题成本，GPT-Ada 衡量服务端效率。三组数据分别回答不同的问题。"
+  },
+  "topics": [
+    {
+      "title": "选模型时，把账算到一次合格交付",
+      "thesis": "推理档位决定模型能花多少力气处理问题。用更低的档位先跑一遍，再看哪些任务值得追加预算。",
+      "whyNow": "月之暗面刚发布首款 Flash 模型，网页、App、Work 和 Code 已先行开放。公开 API 和模型权重仍待上线，这给团队留出了用实际工作样本检验报价的时间。",
+      "layers": [
+        "models",
+        "agents",
+        "infrastructure",
+        "business"
+      ],
+      "sections": [
+        {
+          "kind": "fact",
+          "heading": "同样拿到 43 分，两款模型各有强项",
+          "body": "Artificial Analysis 的智能指数 v5.1 覆盖九项评测。以编程测试 FrontierCode-AA 2.0 为例，Flash 得到 30%，Pro 得到 25%。月之暗面则保留 Pro 处理规划、审查等复杂工作的建议。综合分数相同，落到具体任务上仍要分开选。",
+          "sourceIds": [
+            "kimi",
+            "aak"
+          ]
+        },
+        {
+          "kind": "analysis",
+          "heading": "把标价换算成每题输出费",
+          "body": "按人民币标准报价，每百万输出 token，Flash 为 8 元，K3.1 Pro 标准版为 68 元，前者低约 88%。以百万 token 为单位换算评测用量，Flash 每题约为 0.277 × 8 = 2.22 元，Pro 约为 0.081 × 68 = 5.51 元。两者相差约 60%。这笔估算没有加输入、缓存和工具费用。",
+          "sourceIds": [
+            "price",
+            "aak"
+          ]
+        },
+        {
+          "kind": "analysis",
+          "heading": "把能并行的工作拆开，也要算重复读取",
+          "body": "月之暗面给出的编程方案是让 Pro 拆解需求、审查改动，多个 Flash 助手分别找代码、跑测试。并行可以缩短等待，但如果每个助手都读一遍完整代码库，输入费用也会增加。爱范儿还观察到，Max 档的个别项目能跑两个多小时。要分开记录耗时、用量和通过率。",
+          "sourceIds": [
+            "kimi",
+            "try",
+            "price"
+          ]
+        },
+        {
+          "kind": "uncertainty",
+          "heading": "服务端效率能传到客户账单吗？",
+          "body": "SemiAnalysis 验证的预览结果固定了 AMD MI355X、Kimi K3.1 Pro 和每人每秒 150 个 token 的生成速度。把同款芯片当时最佳公开实现记为 1，GPT-Ada 优化后每单位总拥有成本的产出是 1.99。这里用户看到文字出现的速度相同，接口价格还取决于服务商如何定价。",
+          "sourceIds": [
+            "ada",
+            "gpu"
+          ]
+        }
+      ],
+      "watchNext": [
+        "等 Flash API 开放后，用同一批任务和验收标准，对照全用 Pro 和两款模型分工的总开支。把所有尝试的费用与人工复核成本相加，除以最终合格的交付数。"
+      ]
+    }
+  ]
+}
