@@ -170,12 +170,13 @@ export async function fetchAllFeeds(now = new Date()): Promise<{ items: FeedItem
         const rawDate = item.isoDate || item.pubDate;
         const date = rawDate ? Date.parse(rawDate) : NaN;
         if (!Number.isFinite(date)) { health.undated++; return []; }
-        if (date < cutoff || date > now.getTime() + 3600000) return [];
+        if (date < cutoff || date > now.getTime()) return [];
         const link = canonicalUrl(item.link ?? "");
         if (!link || !item.title) return [];
         const body = (item as Parser.Item & { "content:encoded"?: string })["content:encoded"] || item.content || item.contentSnippet || item.summary || "";
         return [{ title: item.title, link, contentSnippet: plainText(body).slice(0, 12000), pubDate: new Date(date).toISOString(), source: feed.source, category: feed.category, kind: feed.kind }];
-      }).sort((a,b) => b.pubDate.localeCompare(a.pubDate) || a.link.localeCompare(b.link)).slice(0, 15);
+      }).sort((a,b) => b.pubDate.localeCompare(a.pubDate) || a.link.localeCompare(b.link))
+        .filter((item,i)=>i<15 || (item.kind==="primary" && now.getTime()-Date.parse(item.pubDate)<=48*3600000));
       health.items = items.length;
       health.status = items.length ? "ok" : "empty";
       console.log(`[feeds] ${feed.source}: ${items.length}`);

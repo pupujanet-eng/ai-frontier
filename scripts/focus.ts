@@ -1,3 +1,4 @@
+import { releaseQueue } from "./coverage";
 import type { FeedHealth } from "../src/types";
 import { promises as fs } from "node:fs";
 import { eveningIssue } from "../src/lib/issue-time";
@@ -32,6 +33,21 @@ export async function writeBrief(cache: {date:string; cutoff:string; items:FeedI
     console.log("无近期条目，按选题检查缺口",empty.join("、") || "无");
   }
   if (angle && !brief.selected.length) console.log("缓存无命中，请定向核对原始发布。");
+  if(!angle) {
+    const yesterday=new Date(Date.parse(date)-86400000).toISOString().slice(0,10);
+    if(!files.includes(yesterday+".json")) {
+      const prior=await fs.readFile(".digest-cache/decision-"+yesterday+".json","utf8").catch(()=>"");
+      if(!prior || JSON.parse(prior).action!=="hold")
+        console.warn("前一刊期缺少成稿或保留上期记录，请核对运行状态",yesterday);
+    }
+    const queue=releaseQueue(items,cutoff,previous);
+    const gaps=(cache.health??[]).filter(h=>h.status==="error" || !h.items ||
+      (items.some(i=>i.source===h.source && i.kind==="primary") &&
+       !items.some(i=>i.source===h.source && Date.parse(cutoff)-Date.parse(i.pubDate)<=48*3600000)))
+      .map(h=>h.source);
+    await fs.writeFile(".digest-cache/releases-"+date+".json",JSON.stringify({date,cutoff,inputs:items.length,gaps,queue},null,2));
+    console.log("48 小时独立核对",queue.length,"条。异常、空白或两天无一手更新",gaps.join("、"));
+  }
   const payload = JSON.stringify(brief);
   const stats={
     inputs:items.length, candidates:brief.selected.length,

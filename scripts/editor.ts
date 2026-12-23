@@ -1,3 +1,4 @@
+import { verifyReview, type Review } from "./coverage";
 import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { evidenceEnd, eveningIssue } from "../src/lib/issue-time";
 import { canonicalUrl } from "./content-utils";
@@ -8,16 +9,20 @@ const axes = [
   ["impact", "决策影响", 3], ["structure", "结构变化", 3],
   ["learning", "认知增量", 3], ["timing", "当期时机", 1],
 ] as const;
+const newAxes = [
+  ["advance","可核实的技术变化",3],["impact","影响范围",2],["structure","结构变化",2],
+  ["learning","认知增量",1],["timing","当期时机",2],
+] as const;
 type Axis = typeof axes[number][0];
 type Pitch = {
   id:string; title:string; refs:string[];
   anchor?: { kind:"model"|"framework"|"engineering"|"research"; ref:string; change:string };
-  judgments:Record<Axis,[number,string]>;
+  judgments:Record<Axis,[number,string]> & {advance?:[number,string]};
   counter:string;
   // Editors nominate a lasting explanation and the implementations to compare.
   depth?: { takeaway:string; comparisons:string[] };
 };
-export type Agenda = { candidates:Pitch[]; selected:string; rationale:string };
+export type Agenda = { review?:Review; candidates:Pitch[]; selected:string; rationale:string };
 type Evidence = Pick<Copy["articles"][number],"key"|"url"|"originUrl"|"publishedAt"|"kind"|"source">;
 
 // For a syndicated claim, the editor records the underlying document.
@@ -71,8 +76,10 @@ function assess(agenda:Agenda, articles:Evidence[], end:number, used=new Set<str
       return {...s,origin,relay,fresh:!relay && age<=72*3600000 && !used.has(origin)};
     });
     let score=0;
-    for (const [axis,,weight] of axes) {
-      const [value,reason] = p.judgments[axis] ?? [];
+    for (const [axis,,weight] of (agenda.review ? newAxes : axes)) {
+      const pair = p.judgments[axis];
+      if (!pair) throw Error("Invalid editorial score: "+axis);
+      const [value,reason] = pair;
       if (!Number.isInteger(value) || value<0 || value>3) throw Error("Invalid editorial score: "+axis);
       substantive(reason);
       score+=value*weight;
@@ -89,7 +96,7 @@ function assess(agenda:Agenda, articles:Evidence[], end:number, used=new Set<str
     if (new Set(refs.map(s=>s.origin)).size<2) limits.push("材料同源，需补独立证据");
     if (!refs.some(s=>s.kind==="primary" && !s.relay)) limits.push("缺一手材料");
     if (!refs.some(s=>s.fresh)) limits.push("缺近 72 小时新增证据");
-    if (p.judgments.learning[0]<2 || p.judgments.impact[0]<2) limits.push("认知增量或决策价值不足");
+    if (p.judgments.learning[0]<(agenda.review?1:2) || p.judgments.impact[0]<2 || (agenda.review && p.judgments.advance![0]<2)) limits.push("认知增量或决策价值不足");
     if (used.has(learningKey(p))) limits.push("与近期主线判断相同");
     if (score<18 || !p.judgments.timing[0]) limits.push("影响或时机不足");
     if (p.depth) {
@@ -128,6 +135,22 @@ export function checkLead(copy:Copy, reading:ReadingDraft|undefined, used=new Se
   substantive(copy.agenda.rationale);
   const lead=ranked.find(p=>p.id===copy.agenda!.selected);
   if (!lead || lead.limits.length || lead.score<ranked[0].score) throw Error("Selected headline failed editorial review");
+  if(copy.date>="2026-12-23" || copy.agenda.review) {
+    const review=copy.agenda.review!;
+    verifyReview(review,copy.articles,[],true);
+    const top=review.events[0];
+    if(top.ref!==lead.anchor?.ref || !copy.core.takeaway.includes(top.name) ||
+       !(reading?.cover.title ?? copy.publication.coverTitle ?? copy.publication.title).includes(top.name))
+      throw Error("Name the lead release in the headline and opening");
+    for(const e of review.events) {
+      const a=copy.articles.find(s=>s.key===e.ref)!;
+      if(!a.titleZh.includes(e.name) || a.summaryZh.length>145 || a.titleZh.length>54)
+        throw Error("Check news title or summary: "+e.ref);
+    }
+    if(copy.topics[0]?.sections[0]?.kind!=="fact") throw Error("Lead with sourced facts");
+    if(copy.core.points.some(p=>p.highlights.some(h=>!(p.fact+p.meaning).includes(h))))
+      throw Error("Highlight a visible finding");
+  }
   const feature=lead.feature;
   if (copy.publication.format!==(feature?"feature":"brief"))
     throw Error("Publication format disagrees with desk decision");
@@ -178,16 +201,27 @@ async function main() {
   const used=evidenceHistory(past);
   const result=decide(copy.agenda,copy.articles,evidenceEnd(date,copy.cutoff),used);
   const {ranked,action,reason}=result;
+  const weights=copy.agenda.review ? newAxes : axes;
+  if(date>="2026-12-23"){
+    const snapshot=JSON.parse(await readFile(".digest-cache/releases-"+date+".json","utf8"));
+    if(snapshot.cutoff!==copy.cutoff || snapshot.date!==date || !snapshot.inputs)throw Error("Run sources for this cutoff");
+    verifyReview(copy.agenda.review!,copy.articles,snapshot.queue,action!=="hold");
+    if(action!=="hold" && !copy.agenda.review!.events.some(e=>e.ref===result.lead?.anchor?.ref))
+      throw Error("Include the selected event in the front page plan");
+    if(snapshot.gaps.length && !copy.agenda.review!.checks.some(c=>c.length>=12))
+      throw Error("Document the missing feed checks");
+    if(copy.publication)checkLead(copy,copy.reading,used);
+  }
   const plan={date,action,reason,lead:result.lead?.id,previous:earlier.at(-1)?.slice(0,10)};
   const choice = ranked.find(p=>p.id===copy.agenda!.selected);
   if (action!=="hold" && copy.agenda.selected && (!choice || choice.limits.length || choice.score<ranked[0].score))
     throw Error("Selected headline failed editorial review");
   const label={hold:"保留上期",brief:"前沿速报",feature:"精品专题"}[action];
-  const lines=["# AI Frontier · "+date+" 选题记录","",label+"　"+reason,"","北京时间 "+copy.cutoff?.slice(0,10)+" 19:00 截稿。各项 0 至 3 分，决策影响、结构变化、认知增量各占三成，时机占一成。分数记录编辑判断，满分 30 分。","",
-    "| 候选议题 | 决策 | 结构 | 增量 | 时机 | 合计 | 处理 |","|---|---:|---:|---:|---:|---:|---|"];
+  const lines=["# AI Frontier · "+date+" 选题记录","",label+"　"+reason,"","北京时间 "+copy.cutoff?.slice(0,10)+" 19:00 截稿。各项 0 至 3 分。"+weights.map(([,label,w])=>label+" "+w*10+"%").join("、")+"。分数记录编辑判断，满分 30 分。","",
+    "| 候选议题 | "+weights.map(([,label])=>label).join(" | ")+" | 合计 | 处理 |","|---|"+"---:|".repeat(weights.length+1)+"---|"];
   for (const p of ranked) {
     const status=p.limits.join("、") || (p.id===copy.agenda.selected ? "头条" : !choice && p===ranked[0] ? "推荐" : "备选");
-    lines.push("| "+[p.title,...axes.map(([key])=>p.judgments[key][0]),p.score,status].join(" | ")+" |");
+    lines.push("| "+[p.title,...weights.map(([key])=>p.judgments[key]![0]),p.score,status].join(" | ")+" |");
   }
   lines.push("",copy.agenda.rationale ?? "");
   for (const p of ranked) {
@@ -198,7 +232,7 @@ async function main() {
       else if (ref.kind!=="primary") lines.push("  - "+ref.source+"　确认是否提供独立采访、实测或数据，同源转述请补 originUrl。");
     }
     if (p.anchor) lines.push("- **技术变化**　"+p.anchor.change);
-    for (const [axis,label] of axes) lines.push("- **"+label+"**　"+p.judgments[axis][1]);
+    for (const [axis,label] of weights) lines.push("- **"+label+"**　"+p.judgments[axis]![1]);
     lines.push("- **反向检验**　"+p.counter,"",p.refs.map(s=>"["+s.source+" · "+s.publishedAt.slice(5,10)+"]("+s.url+")").join("　"));
   }
   await mkdir(".digest-cache",{recursive:true});

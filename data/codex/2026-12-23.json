@@ -1,0 +1,530 @@
+{
+  "date": "2026-12-23",
+  "cutoff": "2026-12-22T19:00:00+08:00",
+  "articles": [
+    {
+      "key": "ada",
+      "title": "Introducing OpenAI Voyager",
+      "url": "https://openai.com/index/voyager",
+      "publishedAt": "2026-12-21T14:00:00.000Z",
+      "source": "OpenAI",
+      "category": "industry",
+      "kind": "primary",
+      "importance": 10,
+      "layers": [
+        "models",
+        "agents",
+        "infrastructure"
+      ],
+      "tags": [
+        "GPT-Ada",
+        "Voyager"
+      ],
+      "titleZh": "OpenAI 通过 Voyager 向合作伙伴提供 GPT-Ada",
+      "summaryZh": "OpenAI 将 GPT-Ada 首先交给少数企业和研究机构。它能调用真实 GPU 做实验，改写运算代码，也能从规格说明出发设计处理器。",
+      "whyItMatters": "把能测试、能反馈的工程环境交给智能体，模型可以连续试验多种实现。",
+      "limitations": "Voyager 限定合作伙伴。处理器演示在仿真环境中完成。"
+    },
+    {
+      "key": "bench",
+      "title": "Kimi K3.1 Pro OpenAI GPT-Ada on MI355X",
+      "url": "https://inferencex.semianalysis.com/news/2026-12-21-kimi-k31-pro-mi355x-gpt-ada",
+      "publishedAt": "2026-12-21",
+      "source": "SemiAnalysis · InferenceX",
+      "category": "research",
+      "kind": "primary",
+      "importance": 10,
+      "layers": [
+        "infrastructure",
+        "business",
+        "governance"
+      ],
+      "tags": [
+        "InferenceX",
+        "MI355X"
+      ],
+      "titleZh": "同一款 AMD 芯片上，GPT-Ada 优化的推理实现达到 1.99 倍成本效率",
+      "summaryZh": "SemiAnalysis 的预览测试运行 Kimi K3.1 Pro。固定每位用户每秒 150 个 token，AMD MI355X 此前最佳公开实现记为 1，GPT-Ada 优化后每单位总拥有成本的吞吐量为 1.99。",
+      "whyItMatters": "读这条曲线需要同时固定芯片、模型和响应速度。",
+      "limitations": "这是特定测试点，取决于成本模型与软件版本。"
+    },
+    {
+      "key": "physics",
+      "title": "GPT-Ada helps physicists make progress on decades-old problems",
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "publishedAt": "2026-12-21T06:00:00.000Z",
+      "source": "OpenAI · 物理研究",
+      "category": "research",
+      "kind": "primary",
+      "importance": 7,
+      "layers": [
+        "models",
+        "agents"
+      ],
+      "tags": [
+        "GPT-Ada",
+        "物理"
+      ],
+      "titleZh": "GPT-Ada 也参与了两项物理研究",
+      "summaryZh": "一组研究者借它寻找能描述宇宙加速膨胀的更简单模型。另一项工作研究如何模拟粒子物理标准模型随时间的演化。",
+      "whyItMatters": "可以追踪研究人员怎样筛选和检验模型给出的推导。",
+      "limitations": "两篇工作均处于预印本阶段。"
+    },
+    {
+      "key": "claude",
+      "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "publishedAt": "2026-12-21",
+      "source": "Anthropic",
+      "category": "industry",
+      "kind": "primary",
+      "importance": 9,
+      "layers": [
+        "models",
+        "products"
+      ],
+      "tags": [
+        "Claude",
+        "3D"
+      ],
+      "titleZh": "Anthropic 发布 Claude Opus 5.6 和 Sonnet 5.6",
+      "summaryZh": "两款模型延续各自 5.5 版的单价。Anthropic 将空间理解能力用在 3D Builds 里，用户可以用文字生成三维模型，再逐轮修改。",
+      "whyItMatters": "三维编辑任务提供了比单张图片更具体的空间推理检验。",
+      "limitations": "能力提升来自厂商披露，未与其他工具做同任务对照。"
+    },
+    {
+      "key": "kimi",
+      "title": "Meet Kimi K3.2 Flash, Our First Flash Model for Everyday Work",
+      "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+      "publishedAt": "2026-12-22",
+      "source": "月之暗面",
+      "category": "chinese",
+      "kind": "primary",
+      "importance": 9,
+      "layers": [
+        "models",
+        "products"
+      ],
+      "tags": [
+        "Kimi",
+        "Flash"
+      ],
+      "titleZh": "月之暗面推出首款 Kimi K3.2 Flash",
+      "summaryZh": "保留 100 万 token 上下文，可直接读图和视频。Kimi 网页、App、Work 和 Code 先行开放。发布时，团队把 API 与开放权重列入未来几周的计划。",
+      "whyItMatters": "开发者需要分清应用试用和接口接入的时间。",
+      "limitations": "团队表示高难度任务上 K3.1 Pro 仍有优势。"
+    },
+    {
+      "key": "trial",
+      "title": "实测 Kimi 首款 Flash 模型，养一只鹈鹕的钱，现在可以开一家动物园了",
+      "url": "https://www.ifanr.com/1703628",
+      "publishedAt": "2026-12-22T10:01:37.000Z",
+      "source": "爱范儿",
+      "category": "chinese",
+      "kind": "reporting",
+      "importance": 6,
+      "layers": [
+        "products"
+      ],
+      "tags": [
+        "Kimi",
+        "实测"
+      ],
+      "titleZh": "爱范儿在 Kimi Code 里复测 3D 任务",
+      "summaryZh": "作者把曾用来测试 Pro 的创作题交给 Flash，在同一工具环境观察三维建模与交互效果。",
+      "whyItMatters": "这组案例补充了日常创作场景。",
+      "limitations": "手选题目无法代表全部任务。"
+    },
+    {
+      "key": "physis",
+      "title": "20 小时 AI 迭代对标 20 年行业进展，逆矩阵发布自研芯片设计框架 PhysisSilicon",
+      "url": "https://www.leiphone.com/category/yanxishe/SZZD10Ofzu3wQW1F.html",
+      "publishedAt": "2026-12-22T05:47:00.000Z",
+      "source": "雷峰网",
+      "category": "chinese",
+      "kind": "reporting",
+      "originUrl": "https://physis.inc/blog/physis-silicon/?lang=en",
+      "importance": 8,
+      "layers": [
+        "infrastructure",
+        "business"
+      ],
+      "tags": [
+        "逆矩阵",
+        "世界模型"
+      ],
+      "titleZh": "逆矩阵公布 PhysisSilicon 功率器件仿真结果",
+      "summaryZh": "逆矩阵用世界模型预估哪些器件结构值得仿真。团队报告，在满足 30 伏耐压时，首轮约 20 小时把衡量导电损耗的比导通电阻从 9.30 降至 4.50 mΩ·mm²。样片表现待验证。",
+      "whyItMatters": "模型帮助工程师决定先仿真哪组设计参数。",
+      "limitations": "仿真结果不能换算为量产进度。"
+    },
+    {
+      "key": "edge",
+      "title": "Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "publishedAt": "2026-12-21T18:12:39.000Z",
+      "source": "Liquid AI",
+      "category": "research",
+      "kind": "primary",
+      "importance": 8,
+      "layers": [
+        "models",
+        "infrastructure"
+      ],
+      "tags": [
+        "LiquidAI",
+        "端侧"
+      ],
+      "titleZh": "Liquid AI 用 DFlash2 加快手机端文字生成",
+      "summaryZh": "小模型先起草多条候选，主模型一起核对。厂商在三星 Galaxy S26 Ultra 上用 4 位 LFM3-1.7B 单请求测试，生成速度从每秒 40 个 token 提至 178 个。",
+      "whyItMatters": "端侧芯片能并行验证时，小模型的额外计算可能换来更低的等待成本。",
+      "limitations": "这组数据测生成阶段，全程耗时还包括读取输入。"
+    },
+    {
+      "key": "su",
+      "title": "地平线苏治中：如何做好端侧具身智能",
+      "url": "https://www.leiphone.com/category/robot/HFTWw84IfNXUhSkg.html",
+      "publishedAt": "2026-12-22T09:14:00.000Z",
+      "source": "雷峰网 · 演讲实录",
+      "category": "thought-leader",
+      "kind": "primary",
+      "importance": 7,
+      "layers": [
+        "agents",
+        "products"
+      ],
+      "tags": [
+        "地平线",
+        "具身智能"
+      ],
+      "titleZh": "苏治中把机器人任务拆成三种时间尺度",
+      "summaryZh": "在地平线技术生态大会上，苏治中把机器人的工作分成长期规划、连续动作和高频控制。",
+      "whyItMatters": "端侧算力需求取决于每一步能等多久。",
+      "limitations": "演讲中的案例与数字来自团队自身。"
+    }
+  ],
+  "agenda": {
+    "review": {
+      "events": [
+        {
+          "name": "GPT-Ada",
+          "label": "前沿模型",
+          "ref": "ada",
+          "also": [
+            "bench",
+            "physics"
+          ]
+        },
+        {
+          "name": "Claude",
+          "label": "模型更新",
+          "ref": "claude",
+          "also": []
+        },
+        {
+          "name": "Kimi K3.2 Flash",
+          "label": "国内模型",
+          "ref": "kimi",
+          "also": [
+            "trial"
+          ]
+        },
+        {
+          "name": "PhysisSilicon",
+          "label": "芯片设计",
+          "ref": "physis",
+          "also": []
+        },
+        {
+          "name": "DFlash2",
+          "label": "端侧推理",
+          "ref": "edge",
+          "also": []
+        }
+      ],
+      "skipped": {
+        "f4ae65540302e79d": "年度使用技巧回顾，无新技术发布",
+        "45befbe68c0dbf79": "已合并为 Claude 原文",
+        "8d12fe1fc95325c9": "单一客户案例，缺少可比工作负载",
+        "7bcfd617ed679f32": "独立安全产品范围待进一步评估，留作跟踪",
+        "7686e777aa8296aa": "同属 Voyager 早期演示，集中读推理实测",
+        "5ddd5270ceb6f815": "个人年度经历，缺少模型增量",
+        "0f399b13de9c44b6": "已回溯 Voyager 原文",
+        "185177abc14da3a3": "改用 Anthropic 发布原文",
+        "03c0ca85acbc4827": "开发环境新方向，暂缺独立长期使用数据",
+        "0160cfa9012b528e": "并入 GPT-Ada 的正式发布",
+        "45ed714e74449455": "多条历史产品更新汇总",
+        "b37cc94540db30e6": "汇总已回查主要模型原文",
+        "93fa81f5adc7348f": "单次文学仿写缺少可比对照",
+        "4948583f2d1a0045": "服务机器人演示尚缺持续交付数据",
+        "ca665e24081de835": "已回查 GPT-Ada 原文",
+        "0a57c6dc25e70fd9": "多条消息混排，主模型已覆盖",
+        "9a61964e638dfda4": "Claude 已按官方版本核对",
+        "aabc9ff1a0bbef49": "回到 Voyager 工程原文",
+        "fa06c561b7a35618": "促销活动缺少独立技术发布",
+        "6cd2ccf28763de51": "药物设计的实验验证边界需要专门复核",
+        "d3bb76c79a652d26": "示范运营的运行范围与接管率待核",
+        "48563e6cfd429872": "Claude 更新已单列"
+      },
+      "checks": [
+        "检查 OpenAI、Anthropic、Kimi 官方发布，月之暗面模型仓库检查失败，改读技术博客。",
+        "补查 SemiAnalysis 基准原文、Google DeepMind 新闻、DeepSeek 日志及智谱模型卡。仓库更新日期不能证明今天发布。",
+        "八个订阅源失败，未能完整复原当时的论文、媒体与访谈列表。"
+      ]
+    },
+    "selected": "ada",
+    "rationale": "GPT-Ada 同时公布了模型接入方式和外部可查的推理结果。优先用同一硬件上的公开对照解释软件价值。其他模型更新、器件仿真与端侧推理保留独立位置。",
+    "candidates": [
+      {
+        "id": "ada",
+        "title": "GPT-Ada 改写 GPU 代码，既有硬件还能多跑多少推理？",
+        "refs": [
+          "ada",
+          "bench",
+          "physics"
+        ],
+        "anchor": {
+          "kind": "model",
+          "ref": "ada",
+          "change": "智能体在真实 GPU 上并行试验，改写计算代码及其在多卡之间的调度。"
+        },
+        "judgments": {
+          "advance": [
+            3,
+            "同一芯片和生成速度下有公开可比的效率数据。"
+          ],
+          "impact": [
+            3,
+            "同时影响模型团队、推理服务商和算力采购方。"
+          ],
+          "structure": [
+            3,
+            "模型参与优化支撑其他模型运行的基础设施。"
+          ],
+          "learning": [
+            3,
+            "固定硬件和单用户速度后才能判断软件贡献。"
+          ],
+          "timing": [
+            3,
+            "新计划与外部基准在同一发布窗口出现。"
+          ]
+        },
+        "counter": "如果公开推理框架追平了这一实现，专用优化的长期溢价就会降低。"
+      },
+      {
+        "id": "kimi",
+        "title": "Kimi 轻量模型保留了哪些能力？",
+        "refs": [
+          "kimi",
+          "trial"
+        ],
+        "anchor": {
+          "kind": "model",
+          "ref": "kimi",
+          "change": "月之暗面首次发布 Flash 系列，保留长上下文和多模态输入。"
+        },
+        "judgments": {
+          "advance": [
+            2,
+            "新分支面向日常任务，缺少广泛同口径复测。"
+          ],
+          "impact": [
+            2,
+            "影响日常使用者和希望控制调用成本的开发者。"
+          ],
+          "structure": [
+            2,
+            "产品内部开始提供更明确的快慢模型分工。"
+          ],
+          "learning": [
+            2,
+            "产品端上线与接口可用的时间要分开看。"
+          ],
+          "timing": [
+            3,
+            "正式发布和国内试用记录在同一天出现。"
+          ]
+        },
+        "counter": "若公开接口上线后复杂任务重试率过高，实际单任务成本可能不降。"
+      },
+      {
+        "id": "edge",
+        "title": "手机端怎样加快逐字生成？",
+        "refs": [
+          "edge"
+        ],
+        "anchor": {
+          "kind": "engineering",
+          "ref": "edge",
+          "change": "草稿模型一次预测多条后续路径，主模型批量验证。"
+        },
+        "judgments": {
+          "advance": [
+            2,
+            "发布了两组端侧适配的草稿模型和运行数据。"
+          ],
+          "impact": [
+            2,
+            "直接影响手机与笔记本上的本地应用。"
+          ],
+          "structure": [
+            2,
+            "将逐步生成的一部分工作交给小模型。"
+          ],
+          "learning": [
+            2,
+            "解码速度与完整请求耗时需要分别衡量。"
+          ],
+          "timing": [
+            2,
+            "厂商结果有明确配置，跨硬件复现尚有限。"
+          ]
+        },
+        "counter": "长提示词处理占主要耗时的应用，用户等待时间可能变化很小。"
+      }
+    ]
+  },
+  "publication": {
+    "format": "brief",
+    "title": "GPT-Ada 改写 GPU 代码，同款芯片的推理成本效率接近翻倍",
+    "coverTitle": "GPT-Ada 改写 GPU 代码，\n推理成本效率接近翻倍",
+    "subject": "OpenAI Voyager · 推理效率",
+    "summary": "在同一款 AMD 芯片上，GPT-Ada 改写推理代码，特定负载下每单位成本的吞吐量接近翻倍。",
+    "question": "公开推理框架跟进之后，这次软件优化还能保留多少优势？",
+    "connections": [
+      {
+        "concept": "推理成本",
+        "layer": "infrastructure",
+        "lesson": "固定芯片和单用户速度，再比较同样预算能服务多少请求。"
+      },
+      {
+        "concept": "Agent Harness",
+        "layer": "agents",
+        "lesson": "智能体接入真实 GPU，调度试验、测量速度、保留有效修改。"
+      },
+      {
+        "concept": "人机协作",
+        "layer": "governance",
+        "lesson": "工程师规定质量底线，智能体搜索方案，外部基准复核特定负载。"
+      },
+      {
+        "concept": "世界模型",
+        "layer": "business",
+        "lesson": "逆矩阵把模型预测用于分配仿真预算，制造环节仍需样片验证。"
+      }
+    ],
+    "chart": {
+      "title": "同一款 GPU，软件能改变多少？",
+      "unit": "单位总成本的吞吐量 · 公开基线为 1",
+      "condition": "Kimi K3.1 Pro · MI355X · 150 token/秒/人",
+      "source": "bench",
+      "rows": [
+        {
+          "label": "公开最佳实现",
+          "value": 1
+        },
+        {
+          "label": "GPT-Ada 优化",
+          "value": 1.99
+        }
+      ],
+      "credit": "SemiAnalysis · InferenceX 预览 · 2026.12.21"
+    },
+    "voice": {
+      "name": "苏治中",
+      "role": "地平线研究院副院长",
+      "source": "su",
+      "summary": "在地平线技术生态大会上，他用机器人先拉毛巾、再够玩偶的例子，解释规划与执行的分工。决定先拉什么、生成抓取动作、实时控制电机，这三件事需要的响应速度各不相同。"
+    },
+    "comment": "推理服务商多了一个选择。扩容前，先用自己的请求测一轮优化过的软件。能否省下一批 GPU，取决于最忙时段的延迟和吞吐量能否同时达标。"
+  },
+  "core": {
+    "takeaway": "OpenAI 通过 Voyager 向少数合作伙伴提供 GPT-Ada。它改写了运行 Kimi K3.1 Pro 的代码。在同一款 AMD 芯片、相同单用户生成速度下，外部预览测试显示，单位成本的吞吐量达到原来的 1.99 倍。",
+    "highlights": [
+      "少数合作伙伴",
+      "同一款 AMD 芯片",
+      "1.99 倍"
+    ],
+    "points": [
+      {
+        "title": "把实验交给能操作 GPU 的智能体",
+        "fact": "OpenAI 让多个智能体并行改写计算代码，再把候选版本放到真实 GPU 上跑。",
+        "meaning": "工程师给定质量要求，模型可以自己试验怎样安排运算。",
+        "watch": "换一个负载，软件收益还剩多少？",
+        "highlights": [
+          "放到真实 GPU 上跑"
+        ],
+        "sourceIds": [
+          "ada"
+        ]
+      },
+      {
+        "title": "平台能接待更多人，单个用户未必更快",
+        "fact": "SemiAnalysis 固定每位用户每秒生成 150 个 token，再比较每单位成本能交付的总量。",
+        "meaning": "个人看到答案的速度相同，服务商却可能用相同预算接待更多人。",
+        "watch": "高峰期能同时服务多少人？",
+        "highlights": [
+          "每秒生成 150 个 token",
+          "接待更多人"
+        ],
+        "sourceIds": [
+          "bench"
+        ]
+      }
+    ],
+    "boundary": "上述数字来自 InferenceX 的预览测试，只适用于给定的模型、硬件和负载。"
+  },
+  "topics": [
+    {
+      "title": "GPT-Ada 的三组结果，各自说明了什么？",
+      "thesis": "同款芯片跑 Kimi，单位成本的吞吐量接近翻倍。OpenAI 自报，Codex 中另一款模型在相近延迟下的吞吐量提高了 30% 以上。新设计的处理器则在仿真中启动了 Linux。",
+      "whyNow": "这三项成果同时公布。理解它们的区别，最简单的办法是看每次实验把什么条件固定了下来。",
+      "layers": [
+        "models",
+        "infrastructure",
+        "agents",
+        "business",
+        "governance"
+      ],
+      "sections": [
+        {
+          "kind": "fact",
+          "heading": "先把每位用户看到的生成速度固定下来",
+          "body": "SemiAnalysis 的 InferenceX 预览测试固定 Kimi K3.1 Pro、AMD MI355X 和每人每秒 150 个 token 的生成速度。把同款芯片当时最佳公开实现记为 1，GPT-Ada 优化版每单位总拥有成本的吞吐量为 1.99。",
+          "sourceIds": [
+            "ada",
+            "bench"
+          ]
+        },
+        {
+          "kind": "analysis",
+          "heading": "智能体怎样找到更快的实现",
+          "body": "GPU 反复执行许多小程序，工程师称它们为计算内核。智能体一边改这些程序，一边调整多张 GPU 之间的工作分配。不同方案并行实测，减少了工程师逐个改写、等待、比较的工作。",
+          "sourceIds": [
+            "ada"
+          ]
+        },
+        {
+          "kind": "analysis",
+          "heading": "Codex 服务里测的是另一件事",
+          "body": "OpenAI 自报，在相近响应延迟下，一组使用 GPT-Ada 的智能体优化的软件让 Codex 中 GPT-6.3 Astra 的吞吐量提高了 30% 以上。这里换了模型，测的是整体吞吐量，分母里没有成本，不能和 1.99 倍直接比较。",
+          "sourceIds": [
+            "ada"
+          ]
+        },
+        {
+          "kind": "uncertainty",
+          "heading": "芯片能启动 Linux，离量产还有多远",
+          "body": "GPT-Ada 还根据规格设计了一个 RISC-V 处理器核心，让它在仿真器里启动 Linux。仿真可以检查指令能否正确执行。芯片制成后能跑多快、用多少电、成品率多高，还需要真实样片。",
+          "sourceIds": [
+            "ada"
+          ]
+        }
+      ],
+      "watchNext": [
+        "如果公开推理框架也采用了相似的优化，模型团队能保持多久的成本优势？"
+      ]
+    }
+  ]
+}

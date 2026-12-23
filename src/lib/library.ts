@@ -11,6 +11,10 @@ export type Publication = {
   background?:{heading:string; source:string; url:string; date:string}[];
   approaches?: { product:string; perspective:string; goal:string; mechanism:string; tradeoff:string; url:string; example?:{action:string; explanation:string} }[];
   illustration?:"order-pricing";
+  front?:{label:string;name:string;ids:string[]}[];
+  comment?:string;
+  chart?:{credit:string;title:string;unit:string;condition:string;source:string;rows:{label:string;value:number}[]};
+  voice?:{name:string;role:string;summary:string;source:string};
   recommendation?:string;
 };
 export type Entry = Omit<Publication,"format"> & {date:string; originalTitle?:string; format:Publication["format"]|"archive"};

@@ -53,12 +53,34 @@ export function compileCopy(copy: Copy, date: string, now = new Date()): DailyDi
   });
   const stories = classifiedItems(copy.articles.map((a,i) => ({relevance:"general",...a,
     id:inputs[i].id,include:true,evidenceQuality:"substantial"})), inputs, date).sort((a,b)=>b.importance-a.importance);
-  const coreInsight = validateCoreInsight({...copy.core,points:copy.core.points.map(p=>({...p,sourceIds:resolve(p.sourceIds)}))},inputs,date,"generated",copy.cutoff);
+  const coreInsight = validateCoreInsight({...copy.core,points:copy.core.points.map(p=>({...p,
+    watch:copy.agenda?.review ? p.watch ?? "" : p.watch,sourceIds:resolve(p.sourceIds)}))},inputs,date,"generated",copy.cutoff);
   if (!copy.topics.length || copy.topics.length>5) throw Error("Expected 1–5 topics");
   const topics = validatedTopics(copy.topics.map(t=>({...t,sections:t.sections.map(s=>({...s,sourceIds:resolve(s.sourceIds)}))})),inputs,date);
   const by = (category:DigestItem["category"])=>stories.filter(i=>i.category===category);
+  const publication=copy.publication && {...copy.publication};
+  if(publication && copy.agenda?.review){
+    publication.front=copy.agenda.review.events.map(e=>({label:e.label,name:e.name,ids:resolve([e.ref,...e.also??[]])}));
+    const {chart,voice}=publication;
+    if(!copy.reading && (!publication.comment?.trim() || publication.comment.length>145))
+      throw Error("Keep one concise editorial judgment");
+    if(copy.reading && (chart||voice))throw Error("Use the feature chart and voices");
+    if(chart){
+      const source=copy.articles.find(a=>a.key===chart.source);
+      if(!source || source.kind!=="primary" || !chart.credit.trim() || chart.credit.length>42 || chart.title.length>19 ||
+        chart.unit.length>29 || chart.condition.length>42 || !chart.title.trim() || !chart.condition.trim() || !chart.unit.trim() ||
+        chart.rows.length<2 || chart.rows.length>4 || chart.rows.some(r=>!r.label.trim() || r.label.length>20 || !Number.isFinite(r.value) || r.value<=0 ||
+         !source.summaryZh.match(/\d+(?:\.\d+)?/g)?.some(n=>Number(n)===r.value))) throw Error("Check chart against primary source summary");
+      publication.chart={...chart,source:resolve([chart.source])[0]};
+    }
+    if(voice) {
+      if(!voice.role.trim()||!voice.name.trim()||!voice.summary.trim()||!copy.articles.some(a=>a.key===voice.source && a.kind==="primary"))
+        throw Error("Missing primary voice");
+      publication.voice={...voice,source:resolve([voice.source])[0]};
+    }
+  }
   const digest = displayDigest({
-    publication:copy.publication,
+    publication,
     reading: copy.reading ? compileReading(copy.reading,date,copy.cutoff,copy.articles) : undefined,
     schemaVersion:2,date,cutoff:copy.cutoff,dateZh:new Intl.DateTimeFormat("zh-CN",{dateStyle:"full",timeZone:"Asia/Shanghai"}).format(new Date(date+"T00:00:00+08:00")),
     hotRanking:stories.slice(0,10),pmHighlights:stories.filter(i=>i.relevance!=="general"),
