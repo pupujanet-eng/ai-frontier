@@ -1,0 +1,666 @@
+{
+  "date": "2026-12-25",
+  "cutoff": "2026-12-24T19:00:00+08:00",
+  "articles": [
+    {
+      "key": "hy",
+      "url": "https://hunyuan.tencent.com/model/hy-model/update-log",
+      "source": "腾讯混元",
+      "publishedAt": "2026-12-24",
+      "title": "Hy 模型更新日志 · 2026 年 12 月 24 日",
+      "category": "chinese",
+      "kind": "primary",
+      "importance": 10,
+      "layers": [
+        "agents",
+        "models",
+        "products"
+      ],
+      "tags": [
+        "混元",
+        "WorkBuddy"
+      ],
+      "titleZh": "腾讯把 WorkBuddy 引入 Hy4.1 flash 训练，电脑操作成功率升至 74.9%",
+      "summaryZh": "腾讯在强化学习中引入 WorkBuddy 的工具环境，同时增加办公任务数据。在 OSWorld 2.1 上，Hy4.1 flash 比 Hy4 flash 的成功率高 6.8 个百分点。跨应用协作仍是短板。",
+      "whyItMatters": "产品提供的工具和反馈会影响模型学到的操作方法。",
+      "limitations": "腾讯自测，训练环境和任务数据同时变化，无法拆出各自贡献。"
+    },
+    {
+      "key": "launch",
+      "url": "https://news.mydrivers.com/1/1175/1175748.htm",
+      "source": "快科技",
+      "publishedAt": "2026-12-24T13:58:16+08:00",
+      "title": "腾讯混元Hy4.1 flash模型正式发布：提速25% 更快更强不涨价",
+      "category": "chinese",
+      "kind": "reporting",
+      "importance": 7,
+      "layers": [
+        "products",
+        "agents"
+      ],
+      "tags": [
+        "混元",
+        "WorkBuddy"
+      ],
+      "titleZh": "Hy4.1 flash 电脑操作在 WorkBuddy 上线",
+      "summaryZh": "快科技报道，WorkBuddy 已开放电脑操作，腾讯云 TokenHub 同步提供模型接口。",
+      "whyItMatters": "模型接口与工作台提供的电脑控制工具要分开验收。",
+      "limitations": "核对上线时点与产品入口，基准成绩来自腾讯。",
+      "originUrl": "https://hunyuan.tencent.com/model/hy-model/update-log"
+    },
+    {
+      "key": "test",
+      "url": "https://www.woshipm.com/ai/6516488.html",
+      "source": "Ai学习的老章",
+      "publishedAt": "2026-12-24T09:20:44.000Z",
+      "title": "腾讯混元 Hy4.1 flash 实测：比 DeepSeek 快四成，少烧一半 Token",
+      "category": "chinese",
+      "kind": "reporting",
+      "importance": 9,
+      "layers": [
+        "agents",
+        "products"
+      ],
+      "tags": [
+        "工具调用",
+        "电脑操作"
+      ],
+      "titleZh": "同一套风机演示任务，两款模型查看画面的次数相差 44 次",
+      "summaryZh": "作者在 WorkBuddy 中制作风力发电机演示。Hy4.1 flash 调用看图工具 19 次，DeepSeek-V4.1-Flash 调用 63 次。",
+      "whyItMatters": "检查画面的次数能帮助定位反复修改的环节。",
+      "limitations": "作者在同一产品内实测，单次演示没有统一的成片质量评分。"
+    },
+    {
+      "key": "trial",
+      "url": "https://www.woshipm.com/ai/6516499.html",
+      "source": "沃垠AI",
+      "publishedAt": "2026-12-24T09:17:16.000Z",
+      "title": "10 个真实任务实测 Hy4.1 flash，年底最让我惊喜的模型",
+      "category": "chinese",
+      "kind": "reporting",
+      "importance": 7,
+      "layers": [
+        "products",
+        "agents"
+      ],
+      "tags": [
+        "办公",
+        "实测"
+      ],
+      "titleZh": "沃垠AI 用 Hy4.1 flash 完成十项日常任务测试",
+      "summaryZh": "任务包括复刻天坛、剪辑视频和制作演示文档，作者披露了内测经历。",
+      "whyItMatters": "日常样例可以帮助团队挑选试用任务。",
+      "limitations": "个人体验，未按统一标准盲评全部交付物。"
+    },
+    {
+      "key": "glm",
+      "url": "https://huggingface.co/zai-org/GLM-5.4-FP8",
+      "source": "智谱",
+      "publishedAt": "2026-12-23",
+      "title": "GLM-5.4-FP8",
+      "category": "chinese",
+      "kind": "primary",
+      "importance": 9,
+      "layers": [
+        "models",
+        "infrastructure"
+      ],
+      "tags": [
+        "智谱",
+        "权重"
+      ],
+      "titleZh": "智谱开放 GLM-5.4 权重，团队可自行部署",
+      "summaryZh": "智谱为采用循环 Transformer 架构的 GLM-5.4 提供 FP8 和 BF16 两种精度的权重。团队可以在自己的硬件上测试显存占用和吞吐量。",
+      "whyItMatters": "从调用托管服务扩展到自行运行。",
+      "limitations": "本次增量是权重开放。可下载不代表商用没有条件。"
+    },
+    {
+      "key": "bf",
+      "url": "https://huggingface.co/zai-org/GLM-5.4-BF16",
+      "source": "智谱 · BF16",
+      "publishedAt": "2026-12-23",
+      "title": "GLM-5.4-BF16",
+      "category": "chinese",
+      "kind": "primary",
+      "importance": 7,
+      "layers": [
+        "models",
+        "infrastructure"
+      ],
+      "tags": [
+        "智谱",
+        "BF16"
+      ],
+      "titleZh": "智谱同时提供 GLM-5.4 的 BF16 版本",
+      "summaryZh": "同一模型增加另一种部署精度选项。",
+      "whyItMatters": "可在目标硬件上比较两种精度。",
+      "limitations": "同一次开放的另一份权重，许可与硬件要求查阅仓库。"
+    },
+    {
+      "key": "fin",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "source": "OpenAI",
+      "publishedAt": "2026-12-22T19:00:00.000Z",
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "category": "industry",
+      "kind": "primary",
+      "importance": 9,
+      "layers": [
+        "products",
+        "infrastructure",
+        "agents"
+      ],
+      "tags": [
+        "金融",
+        "检索"
+      ],
+      "titleZh": "OpenAI 更新金融版 ChatGPT，用户提问前先整理财报",
+      "summaryZh": "新索引提前处理财报，帮助 GPT-6.3 Astra 找到藏在脚注里的信息。OpenAI 保持模型不变，只换索引，两套金融评测中五档推理强度的得分均有提升。",
+      "whyItMatters": "检索前的文档处理同样决定模型能找到哪些证据。",
+      "limitations": "厂商在外部题集上自测。面向金融机构，企业客户可申请。"
+    },
+    {
+      "key": "gem",
+      "url": "https://arxiv.org/abs/2612.38225",
+      "source": "Gemini 4 医学研究团队",
+      "publishedAt": "2026-12-24T05:00:00.000Z",
+      "title": "Capabilities of Gemini 4 in Medicine",
+      "category": "research",
+      "kind": "primary",
+      "importance": 8,
+      "layers": [
+        "models",
+        "governance"
+      ],
+      "tags": [
+        "医疗",
+        "评测"
+      ],
+      "titleZh": "Gemini 4 医学研究覆盖逾万项任务，合作案例复核仍发现错误",
+      "summaryZh": "研究比较了 12 套评测中的 11,359 项任务。研究者另列六个合作案例，复核时发现了事实和计划上的疏漏。",
+      "whyItMatters": "实际工作流需要单独审查。",
+      "limitations": "预印本。合作案例和基准是不同证据，不能推断临床结果。"
+    },
+    {
+      "key": "video",
+      "url": "https://arxiv.org/abs/2612.38897",
+      "source": "LLaVA 研究团队",
+      "publishedAt": "2026-12-24T05:00:00.000Z",
+      "title": "LLaVA-OneVision-2.5: Towards Codec-Native Full-Frame-Rate Streaming Intelligence",
+      "category": "research",
+      "kind": "primary",
+      "importance": 8,
+      "layers": [
+        "models",
+        "agents"
+      ],
+      "tags": [
+        "视频",
+        "流式推理"
+      ],
+      "titleZh": "LLaVA-OneVision 2.5 回答时继续看视频，减少新画面排队",
+      "summaryZh": "一路持续接收画面，另一路生成回答。在每秒输入 1 帧、回答 2,048 个 token 时，研究者报告峰值帧延迟从 25.2 秒缩至 187 毫秒。",
+      "whyItMatters": "长回答期间也能持续处理新画面。",
+      "limitations": "预印本中的单项测试。帧延迟与整段回答耗时不同。"
+    },
+    {
+      "key": "index",
+      "url": "https://arxiv.org/abs/2612.38694",
+      "source": "Linear Indexer 研究团队",
+      "publishedAt": "2026-12-24T05:00:00.000Z",
+      "title": "Linear Indexer: Understanding and Accelerating DeepSeek Sparse Attention",
+      "category": "research",
+      "kind": "primary",
+      "importance": 8,
+      "layers": [
+        "models",
+        "infrastructure"
+      ],
+      "tags": [
+        "DeepSeek",
+        "长上下文"
+      ],
+      "titleZh": "Linear Indexer 加速 DeepSeek 长文处理，首字生成加速比为 1.39",
+      "summaryZh": "研究者用 H20 运行 DeepSeek-V4-Flash，处理长度为 256K 的上下文。合并 64 个查询头后，筛选相关位置的步骤加速 10.4 倍，从输入到生成首个文字片段的加速比为 1.39。",
+      "whyItMatters": "局部算子的吞吐和用户等待时间要分开看。",
+      "limitations": "研究者在现有模型上的实验，尚不能说明 DeepSeek 在线服务已采用。"
+    }
+  ],
+  "agenda": {
+    "candidates": [
+      {
+        "id": "hy",
+        "title": "把工作台放进模型训练，能减少多少返工？",
+        "refs": [
+          "hy",
+          "test",
+          "trial",
+          "launch",
+          "fin"
+        ],
+        "anchor": {
+          "ref": "hy",
+          "kind": "model",
+          "change": "腾讯把 WorkBuddy 的工具环境引入强化学习，并扩充了办公训练数据。"
+        },
+        "counter": "更少的检查也可能意味着漏检，换一个工作台后差距可能缩小。",
+        "judgments": {
+          "advance": [
+            3,
+            "官方披露训练变化并给出上一代同套电脑操作评测。"
+          ],
+          "impact": [
+            3,
+            "直接影响采购、办公软件设计和模型接入验收。"
+          ],
+          "structure": [
+            3,
+            "训练时可操作的工具与交付时使用的工作台开始重合。"
+          ],
+          "learning": [
+            3,
+            "上期讨论单价和用量，本次可从操作记录追查重复的工作。"
+          ],
+          "timing": [
+            3,
+            "当日上线，有具体的对照任务和使用记录。"
+          ]
+        }
+      },
+      {
+        "id": "weights",
+        "title": "GLM-5.4 开放下载之后如何评估自建？",
+        "refs": [
+          "glm",
+          "bf"
+        ],
+        "anchor": {
+          "ref": "glm",
+          "kind": "model",
+          "change": "公开两种精度的模型权重，团队可以在内网做部署测试。"
+        },
+        "counter": "团队缺少相应硬件时，仍需依靠托管服务。",
+        "judgments": {
+          "advance": [
+            2,
+            "公开权重改变部署方式，模型本身并非首次亮相。"
+          ],
+          "impact": [
+            3,
+            "直接影响本地部署团队的推理设施选择。"
+          ],
+          "structure": [
+            2,
+            "可把模型从托管环境迁至自有集群。"
+          ],
+          "learning": [
+            2,
+            "需要在同一硬件验证精度、吞吐与显存。"
+          ],
+          "timing": [
+            3,
+            "两档权重在本次核查窗口内可下载。"
+          ]
+        }
+      },
+      {
+        "id": "video",
+        "title": "模型回答时怎样接收新画面？",
+        "refs": [
+          "video"
+        ],
+        "anchor": {
+          "ref": "video",
+          "kind": "research",
+          "change": "并行处理视频与生成回答，避免响应期间画面排队。"
+        },
+        "counter": "帧延迟降低后，模型当下的答案仍可能没有利用最新画面。",
+        "judgments": {
+          "advance": [
+            3,
+            "预印本提供了输入速率和峰值延迟。"
+          ],
+          "impact": [
+            2,
+            "影响视频助手等持续接收新信号的产品。"
+          ],
+          "structure": [
+            3,
+            "分开处理接收和回复，随后写回共享状态。"
+          ],
+          "learning": [
+            2,
+            "需要分别测量画面到达与回答采纳的延迟。"
+          ],
+          "timing": [
+            2,
+            "本期论文刚公开，独立复核仍需时间。"
+          ]
+        }
+      }
+    ],
+    "selected": "hy",
+    "rationale": "混元同时有技术说明、电脑操作评测与两名作者的实际操作记录。其他事件单列，保留各自的适用条件。",
+    "review": {
+      "events": [
+        {
+          "name": "Hy4.1 flash",
+          "label": "智能体",
+          "ref": "hy",
+          "also": [
+            "launch",
+            "test",
+            "trial"
+          ],
+          "news": {
+            "beat": "智能体",
+            "status": "已上线"
+          }
+        },
+        {
+          "name": "GLM-5.4",
+          "label": "模型开放",
+          "ref": "glm",
+          "also": [
+            "bf"
+          ],
+          "news": {
+            "beat": "模型研究",
+            "status": "权重可下载"
+          }
+        },
+        {
+          "name": "OpenAI",
+          "label": "金融应用",
+          "ref": "fin",
+          "also": [],
+          "news": {
+            "beat": "产品使用",
+            "status": "机构可申请"
+          }
+        },
+        {
+          "name": "Gemini 4",
+          "label": "医学评测",
+          "ref": "gem",
+          "also": [],
+          "news": {
+            "beat": "实体产业",
+            "status": "预印本"
+          }
+        },
+        {
+          "name": "LLaVA-OneVision",
+          "label": "视频理解",
+          "ref": "video",
+          "also": [],
+          "news": {
+            "beat": "模型研究",
+            "status": "论文实验"
+          }
+        },
+        {
+          "name": "Linear Indexer",
+          "label": "推理加速",
+          "ref": "index",
+          "also": [],
+          "news": {
+            "beat": "算力",
+            "status": "论文实验"
+          }
+        }
+      ],
+      "skipped": {
+        "fa77479a022c9bbb": "既有罕见病研究修订，尚未确认新增外部验证。",
+        "90b5e75de3df7f29": "小规模微调方法缺少独立复现实验。",
+        "622fe7630d5d9df6": "科学推理后训练留待核对真实科研产出。",
+        "0837021e25ed6946": "土耳其语小模型与本期部署决策关联有限。",
+        "876ab7807f055603": "图片编辑推理评测工具留作后续质量专题。",
+        "cbb475468980c765": "综合早报涉及退役安排，具体范围及时间待核官方通知。",
+        "e306e952d253ffb9": "Voyager 合作范围已报道，个人价格判断缺少新增依据。",
+        "a7b3b58dee710d17": "已核对物原科技的仿真报道。整车阻力数字来自仿真，暂缺同条件实车验证与可核对的原始报告。",
+        "020956e95783bd49": "与爱范儿同题转述，未增加可核对数据。"
+      },
+      "checks": [
+        "补查 OpenAI、Anthropic、DeepMind 与模型仓库。Claude 5.6、GPT-Ada 已覆盖，智谱新开放两种精度权重。",
+        "六个订阅失败，五个无条目。阶跃仓库异常，补查未确认新版本。其余缺口保留，不据此断言没有发布。",
+        "腾讯 12 月 24 日日志的上线时点另有北京时间 13:58 快科技报道及截稿前两份实测佐证。"
+      ],
+      "desk": {
+        "proof": {
+          "hy": {
+            "role": "厂商自测",
+            "group": "hy-release",
+            "note": "腾讯自测，训练环境和任务数据同时变化，无法拆出各自贡献。"
+          },
+          "launch": {
+            "role": "媒体报道",
+            "group": "hy-release",
+            "note": "核对上线时点与产品入口，基准成绩来自腾讯。"
+          },
+          "test": {
+            "role": "媒体实测",
+            "group": "source-test",
+            "note": "作者在同一产品内实测，单次演示没有统一的成片质量评分。"
+          },
+          "trial": {
+            "role": "媒体实测",
+            "group": "source-trial",
+            "note": "个人体验，未按统一标准盲评全部交付物。"
+          },
+          "glm": {
+            "role": "官方发布",
+            "group": "glm-release",
+            "note": "本次增量是权重开放。可下载不代表商用没有条件。"
+          },
+          "bf": {
+            "role": "官方发布",
+            "group": "glm-release",
+            "note": "同一次开放的另一份权重，许可与硬件要求查阅仓库。"
+          },
+          "fin": {
+            "role": "厂商自测",
+            "group": "source-fin",
+            "note": "厂商在外部题集上自测。面向金融机构，企业客户可申请。"
+          },
+          "gem": {
+            "role": "论文预印本",
+            "group": "source-gem",
+            "note": "预印本。合作案例和基准是不同证据，不能推断临床结果。"
+          },
+          "video": {
+            "role": "论文预印本",
+            "group": "source-video",
+            "note": "预印本中的单项测试。帧延迟与整段回答耗时不同。"
+          },
+          "index": {
+            "role": "论文预印本",
+            "group": "source-index",
+            "note": "研究者在现有模型上的实验，尚不能说明 DeepSeek 在线服务已采用。"
+          }
+        },
+        "market": {
+          "ref": "test",
+          "fact": "在 WorkBuddy 里核对同一批 367 条报销明细，作者记录到 Hy4.1 flash 用时 6 分 56 秒，DeepSeek-V4.1-Flash 用时 10 分 01 秒。",
+          "limit": "两款模型各跑一次。缺少漏报数、误报数和财务人员的复核时间，无法估算整批报销能节省多少工时。"
+        },
+        "searches": [
+          "复核前期的重试与输入成本问题，找到工具调用和耗时记录，仍缺同一验收标准的合格交付成本。",
+          "核查金融机构检索需求、医学流程复核与物原科技工程仿真，区分评测、真实使用和商业回报。",
+          "核查 StepFun、DeepSeek 更新、GLM 新增权重及国内产品实测，未将文件更新等同于新模型发布。"
+        ]
+      }
+    }
+  },
+  "publication": {
+    "format": "brief",
+    "title": "腾讯把 WorkBuddy 带进训练，Hy4.1 flash 怎样学会操作电脑？",
+    "coverTitle": "Hy4.1 flash 学操作电脑，\n腾讯把 WorkBuddy 带进训练",
+    "subject": "智能体训练与工具使用",
+    "summary": "腾讯把工作台的工具环境接入强化学习。一次风机演示中，两款模型分别看了 19 次和 63 次画面。怎样分清少走弯路和漏掉检查？",
+    "question": "换到公司的工作台后，Hy4.1 flash 还能用更少的操作交出合格结果吗？",
+    "comment": "采购办公智能体时，留一组只有公司内部系统能完成的任务。用同样的验收标准跑两遍，分别记录模型自己重做了几次、人又改了多久。这比看演示完成得有多快更接近部署后的成本。",
+    "voice": {
+      "name": "Elena Alfaro",
+      "role": "BBVA 全球 AI 应用负责人",
+      "source": "fin",
+      "summary": "在 OpenAI 的金融产品更新中，Alfaro 谈到银行团队的需求。信息入口已经很多，分析师更需要把查到的材料整理成能核对、能直接使用的分析。"
+    },
+    "approaches": [
+      {
+        "product": "腾讯混元",
+        "perspective": "让模型练习操作",
+        "goal": "办公任务常常需要连续操作，单步答对仍会卡在下一步。",
+        "mechanism": "把 WorkBuddy 的工具环境接入强化学习，同时增加日常办公任务数据。",
+        "tradeoff": "换成另一套软件后，原有操作经验可能失效。",
+        "url": "https://hunyuan.tencent.com/model/hy-model/update-log"
+      },
+      {
+        "product": "OpenAI",
+        "perspective": "让证据更容易找到",
+        "goal": "关键信息可能只出现在下一份财报的脚注里。",
+        "mechanism": "事先处理文档并建立金融索引，训练模型跨文件查找和核对数据。",
+        "tradeoff": "需要持续更新索引，还要保留能让分析师核对的原文。",
+        "url": "https://openai.com/index/chatgpt-financial-services-updates"
+      }
+    ],
+    "connections": [
+      {
+        "concept": "Agent Harness",
+        "layer": "agents",
+        "ref": "hy",
+        "lesson": "工作台向模型提供工具，也负责把操作结果交还给模型。",
+        "change": "上期讨论多个助手怎样分工，这次看到工作台进入了训练过程。",
+        "question": "更换工具名称或返回格式后，任务成功率会下降多少？"
+      },
+      {
+        "concept": "推理成本",
+        "layer": "business",
+        "ref": "hy",
+        "lesson": "反复截图和重做会增加调用与等待，漏查又会把时间转给复核人员。",
+        "change": "从每题输出费进一步追到一次任务中反复调用工具的次数。",
+        "question": "计入返工和人工复核后，每份合格结果还省多少时间？"
+      },
+      {
+        "concept": "检索增强",
+        "layer": "infrastructure",
+        "ref": "fin",
+        "lesson": "检索系统先找证据，模型据此作答，索引会影响它读到的材料。",
+        "change": "同一模型更换金融索引后，五种推理强度的得分都提高了。",
+        "question": "补充披露发布后，新索引多久能找到更正过的数字？"
+      },
+      {
+        "concept": "模型评测",
+        "layer": "governance",
+        "ref": "gem",
+        "lesson": "标准题集测答题表现，合作案例能观察连续工作中的失误。",
+        "change": "医学研究把任务测试与事后审查放在一起，暴露了计划漏洞。",
+        "question": "哪些计划错误只有回看整段操作记录才能发现？"
+      }
+    ]
+  },
+  "core": {
+    "takeaway": "腾讯让 Hy4.1 flash 在训练时就使用 WorkBuddy 的工具环境。按腾讯自测，电脑操作任务成功率升至 74.9%。如果公司用的是另一套软件，选型时就要再测一次。",
+    "highlights": [
+      "训练时就使用 WorkBuddy 的工具环境",
+      "74.9%"
+    ],
+    "points": [
+      {
+        "title": "训练时就能练习下一步",
+        "fact": "腾讯把 WorkBuddy 的执行环境接入强化学习，同时增加办公任务数据。",
+        "meaning": "模型可以根据操作结果学习下一步该怎么做，例如页面没跳转时先检查表单。",
+        "highlights": [
+          "接入强化学习",
+          "根据操作结果"
+        ],
+        "sourceIds": [
+          "hy",
+          "launch"
+        ],
+        "watch": ""
+      },
+      {
+        "title": "同一任务，看图次数相差 44 次",
+        "fact": "一名作者让两款模型制作风机演示。混元调用看图工具 19 次，DeepSeek 调用 63 次。",
+        "meaning": "查看画面可能是为了修正遮挡，也可能是必要的验收。次数少，本身不能证明成片更好。",
+        "highlights": [
+          "19 次",
+          "63 次",
+          "必要的验收"
+        ],
+        "sourceIds": [
+          "test"
+        ],
+        "watch": ""
+      },
+      {
+        "title": "换个工作台，成绩还要重测",
+        "fact": "腾讯报告显示，在 OSWorld 2.1 电脑操作测试中，任务成功率比上一代提高了 6.8 个百分点，也指出跨应用协作仍有困难。",
+        "meaning": "只测单个网页的表单填写，容易漏掉从邮件取附件、再录入内部系统的难点。",
+        "highlights": [
+          "6.8 个百分点",
+          "跨应用协作"
+        ],
+        "sourceIds": [
+          "hy"
+        ],
+        "watch": ""
+      }
+    ],
+    "boundary": "腾讯比较的是两代混元。风机演示比较的是同一工作台里的两个品牌。两组测试都无法单独算出训练环境对成绩的贡献。"
+  },
+  "topics": [
+    {
+      "title": "工作台怎样影响模型的下一步？",
+      "thesis": "模型点完按钮后，得先知道页面发生了什么。负责执行操作、把新画面或错误信息送回模型的这套程序，通常叫 Harness。",
+      "whyNow": "腾讯把工具环境接进训练。OpenAI 则在金融检索里同时改了模型使用工具的方法和工具能查到的材料。两种做法都改变了模型下一步能看到什么。",
+      "layers": [
+        "agents",
+        "models",
+        "products",
+        "infrastructure"
+      ],
+      "sections": [
+        {
+          "kind": "fact",
+          "heading": "从一处被挡住的零件说起",
+          "body": "实测作者让模型制作风力发电机的三维拆解演示。模型写完代码后，还要截取画面，检查零件之间有没有遮挡。腾讯披露的训练变化与这类任务有关，模型在训练时就能接触工作台的工具。风机是作者出的题。",
+          "sourceIds": [
+            "test",
+            "hy"
+          ]
+        },
+        {
+          "kind": "analysis",
+          "heading": "强化学习让操作结果影响下一次选择",
+          "body": "假设截图里看不清齿轮，模型可以移动镜头，也可以暂时隐藏外壳。工作台执行指令，再把新画面传回来。在强化学习中，训练程序会根据任务结果调整模型，让它下次更可能选中有效的做法。这个例子解释了反馈的作用，腾讯没有披露每一步怎么打分。",
+          "sourceIds": [
+            "hy",
+            "test"
+          ]
+        },
+        {
+          "kind": "analysis",
+          "heading": "另一种做法，先改工具能找到的证据",
+          "body": "OpenAI 举了一个例子。分析师读完年报，可能还得翻到下一份季报的脚注，才知道一笔债务已经延期。金融版 ChatGPT 事先整理文档，供模型检索。OpenAI 固定 GPT-6.3 Astra，只换新旧索引，两套金融评测在五档推理强度下都得到更高分。这个对照单独测出了检索环节的影响。",
+          "sourceIds": [
+            "fin"
+          ]
+        },
+        {
+          "kind": "uncertainty",
+          "heading": "怎样分清少返工和少检查",
+          "body": "给两款模型同一批演示任务，事先列出必须露出的部件，再让不知道模型名称的人逐帧验收。先比较合格率，再看每份合格作品花了多少时间、需要补几次镜头。如果漏掉的部件更多，看图次数少就很难算作优势。",
+          "sourceIds": [
+            "test",
+            "trial"
+          ]
+        }
+      ],
+      "watchNext": [
+        "让同一款模型换用另一套截图和编辑工具，保留验收标准，看节省的时间还能留下多少。"
+      ]
+    }
+  ]
+}
